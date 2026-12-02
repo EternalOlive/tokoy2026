@@ -959,18 +959,6 @@ const ANIME_SPOTS = [
     shotQuery: "퍼펙트 데이즈 도쿄 화장실 로케이션"
   },
   {
-    title: "너의 이름은.",
-    place: "스가 신사 계단 · 시나노마치 육교 · 국립신미술관",
-    scenes: [
-      "스가 신사 오토코자카 빨간 난간 계단: 포스터 및 마지막 재회 '너의 이름은?' 장면",
-      "시나노마치역 앞 육교: 타키가 미츠하에게 전화를 걸던 보도육교",
-      "국립신미술관 2F 살롱 드 테 론드: 타키와 오쿠데라 선배 데이트 점심"
-    ],
-    img: "https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2023/07/29/OBfD/N0wmmSTauZ.jpg?quality=70.0&width=1080",
-    mapQuery: "須賀神社 四谷",
-    shotQuery: "너의 이름은 스가신사 계단 스샷 비교"
-  },
-  {
     title: "날씨의 아이",
     place: "타바타역 남쪽 출구 · 아타고 신사 · 긴자 아사히이나리",
     scenes: [
@@ -1411,7 +1399,7 @@ const EXPLORE_MAP_PINS = {
     ]
   },
   anime: {
-    label: "🎞️ 애니·영화 성지 (12곳)",
+    label: "🎞️ 애니·영화 성지 (11곳)",
     color: "#7c3aed",
     points: [
       { name: "하이큐!! 도쿄체육관", lat: 35.6794, lng: 139.7124, query: "東京体育館 千駄ヶ谷", shape: "activity" },
@@ -1420,7 +1408,6 @@ const EXPLORE_MAP_PINS = {
       { name: "시간을 달리는 소녀 도쿄국립박물관", lat: 35.7188, lng: 139.7765, query: "東京国立博物館 上野", shape: "activity" },
       { name: "🎬 퍼펙트 데이즈(요요기 후카마치)", lat: 35.6673, lng: 139.6904, query: "代々木深町小公園", shape: "photo" },
       { name: "🎬 퍼펙트 데이즈(에비스 문어공원)", lat: 35.6476, lng: 139.7127, query: "恵比寿東公園", shape: "photo" },
-      { name: "너의 이름은 스가 신사", lat: 35.6852, lng: 139.7226, query: "須賀神社 四谷", shape: "photo" },
       { name: "날씨의 아이 타바타역", lat: 35.7380, lng: 139.7608, query: "田端駅 南口", shape: "photo" },
       { name: "초속 5cm 산구바시 건널목", lat: 35.6795, lng: 139.6939, query: "参宮橋駅", shape: "photo" },
       { name: "디지몬 후지TV 오다이바", lat: 35.6270, lng: 139.7745, query: "フジテレビ お台場", shape: "activity" },
