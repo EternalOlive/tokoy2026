@@ -1017,8 +1017,8 @@ const ANIME_SPOTS = [
       "가톨릭 간다 성당 인근 공중전화 부스: 덴지와 레제가 비를 피하며 처음 만난 곳",
       "카페 트로와바그(진보초): 레제가 아르바이트하던 찻집 모티브"
     ],
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanda_Myojin_-01.jpg?width=800",
-    mapQuery: "神田女坂 猿楽町",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanda_church_201904a.jpg?width=800",
+    mapQuery: "神田教会 千代田区",
     shotQuery: "체인소맨 레제편 온나자카 성지순례 비교"
   },
   {
