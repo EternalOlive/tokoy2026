@@ -3,6 +3,7 @@ const SCHEDULES = {
     title: "목요일 — 에어로케이 RF0324 (18:05 나리타 T3 도착) → 닛포리 → 히가시카나가와",
     summary: "18:05 나리타 T3 도착 → 공항제2빌딩역(18:50~19:20) 게이세이 본선 특급 → 닛포리 → JR 게이힌도호쿠 → 히가시카나가와(조나단) → 신요코하마 숙소",
     mapUrl: "https://www.google.com/maps/dir/成田空港第3ターミナル/空港第２ビル駅/日暮里駅/東神奈川駅/ジョナサン+反町店/Shin-Yokohama+Fuji+View+Hotel",
+    transitBanner: "keisei_keikyu",
     flow: ["✈️ 나리타 T3(18:05)", "🚶15분", "🚉 공항제2빌딩역", "🚆 게이세이특급 ~75m", "🚉 닛포리", "🚆 JR게이힌도호쿠 ~48m", "🍽️ 조나단 탄마치", "🚆 8m", "🏨 신요코하마 숙소"],
     steps: [
       {
@@ -16,15 +17,17 @@ const SCHEDULES = {
         time: "19:00~20:15",
         title: "게이세이 본선 특급(우에노행) → 닛포리역",
         type: "spot",
-        desc: "공항제2빌딩역(19시대 20~40분 간격 운행, 약 70~75분 소요). *빠른 스카이라이너(36분)도 같은 승강장. 아래 '위치 보기'에서 당일 분단위 시간표 확인!",
-        query: "https://www.google.com/maps/dir/空港第２ビル駅/日暮里駅/data=!4m2!4m1!3e3"
+        desc: "공항제2빌딩역(19시대 20~40분 간격 운행, 약 70~75분 소요). *아사쿠사선·게이큐선 직통/환승(②)이나 N'EX(④) 비교는 '타는법·비교'를 눌러 확인하세요!",
+        query: "https://www.google.com/maps/dir/空港第２ビル駅/日暮里駅/data=!4m2!4m1!3e3",
+        transitGuide: "keisei_jr"
       },
       {
         time: "20:15~21:05",
         title: "닛포리 → 히가시카나가와 (JR 게이힌도호쿠선 직통)",
         type: "spot",
         desc: "닛포리역에서 JR 게이힌도호쿠선(요코하마·오후나 방면) 환승 → 히가시카나가와역 도착 (약 45~50분).",
-        query: "東神奈川駅"
+        query: "東神奈川駅",
+        transitGuide: "keisei_keikyu"
       },
       {
         time: "21:10~22:10",
@@ -289,14 +292,16 @@ const SCHEDULES = {
     title: "월요일 — 에어로케이 RF0391 (10:35 나리타 T3 출발) 귀국",
     summary: "06:45 신요코하마 숙소 출발 → 요코하마역(N'EX) 또는 닛포리(게이세이) → 08:30 나리타 T3 도착 → 10:35 청주행 출발",
     mapUrl: "https://www.google.com/maps/dir/Shin-Yokohama+Fuji+View+Hotel/横浜駅/空港第２ビル駅/成田空港第3ターミナル",
+    transitBanner: "nex_round",
     flow: ["🏨 신요코하마(06:45)", "🚆 ~10m", "🚉 요코하마역", "🚆 N'EX ~90m", "✈️ 나리타 T3(08:30)", "🛫 10:35 출발"],
     steps: [
       {
         time: "06:45~08:30",
         title: "신요코하마 숙소 → 나리타 제2·3터미널역 이동",
         type: "spot",
-        desc: "요코하마역에서 나리타 익스프레스(N'EX, 약 90분) 또는 JR+게이세이 이용. ※귀국 공항이 나리타라 보석함 캔은 금요일 우에노/이세탄에서 꼭 미리 구매!",
-        query: "成田空港第3ターミナル"
+        desc: "요코하마역에서 N'EX(06:56→08:32) 또는 게이세이·게이큐 직통/JR 소부선 쾌속 이용. ※귀국 공항이 나리타라 보석함 캔은 금요일 우에노/이세탄에서 꼭 미리 구매!",
+        query: "成田空港第3ターミナル",
+        transitGuide: "keisei_keikyu"
       },
       {
         time: "10:35~13:05",
@@ -787,13 +792,20 @@ function renderSchedule(dayKey) {
         .join("")}</div>`
     : "";
 
+  const dayTransitBtn = data.transitBanner
+    ? `<button class="guide-btn" type="button" data-transit="${data.transitBanner}">🚆 공항↔요코하마 교통편 비교·타는법</button>`
+    : "";
+
   container.innerHTML = `
     <div class="day-banner">
       <div>
         <h3>${data.title}</h3>
         <p>${data.summary}</p>
       </div>
-      <a class="map-link" href="${data.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 이 코스 구글 지도 길찾기</a>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        ${dayTransitBtn}
+        <a class="map-link" href="${data.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 이 코스 구글 지도 길찾기</a>
+      </div>
     </div>
     ${flowHtml}
     <div class="timeline">
@@ -804,11 +816,14 @@ function renderSchedule(dayKey) {
           <div class="step-index">${idx + 1}</div>
           <div>
             <h4 class="step-title">
-              ${step.title}
+              ${step.transitGuide ? `<span style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;" data-transit="${step.transitGuide}">${step.title}</span>` : step.title}
             </h4>
             <p class="step-desc"><span class="step-time">${step.time}</span> · ${badgeLabels[step.type]}<br/>${step.desc.replace(/\n/g, "<br/>")}</p>
           </div>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.query)}" target="_blank" rel="noopener noreferrer">위치 보기</a>
+          <div class="step-actions">
+            ${step.transitGuide ? `<button class="guide-btn" type="button" data-transit="${step.transitGuide}">📖 타는법·상세</button>` : ""}
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.query)}" target="_blank" rel="noopener noreferrer">위치 보기</a>
+          </div>
         </div>
       `
         )
@@ -2273,6 +2288,9 @@ function initBudget() {
               const payerSelect = it.confirmed && state.autoSyncConfirmed
                 ? `<select class="payer-mini est-payer" aria-label="결제자">${state.members.map((m) => `<option value="${escapeHtml(m)}" ${payer === m ? "selected" : ""}>결제:${escapeHtml(m)}</option>`).join("")}</select>`
                 : "";
+              const transitBtn = it.id === "t1" || it.id === "t8"
+                ? `<button class="guide-btn" type="button" data-transit="${it.id === "t8" ? "nex_round" : "keisei_keikyu"}" style="padding:2px 7px;font-size:11px;">📖 타는법</button>`
+                : "";
               return `
                 <li class="budget-row ${it.enabled ? "" : "is-off"} ${it.confirmed ? "is-confirmed" : ""}" data-id="${it.id}">
                   <div class="budget-row-left">
@@ -2285,6 +2303,7 @@ function initBudget() {
                           ${Object.entries(PAY_METHODS).map(([k, v]) => `<option value="${k}" ${pm === k ? "selected" : ""}>${v.label}</option>`).join("")}
                         </select>
                         ${payerSelect}
+                        ${transitBtn}
                         <span>단가 ${Math.round(it.amount).toLocaleString("ko-KR")}${unit}${taxNote}</span>
                       </div>
                     </div>
@@ -2944,7 +2963,261 @@ function initBudget() {
     resyncAllConfirmedTransactions();
     saveState();
   }
+  window.addEventListener("apply-transit-preset", (e) => {
+    const preset = e.detail;
+    if (!preset) return;
+    const t1 = state.items.find((it) => it.id === "t1");
+    const t8 = state.items.find((it) => it.id === "t8");
+    if (t1) {
+      t1.amount = preset.thuFare;
+      t1.title = preset.thuTitle;
+      t1.payMethod = preset.payMethod;
+      syncItemTransaction(t1);
+    }
+    if (t8) {
+      t8.amount = preset.monFare;
+      t8.title = preset.monTitle;
+      t8.payMethod = preset.payMethod;
+      syncItemTransaction(t8);
+    }
+    saveState();
+    renderAllBudget();
+  });
+
   renderAllBudget();
+}
+
+const TRANSIT_GUIDES = {
+  keisei_keikyu: {
+    tab: "② 게이세이·아사쿠사·게이큐",
+    title: "게이세이선 ↔ 도영 아사쿠사선 ↔ 게이큐선 직통·환승",
+    pills: ["편도 1,618~1,957엔 (IC)", "왕복 약 3,300~3,900엔", "소요 1시간 40분~2시간", "Suica 자동정산"],
+    preset: {
+      thuFare: 1813,
+      thuTitle: "[목] 나리타 T3 → 아사쿠사·게이큐선 → 게이큐 히가시카나가와",
+      monFare: 1957,
+      monTitle: "[월] 요코하마 → 게이큐·아사쿠사·액세스특급 → 나리타 T3",
+      payMethod: "suica"
+    },
+    sections: [
+      {
+        heading: "💡 원리 및 요금 (표 예매 불필요)",
+        list: [
+          "게이세이선(공항) ↔ 도영 아사쿠사선(도심) ↔ 게이큐선(시나가와·요코하마)이 하나로 연결되어 직통 운행합니다.",
+          "<strong>나리타 스카이 액세스선(주황색 '액세스 특급')</strong>: 요코하마역 약 <strong>1,957엔</strong> / 게이큐 히가시카나가와역 약 <strong>1,813엔</strong> (약 1시간 40~55분)",
+          "<strong>게이세이 본선(파란색 '특급·쾌속특급')</strong>: 요코하마역 약 <strong>1,618~1,792엔</strong> (약 1시간 55분~2시간 10분)",
+          "특급 요금 없는 일반 열차라 <strong>모바일 Suica/PASMO만 찍고 타면 자동 정산</strong>됩니다."
+        ]
+      },
+      {
+        heading: "✈️ 목요일 입국 타는 법 (공항제2·3빌딩역 → 요코하마/탄마치)",
+        ordered: true,
+        list: [
+          "공항제2·3빌딩역 <strong>일반 개찰구</strong>로 들어가 <strong>'오시아게(押上)·도영 아사쿠사선 방면'</strong> 승강장으로 이동합니다. (스카이라이너 전용 홈 X)",
+          "전광판에 <strong>'하네다공항(羽田空港)'</strong> 또는 <strong>'니시마고메(西馬込)'</strong>행이 오면 탑승 → 도쿄 도심을 거쳐 센가쿠지·시나가와까지 직통 이동.",
+          "<strong>센가쿠지(泉岳寺)</strong> 또는 <strong>시나가와(品川)</strong>에서 내려 같은 승강장(또는 건너편)의 <strong>'요코하마·미사키구치·우라가(横浜·三崎口·浦賀)' 방면 쾌특/특급</strong>으로 1번 환승합니다. (요코하마 방면 직통열차가 걸리면 환승 0회!)",
+          "<strong>조나단 탄마치점 팁</strong>: 게이큐 히가시카나가와역은 쾌특이 통과하므로 가나가와신마치/요코하마에서 보통열차로 1정거장 가거나, 요코하마역에서 도큐 도요코선 1정거장(탄마치역)을 타시면 바로 앞입니다."
+        ]
+      },
+      {
+        heading: "🛫 월요일 귀국 타는 법 (요코하마 → 공항제2·3빌딩역)",
+        ordered: true,
+        list: [
+          "요코하마역 <strong>게이큐선</strong> 승강장(시나가와 방면)에서 <strong>'나리타공항(成田空港)'행</strong> 직통열차(에어포트 쾌특 / 액세스 특급)를 타면 <strong>환승 없이 공항까지 직행</strong>합니다.",
+          "직통편 시간이 안 맞으면 시나가와/센가쿠지 또는 아오토 방면 열차를 탄 뒤, 같은 홈에서 나리타공항행으로 1번만 환승하세요."
+        ]
+      },
+      {
+        heading: "⚖️ 장단점",
+        list: [
+          "<strong>장점</strong>: 왕복 약 3,300~3,900엔으로 N'EX 왕복권(5,200엔)보다 1,300~1,900엔 저렴 · 발권 줄 없이 Suica로 바로 탑승 · 배차 간격이 촘촘함.",
+          "<strong>단점</strong>: 일반 통근형 열차(지정석 없음)라 출퇴근 시간 도심 구간에서는 캐리어를 들고 서서 갈 수 있고, N'EX보다 약 20~30분 더 걸립니다."
+        ]
+      }
+    ]
+  },
+  keisei_jr: {
+    tab: "① 게이세이 + 닛포리 JR",
+    title: "게이세이 본선 특급 + 닛포리 환승 JR 게이힌도호쿠선",
+    pills: ["편도 1,668엔 (IC)", "왕복 약 3,336엔", "소요 1시간 50분~2시간", "조나단 탄마치 최적"],
+    preset: {
+      thuFare: 1668,
+      thuTitle: "[목] 나리타 T3 → 게이세이특급(닛포리) → JR 히가시카나가와",
+      monFare: 1668,
+      monTitle: "[월] 히가시카나가와/요코하마 → 닛포리(JR) → 게이세이특급 나리타",
+      payMethod: "suica"
+    },
+    sections: [
+      {
+        heading: "💰 요금 & 구간 내역 (IC 기준)",
+        list: [
+          "게이세이 본선 특급 (공항제2·3빌딩 → 닛포리): <strong>1,052엔</strong> (약 70~75분)",
+          "JR 게이힌도호쿠선 (닛포리 → 히가시카나가와): <strong>616엔</strong> (약 45~50분)",
+          "<strong>합계 편도 1,668엔</strong> (종이표 1,680엔) · 스카이라이너(36분) 이용 시 +1,505엔 추가되어 총 ~3,173엔."
+        ]
+      },
+      {
+        heading: "🚉 환승 & 이동 포인트",
+        ordered: true,
+        list: [
+          "공항제2·3빌딩역에서 파란색 안내판 <strong>게이세이 본선 특급(京成上野행)</strong> 승차.",
+          "<strong>닛포리(日暮里)역</strong> 하차 후 'JR선 환승 개찰구'에 Suica 1번만 태그하면 바로 JR 승강장으로 연결됩니다.",
+          "JR 게이힌도호쿠선(요코하마·오후나 방면) 탑승 후 <strong>히가시카나가와역</strong> 하차 → 도보 7분이면 조나단 탄마치점 도착!"
+        ]
+      },
+      {
+        heading: "⚖️ 장단점",
+        list: [
+          "<strong>장점</strong>: 최저가(1,668엔)이며, 공항에서 시발역에 가깝고 닛포리 환승 동선이 아주 단순합니다.",
+          "<strong>단점</strong>: 닛포리~요코하마 구간 JR 퇴근/출근 시간에는 좌석이 찰 수 있습니다."
+        ]
+      }
+    ]
+  },
+  jr_rapid: {
+    tab: "③ JR 소부·요코스카 쾌속",
+    title: "JR 소부선 쾌속 · 요코스카선 직통 (일반열차)",
+    pills: ["편도 2,068엔 (IC)", "왕복 4,136엔", "환승 0회 직통", "소요 약 2시간"],
+    preset: {
+      thuFare: 2068,
+      thuTitle: "[목] 나리타 T3 → JR 소부·요코스카선 쾌속 직통 → 요코하마",
+      monFare: 2068,
+      monTitle: "[월] 요코하마 → JR 요코스카·소부선 쾌속 직통 → 나리타 T3",
+      payMethod: "suica"
+    },
+    sections: [
+      {
+        heading: "🚆 특징 & 요금",
+        list: [
+          "N'EX와 같은 JR 선로를 달리지만 <strong>특급 요금이 없는 일반 쾌속 직통열차</strong>(즈시·구리하마행 / 나리타공항행).",
+          "<strong>편도 2,068엔</strong> (IC 기준 · 종이표 2,090엔) / 왕복 <strong>4,136엔</strong>.",
+          "중간에 갈아탈 필요 없이 <strong>공항제2·3빌딩역 ↔ 요코하마역 1번에 직통</strong>으로 연결됩니다."
+        ]
+      },
+      {
+        heading: "💺 이용 팁",
+        list: [
+          "전철 4·5호차에 2층 유료 지정석(그린차, 사전 Suica 구매 +1,550엔)이 있지만, 일반 차량은 Suica만 찍고 자유석으로 타면 됩니다.",
+          "<strong>주의</strong>: 배차 간격이 약 1시간에 1대 꼴로 드물고, 도쿄역~시나가와~요코하마 구간에서는 출퇴근 승객으로 붐빌 수 있습니다."
+        ]
+      }
+    ]
+  },
+  nex_round: {
+    tab: "④ N'EX 왕복권 (5,200엔)",
+    title: "N'EX TOKYO Round Trip Ticket (외국인 전용 할인)",
+    pills: ["왕복 5,200엔 (편도 2,600엔)", "정상가 대비 42%↓", "소요 약 1시간 30분", "전석 지정석"],
+    preset: {
+      thuFare: 2600,
+      thuTitle: "[목] 나리타 T3 → N'EX 왕복권 직통 → 요코하마 (2,600엔)",
+      monFare: 2600,
+      monTitle: "[월] 요코하마 → N'EX 왕복권 직통 → 나리타 T3 (2,600엔)",
+      payMethod: "card_suica"
+    },
+    sections: [
+      {
+        heading: "🎫 가격 & 할인 혜택 (여권 필수)",
+        list: [
+          "<strong>N'EX 왕복 티켓: 5,200엔</strong> (14일 유효 · 편도당 2,600엔 꼴 · 일반석 지정석 포함).",
+          "요코하마역 N'EX 정상 왕복 요금(4,480엔 × 2 = 8,960엔) 대비 <strong>3,760엔(약 42%) 할인</strong>!",
+          "<strong>구매</strong>: 공항제2·3빌딩역 JR 매표소 또는 여권 스캐너가 있는 지정석 발권기(또는 JR-EAST Train Reservation 온라인 예매 후 수령)."
+        ]
+      },
+      {
+        heading: "🕒 주요 시간표 (공항제2·3빌딩 ↔ 요코하마)",
+        list: [
+          "<strong>목요일 입국 (공항 → 요코하마)</strong>: <code>18:48→20:23</code> · <code>19:15→20:47</code> · <code>19:48→21:22</code> · <code>20:47→22:14</code>",
+          "<strong>월요일 귀국 (요코하마 → 공항)</strong>: <code>06:22→07:54</code> · <code>06:56→08:32</code> · <code>07:17→08:58</code>"
+        ]
+      },
+      {
+        heading: "⚠️ JR 환승 주의사항",
+        list: [
+          "요코하마역에서 개찰구 밖으로 나가지 않고 JR 보통열차로 갈아타면 히가시카나가와·신요코하마역까지 추가 운임 없이 갈 수 있습니다.",
+          "단, 히가시카나가와역 개찰구를 나가서 식사 후 다시 탈 때는 거기서 여정이 종료되므로 이후 1정거장 운임만 Suica로 찍으시면 됩니다."
+        ]
+      }
+    ]
+  }
+};
+
+function initTransitModal() {
+  const modal = document.getElementById("transit-modal");
+  const tabsEl = document.getElementById("transit-tabs");
+  const bodyEl = document.getElementById("transit-body");
+  if (!modal || !tabsEl || !bodyEl) return;
+
+  let activeKey = "keisei_keikyu";
+
+  function renderTransitModal(key) {
+    activeKey = TRANSIT_GUIDES[key] ? key : "keisei_keikyu";
+    const g = TRANSIT_GUIDES[activeKey];
+
+    tabsEl.innerHTML = Object.entries(TRANSIT_GUIDES)
+      .map(([k, val]) => `<button class="transit-tab ${k === activeKey ? "active" : ""}" type="button" data-transit-tab="${k}">${val.tab}</button>`)
+      .join("");
+
+    bodyEl.innerHTML = `
+      <h4 style="margin:0 0 8px;font-size:15px;font-weight:800;">${g.title}</h4>
+      <div class="transit-summary-pills">
+        ${g.pills.map((p) => `<span class="transit-pill">${p}</span>`).join("")}
+      </div>
+      ${g.sections.map((sec) => `
+        <div class="transit-section">
+          <h4>${sec.heading}</h4>
+          <${sec.ordered ? "ol" : "ul"}>
+            ${sec.list.map((li) => `<li>${li}</li>`).join("")}
+          </${sec.ordered ? "ol" : "ul"}>
+        </div>
+      `).join("")}
+      <div class="transit-footer">
+        <span class="muted" style="font-size:12px;">이 교통편 요금을 예산(목·월 공항 이동)에 바로 반영할 수 있어요.</span>
+        <button class="btn btn-dark" type="button" data-apply-transit="${activeKey}">예산(목·월)에 적용</button>
+      </div>
+    `;
+  }
+
+  function openTransitModal(key) {
+    renderTransitModal(key);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-transit]");
+    if (trigger) {
+      openTransitModal(trigger.dataset.transit);
+      return;
+    }
+    const tabBtn = e.target.closest("[data-transit-tab]");
+    if (tabBtn) {
+      renderTransitModal(tabBtn.dataset.transitTab);
+      return;
+    }
+    const applyBtn = e.target.closest("[data-apply-transit]");
+    if (applyBtn) {
+      const g = TRANSIT_GUIDES[applyBtn.dataset.applyTransit];
+      if (g?.preset) {
+        window.dispatchEvent(new CustomEvent("apply-transit-preset", { detail: g.preset }));
+        applyBtn.textContent = "✓ 예산에 반영됨!";
+        setTimeout(() => {
+          applyBtn.textContent = "예산(목·월)에 적용";
+        }, 1600);
+      }
+    }
+  });
+
+  document.getElementById("transit-close")?.addEventListener("click", () => {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
 }
 
 renderSchedule("thu");
@@ -2959,3 +3232,4 @@ renderTabelogFilters();
 renderTabelogGrid();
 initChecklist();
 initBudget();
+initTransitModal();
