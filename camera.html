@@ -81,7 +81,17 @@
           <button class="mini-pill" id="btn-overlay-eye" type="button" aria-pressed="true" title="오버레이 보이기/숨기기">👁️ 표시</button>
           <button class="mini-pill" id="btn-overlay-lock" type="button" aria-pressed="false" title="잠그면 오버레이 위에서도 카메라 핀치 줌 가능">🔓 이동</button>
         </div>
+        <div class="overlay-panel-row">
+          <label class="slider-label" for="rotate-range">
+            <span>회전</span>
+            <strong id="rotate-val">0°</strong>
+          </label>
+          <input id="rotate-range" type="range" min="-180" max="180" step="1" value="0" />
+          <button class="mini-pill" id="btn-rotate-90" type="button" title="시계 방향 90도 회전">↻ 90°</button>
+          <button class="mini-pill" id="btn-rotate-reset" type="button" title="회전 각도 초기화">0°</button>
+        </div>
         <div class="overlay-panel-row overlay-presets">
+          <button class="mini-pill" id="btn-overlay-crop" type="button">✂️ 자르기</button>
           <button class="mini-pill" id="btn-preset-full" type="button">전체 겹치기</button>
           <button class="mini-pill" id="btn-preset-pip" type="button">우상단 작게</button>
           <button class="mini-pill" id="btn-preset-center" type="button">중앙</button>
@@ -142,6 +152,42 @@
           <button class="cam-action-btn primary" id="btn-share-save" type="button">📲 사진첩에 저장 / 공유</button>
           <a class="cam-action-btn" id="btn-download-save" download="pilgrimage-shot.jpg" href="#">⬇️ 파일 저장</a>
         </div>
+      </div>
+    </div>
+
+    <!-- Image Crop & 90° Rotate Modal -->
+    <div class="crop-modal hidden" id="crop-modal" role="dialog" aria-modal="true" aria-label="참고 이미지 자르기">
+      <div class="crop-header">
+        <button class="cam-pill" id="btn-crop-cancel" type="button">취소</button>
+        <div class="crop-header-tools">
+          <button class="cam-pill" id="btn-crop-rotate90" type="button">↻ 90°</button>
+          <button class="cam-pill" id="btn-crop-restore" type="button">원본 복원</button>
+        </div>
+        <button class="cam-pill active" id="btn-crop-apply" type="button">적용</button>
+      </div>
+      <div class="crop-stage" id="crop-stage">
+        <div class="crop-img-wrap" id="crop-img-wrap">
+          <img id="crop-source-img" alt="자르기 대상 이미지" draggable="false" />
+          <div class="crop-rect" id="crop-rect">
+            <div class="crop-grid" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <button class="crop-handle nw" data-corner="nw" type="button" aria-label="좌상단 모서리 조절"></button>
+            <button class="crop-handle ne" data-corner="ne" type="button" aria-label="우상단 모서리 조절"></button>
+            <button class="crop-handle sw" data-corner="sw" type="button" aria-label="좌하단 모서리 조절"></button>
+            <button class="crop-handle se" data-corner="se" type="button" aria-label="우하단 모서리 조절"></button>
+          </div>
+        </div>
+      </div>
+      <div class="crop-ratios" id="crop-ratios" aria-label="자르기 비율">
+        <button class="mini-pill active" data-crop-ratio="free" type="button">자유</button>
+        <button class="mini-pill" data-crop-ratio="16:9" type="button">16:9</button>
+        <button class="mini-pill" data-crop-ratio="4:3" type="button">4:3</button>
+        <button class="mini-pill" data-crop-ratio="1:1" type="button">1:1</button>
+        <button class="mini-pill" data-crop-ratio="3:4" type="button">3:4</button>
+        <button class="mini-pill" data-crop-ratio="9:16" type="button">9:16</button>
       </div>
     </div>
   </div>

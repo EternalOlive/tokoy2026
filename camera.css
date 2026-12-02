@@ -181,7 +181,7 @@ body {
   touch-action: none;
   pointer-events: auto;
   cursor: move;
-  transform-origin: top left;
+  transform-origin: center center;
 }
 
 .overlay-box.locked {
@@ -380,6 +380,7 @@ body {
 }
 
 #opacity-range,
+#rotate-range,
 #zoom-range {
   flex: 1;
   min-width: 0;
@@ -647,4 +648,169 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+/* Crop Modal */
+.crop-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #070709;
+  display: flex;
+  flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  touch-action: none;
+}
+
+.crop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.crop-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crop-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.crop-img-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#crop-source-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.crop-rect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62);
+  touch-action: none;
+  cursor: move;
+}
+
+.crop-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.crop-grid span {
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.crop-grid span:nth-child(3n) {
+  border-right: 0;
+}
+
+.crop-grid span:nth-child(n + 7) {
+  border-bottom: 0;
+}
+
+.crop-handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  touch-action: none;
+}
+
+.crop-handle::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  border: 2px solid #111;
+}
+
+.crop-handle.nw {
+  left: -14px;
+  top: -14px;
+  cursor: nwse-resize;
+}
+
+.crop-handle.nw::after {
+  left: 7px;
+  top: 7px;
+}
+
+.crop-handle.ne {
+  right: -14px;
+  top: -14px;
+  cursor: nesw-resize;
+}
+
+.crop-handle.ne::after {
+  right: 7px;
+  top: 7px;
+}
+
+.crop-handle.sw {
+  left: -14px;
+  bottom: -14px;
+  cursor: nesw-resize;
+}
+
+.crop-handle.sw::after {
+  left: 7px;
+  bottom: 7px;
+}
+
+.crop-handle.se {
+  right: -14px;
+  bottom: -14px;
+  cursor: nwse-resize;
+}
+
+.crop-handle.se::after {
+  right: 7px;
+  bottom: 7px;
+}
+
+.crop-ratios {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.crop-ratios .mini-pill.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
 }
