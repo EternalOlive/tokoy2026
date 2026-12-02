@@ -630,17 +630,12 @@ let dayLayerGroup = null;
 let showPinLabels = true;
 let currentDayKey = "thu";
 
-function getSpotPinIcon(name) {
+function getSpotPinShape(name) {
   const s = name || "";
-  if (/숙소|호텔|가조엔/.test(s)) return "🏨";
-  if (/나리타|공항|역|N'EX|단마치/.test(s) && !/조나단/.test(s)) return "🚆";
-  if (/츠지한|조나단|피자|스시|d47|나폴리탄|야키소바|식당/.test(s)) return "🍽️";
-  if (/티세레모니|카페|람브르|디저트/.test(s)) return "☕";
-  if (/문구|이토야|큐쿄도|사브로|페이퍼/.test(s)) return "✏️";
-  if (/돈키|빈티지|로프트|센비키야|ether|스파이럴|마켓|아카렌가/.test(s)) return "🛍️";
-  if (/지브리|파칭코|하이랜드|박물관|미술관|다이코쿠/.test(s)) return "🎢";
-  if (/육교|골목|힐즈|트리|천국|폭포|타누키|오이시|센겐|공원|부두|타워/.test(s)) return "📷";
-  return "📍";
+  if (/츠지한|조나단|피자|스시|d47|나폴리탄|야키소바|식당|티세레모니|카페|람브르|디저트/.test(s)) return "food";
+  if (/돈키|빈티지|로프트|센비키야|ether|스파이럴|마켓|아카렌가|문구|이토야|큐쿄도|사브로|페이퍼/.test(s)) return "shop";
+  if (/육교|골목|힐즈|트리|천국|폭포|타누키|오이시|센겐|공원|부두|타워/.test(s)) return "photo";
+  return "activity";
 }
 
 function renderDayMap(dayKey) {
@@ -664,12 +659,12 @@ function renderDayMap(dayKey) {
   if (labelEl) labelEl.textContent = SCHEDULES[dayKey].title.split("—")[0].trim() + " 동선";
 
   const latlngs = cfg.points.map((pt, i) => {
-    const pinEmoji = getSpotPinIcon(pt.name);
+    const shape = getSpotPinShape(pt.name);
     const icon = L.divIcon({
       className: "",
-      html: `<div class="day-pin" style="background:${cfg.color}" title="${i + 1}. ${pt.name}">${pinEmoji}</div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14]
+      html: `<div class="day-pin day-pin-${shape}" style="background:${cfg.color}" title="${i + 1}. ${pt.name}"><span>${i + 1}</span></div>`,
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
     });
     const marker = L.marker([pt.lat, pt.lng], { icon })
       .bindPopup(
