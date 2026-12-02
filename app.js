@@ -445,13 +445,6 @@ const RECOMMENDATIONS = [
     query: "JBS 渋谷 道玄坂"
   },
   {
-    cat: "culture",
-    badge: "⛩️ 도쿄 대표 신사 · 테마별 5선",
-    title: "고아미 신사 (금전운) · 아타고 신사 (출세운) · 도쿄 다이진구 (연애운)",
-    desc: "• 고아미 신사(니혼바시): 동전 씻기(제니아라이) 금전운·액운 막기 (츠지한 인근)\n• 아타고 신사(가미야초): 86개 출세의 돌계단 (아자부다이·도쿄타워 인근)\n• 메이지 진구(하라주쿠): 도쿄 최대 숲 신사·가내평안\n• 도쿄 다이진구(이다바시): 연애·인연 맺기 1위(스즈란 부적)\n• 간다 묘진(오차노미즈): 사업번창·IT/애니 부적 (히지리바시 바로 옆)",
-    query: "小網神社 日本橋"
-  },
-  {
     cat: "food",
     badge: "추가 추천 · 말차/고급스시",
     title: "아사쿠사 스즈키엔(말차 1~7단계) & 긴자 미코스시",
@@ -1195,6 +1188,75 @@ const TABELOG_CAFES_50 = [
   { r: 50, n: "珈琲 王城 (커피 오죠)", area: "east", loc: "우에노", note: "우에노 레트로 킷사텐 파르페", pick: "금(우에노)" }
 ];
 
+const SHRINE_SPOTS = [
+  {
+    name: "⛩️ 고아미 신사 (小網神社 · 니혼바시)",
+    hours: "금전운 · 강운 · 액운 막기",
+    tip: "경내 샘물에 동전·지폐를 씻으면 재물운이 붙는 '제니아라이(銭洗い)'로 유명. 금요일 츠지한·긴자 동선 인근.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Koami_Jinja_(Tokyo)_20170108.jpg?width=800",
+    query: "小網神社 日本橋"
+  },
+  {
+    name: "⛩️ 아타고 신사 (愛宕神社 · 가미야초)",
+    hours: "출세운 · 성공운",
+    tip: "가파른 86개 '출세의 돌계단'으로 유명. 토요일 아자부다이 힐즈·도쿄타워 야경 동선 바로 옆.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Atago-jinja_(Minato,_Tokyo)_Sando2.jpg?width=800",
+    query: "愛宕神社 港区"
+  },
+  {
+    name: "⛩️ 메이지 진구 (明治神宮 · 하라주쿠)",
+    hours: "가내평안 · 인연 · 도쿄 최대 신사",
+    tip: "하라주쿠역 바로 옆 거대한 숲길과 대형 도리이. 금요일 오모테산도·하라주쿠 쇼핑 전후 산책 추천.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Meiji_Jingu_torii_2019.jpg?width=800",
+    query: "明治神宮 原宿"
+  },
+  {
+    name: "⛩️ 도쿄 다이진구 (東京大神宮 · 이다바시)",
+    hours: "연애운 · 좋은 인연(縁結び) 1위",
+    tip: "도쿄에서 인연/연애운으로 가장 유명한 신사. 귀여운 스즈란(은방울꽃) 오마모리가 시그니처.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Daijingu_2010.jpg?width=800",
+    query: "東京大神宮 飯田橋"
+  },
+  {
+    name: "⛩️ 간다 묘진 (神田明神 · 오차노미즈)",
+    hours: "사업번창 · 승부운 · IT/애니 부적",
+    tip: "전자기기 보호 부적과 애니 콜라보 에마로 유명. 스즈메(히지리바시)·체인소맨(온다자카) 성지 바로 옆.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanda_Myojin_-01.jpg?width=800",
+    query: "神田明神 千代田区"
+  },
+  {
+    name: "🍙 다카기 신사 (高木神社 · 오시아게)",
+    hours: "인연 · 귀여운 주먹밥(오무스비) 오마모리",
+    tip: "'무스비(인연 맺기)'와 주먹밥을 결합한 신사! 하얀 주먹밥 모양 '오무스비 오마모리'와 스카이트리 뷰로 인기.",
+    img: "images/shrine_takagi_omusubi.jpg",
+    query: "高木神社 墨田区"
+  }
+];
+
+function renderShrines() {
+  const grid = document.getElementById("shrines-grid");
+  if (!grid) return;
+  grid.innerHTML = SHRINE_SPOTS.map(
+    (s, idx) => `
+    <article class="anime-card">
+      <div class="anime-media">
+        <img src="${s.img}" alt="${s.name}" loading="lazy" referrerpolicy="no-referrer" />
+        <span class="anime-caption">${s.hours}</span>
+      </div>
+      <div class="anime-body">
+        <div>
+          <h3><span class="card-num">${idx + 1}</span>${s.name}</h3>
+          <p>${s.tip}</p>
+        </div>
+        <div class="anime-links">
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}" target="_blank" rel="noopener noreferrer">구글 지도</a>
+          <a class="map-link" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(s.query + " 御守")}" target="_blank" rel="noopener noreferrer">부적 사진</a>
+        </div>
+      </div>
+    </article>`
+  ).join("");
+}
+
 function renderStationery() {
   const grid = document.getElementById("stationery-grid");
   if (!grid) return;
@@ -1521,6 +1583,18 @@ const EXPLORE_MAP_PINS = {
       { name: "긴자 로프트", lat: 35.6738, lng: 139.7655, query: "銀座ロフト", shape: "shop" }
     ]
   },
+  shrines: {
+    label: "⛩️ 도쿄 유명 신사 6선",
+    color: "#dc2626",
+    points: [
+      { name: "고아미 신사(금전운)", lat: 35.6844, lng: 139.7803, query: "小網神社 日本橋", shape: "activity" },
+      { name: "아타고 신사(출세운)", lat: 35.6646, lng: 139.7484, query: "愛宕神社 港区", shape: "activity" },
+      { name: "메이지 진구(하라주쿠)", lat: 35.6764, lng: 139.6993, query: "明治神宮 原宿", shape: "activity" },
+      { name: "도쿄 다이진구(연애운)", lat: 35.7002, lng: 139.7470, query: "東京大神宮 飯田橋", shape: "activity" },
+      { name: "간다 묘진(사업·IT부적)", lat: 35.7020, lng: 139.7679, query: "神田明神 千代田区", shape: "activity" },
+      { name: "🍙 다카기 신사(주먹밥 부적)", lat: 35.7155, lng: 139.8147, query: "高木神社 墨田区", shape: "activity" }
+    ]
+  },
   saved: {
     label: "📌 내 구글지도 북마크 스팟",
     color: "#059669",
@@ -1540,12 +1614,7 @@ const EXPLORE_MAP_PINS = {
       { name: "오에도 골동품 시장", lat: 35.6769, lng: 139.7640, query: "東京国際フォーラム 大江戸骨董市", shape: "shop" },
       { name: "센비키야 총본점", lat: 35.6869, lng: 139.7745, query: "千疋屋総本店 日本橋本店", shape: "shop" },
       { name: "스파이럴 마켓(아오야마)", lat: 35.6641, lng: 139.7122, query: "スパイラルマーケット 青山", shape: "shop" },
-      { name: "보석함 캔(에큐트 우에노)", lat: 35.7138, lng: 139.7773, query: "HANAGATAYA エキュート上野", shape: "shop" },
-      { name: "⛩️ 고아미 신사(금전운)", lat: 35.6844, lng: 139.7803, query: "小網神社 日本橋", shape: "activity" },
-      { name: "⛩️ 아타고 신사(출세운)", lat: 35.6646, lng: 139.7484, query: "愛宕神社 港区", shape: "activity" },
-      { name: "⛩️ 메이지 진구(하라주쿠)", lat: 35.6764, lng: 139.6993, query: "明治神宮 原宿", shape: "activity" },
-      { name: "⛩️ 도쿄 다이진구(연애운)", lat: 35.7002, lng: 139.7470, query: "東京大神宮 飯田橋", shape: "activity" },
-      { name: "⛩️ 간다 묘진(사업·IT부적)", lat: 35.7020, lng: 139.7679, query: "神田明神 千代田区", shape: "activity" }
+      { name: "보석함 캔(에큐트 우에노)", lat: 35.7138, lng: 139.7773, query: "HANAGATAYA エキュート上野", shape: "shop" }
     ]
   }
 };
@@ -1674,6 +1743,7 @@ renderSchedule("thu");
 renderIllum();
 renderAnime();
 renderStationery();
+renderShrines();
 renderSavedGems();
 renderRecs("all");
 renderBackups();
