@@ -72,11 +72,21 @@
     <section id="view-explore" class="view-panel" aria-label="스팟 탐색">
       <div class="card compact-card">
         <div class="subtab-bar" role="tablist" aria-label="스팟 카테고리">
-          <button class="subtab active" data-sub="illum" type="button">✨ 트리·야경·타워 (10)</button>
-          <button class="subtab" data-sub="anime" type="button">🎞️ 애니 성지 (10)</button>
+          <button class="subtab active" data-sub="illum" type="button">✨ 트리·야경·타워 (12)</button>
+          <button class="subtab" data-sub="anime" type="button">🎞️ 성지·영화 (12)</button>
           <button class="subtab" data-sub="stationery" type="button">✏️ 문구 6선</button>
           <button class="subtab" data-sub="saved" type="button">📌 내 북마크</button>
           <button class="subtab" data-sub="recs" type="button">🎁 추천·그릇·체험</button>
+        </div>
+
+        <div class="explore-map-box">
+          <div class="map-box-head">
+            <div>
+              <strong id="explore-map-label">✨ 트리·야경·타워 지도</strong>
+              <span class="map-hint">핀 클릭 시 구글 지도 열기</span>
+            </div>
+          </div>
+          <div id="explore-map" aria-label="스팟 탐색 인터랙티브 지도"></div>
         </div>
 
         <div id="sub-illum" class="subpanel active">

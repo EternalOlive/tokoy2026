@@ -368,6 +368,22 @@ const ILLUM_SPOTS = [
     img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
     query: "増上寺",
     photoQuery: "増上寺 東京タワー"
+  },
+  {
+    name: "🌉 오다이바 해변공원 (레인보우 브릿지 + 도쿄타워)",
+    hours: "상시 (일몰·블루아워 추천)",
+    tip: "자유의 여신상~아쿠아시티 앞 산책로에서 줌(2~3배)으로 찍으면 레인보우 브릿지 다리 아치 정중앙 뒤로 도쿄타워가 들어오는 대표 뷰.",
+    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    query: "お台場海浜公園 自由の女神像",
+    photoQuery: "お台場 レインボーブリッジ 東京タワー 夜景"
+  },
+  {
+    name: "🌉 레인보우 브릿지 산책로 (다리 위 도쿄타워 뷰)",
+    hours: "09:00~21:00 (동절기 18:00 / 셋째 월 휴무)",
+    tip: "시바우라 부두 쪽 북쪽 루트(North Route) 보행로를 걸으며 운하와 빌딩숲 너머 도쿄타워를 바라보는 다리 위 뷰.",
+    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    query: "レインボーブリッジ 遊歩道 芝浦",
+    photoQuery: "レインボーブリッジ 遊歩道 東京タワー"
   }
 ];
 
@@ -910,15 +926,37 @@ const ANIME_SPOTS = [
   },
   {
     title: "시간을 달리는 소녀",
-    place: "나카이역 시계탑 · 테츠가쿠도 공원 · 도쿄국립박물관",
+    place: "나카이역 시계탑 · 테츠가쿠도 공원",
     scenes: [
       "나카이역 상점가 시계탑 아치: 마코토가 하교하며 지나가던 동네 아치 문",
-      "테츠가쿠도 공원 야구장: 마코토·치아키·코스케가 캐치볼하던 언덕 공터",
-      "도쿄 국립박물관(우에노): 치아키가 복원하던 그림이 있던 미술관"
+      "테츠가쿠도 공원 야구장: 마코토·치아키·코스케가 캐치볼하던 언덕 공터"
     ],
     img: "https://mblogthumb-phinf.pstatic.net/MjAyMTA3MjBfMTc4/MDAxNjI2NzUxNjA3NjY2.UqFV9S8PO3FXQo8EC5Y8LdjWVBlLI7PKX1wr0y3_X_Eg.j9nRrsVIBsxT_Vmm8c-my1ZREMuhBAWbCGxxVylq_0gg.PNG.sunwan2922/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%283235%29.png?type=w800",
     mapQuery: "中井駅 東京",
     shotQuery: "시간을 달리는 소녀 나카이역 성지순례 비교"
+  },
+  {
+    title: "시간을 달리는 소녀 (박물관)",
+    place: "도쿄 국립박물관 (우에노)",
+    scenes: [
+      "본관 중앙 대계단·전시실: 마코토와 치아키가 복원된 그림을 보며 대화하던 박물관",
+      "이모 마녀 아줌마가 일하던 복원실 배경"
+    ],
+    img: "https://mblogthumb-phinf.pstatic.net/MjAyMTA3MjBfMTc4/MDAxNjI2NzUxNjA3NjY2.UqFV9S8PO3FXQo8EC5Y8LdjWVBlLI7PKX1wr0y3_X_Eg.j9nRrsVIBsxT_Vmm8c-my1ZREMuhBAWbCGxxVylq_0gg.PNG.sunwan2922/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%283235%29.png?type=w800",
+    mapQuery: "東京国立博物館 上野",
+    shotQuery: "시간을 달리는 소녀 도쿄국립박물관"
+  },
+  {
+    title: "🎬 퍼펙트 데이즈 (도쿄 화장실 영화)",
+    place: "요요기 후카마치 소공원 · 하루노오가와 · 에비스 동쪽 공원",
+    scenes: [
+      "요요기 후카마치 소공원(시게루 반): 잠그면 불투명해지는 오렌지·핑크 투명 유리 화장실",
+      "하루노오가와 커뮤니티 파크(시게루 반): 요요기공원역 인근 블루·그린 투명 화장실",
+      "에비스 동쪽 공원(문어 공원, 마키 후미히코): 히라야마가 점심 샌드위치를 먹던 공원"
+    ],
+    img: "https://mblogthumb-phinf.pstatic.net/MjAxODAxMTZfNSAg/MDAxNTE2MTEzMTg1MjEw.gjlvGi0kEcqjjnrioyX6oRvp3rr56G3WHV0nP2vYdnAg.T4bBpx7r-yI_lljZuOGpIvU9WaGqjD5VYI3O_20eKy4g.JPEG.rofhdsl/01%ED%99%94_%EB%84%A4%EB%A6%AC%EB%A7%88_%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0_01.JPG?type=w800",
+    mapQuery: "代々木深町小公園",
+    shotQuery: "퍼펙트 데이즈 도쿄 화장실 로케이션"
   },
   {
     title: "너의 이름은.",
@@ -1347,6 +1385,134 @@ function switchView(viewName) {
   if (viewName === "schedule" && dayMapInstance) {
     setTimeout(() => dayMapInstance.invalidateSize(), 60);
   }
+  if (viewName === "explore") {
+    renderExploreMap(currentExploreSub);
+    if (exploreMapInstance) setTimeout(() => exploreMapInstance.invalidateSize(), 80);
+  }
+}
+
+const EXPLORE_MAP_PINS = {
+  illum: {
+    label: "✨ 트리·야경·도쿄타워 (12곳)",
+    color: "#db2777",
+    points: [
+      { name: "🎄 마루노우치 · KITTE", lat: 35.6807, lng: 139.7640, query: "丸の内仲通り イルミネーション", shape: "photo" },
+      { name: "🎄 아자부다이 힐즈", lat: 35.6615, lng: 139.7408, query: "麻布台ヒルズ", shape: "photo" },
+      { name: "🎄 도쿄 미드타운 롯폰기", lat: 35.6657, lng: 139.7311, query: "東京ミッドタウン 六本木", shape: "photo" },
+      { name: "✨ 케야키자카 루이비통 육교", lat: 35.6590, lng: 139.7302, query: "ルイ・ヴィトン 六本木ヒルズ店", shape: "photo" },
+      { name: "✨ 히가시아자부 1-3 골목", lat: 35.6583, lng: 139.7437, query: "1 Chome-3 Higashiazabu, Minato City, Tokyo", shape: "photo" },
+      { name: "🎄 에비스 가든 플레이스", lat: 35.6424, lng: 139.7132, query: "恵比寿ガーデンプレイス", shape: "photo" },
+      { name: "🗼 시바공원 지하주차장 계단", lat: 35.6552, lng: 139.7484, query: "芝公園4丁目 地下駐車場 階段 東京タワー", shape: "photo" },
+      { name: "🗼 아카바네바시역 교차로", lat: 35.6551, lng: 139.7439, query: "赤羽橋駅 赤羽橋口", shape: "photo" },
+      { name: "🗼 프린스 시바 공원", lat: 35.6558, lng: 139.7495, query: "プリンス芝公園", shape: "photo" },
+      { name: "🗼 조조지 본당·산몬", lat: 35.6574, lng: 139.7482, query: "増上寺", shape: "photo" },
+      { name: "🌉 오다이바 해변공원(브릿지+타워)", lat: 35.6298, lng: 139.7720, query: "お台場海浜公園 自由の女神像", shape: "photo" },
+      { name: "🌉 레인보우 브릿지 산책로", lat: 35.6383, lng: 139.7568, query: "レインボーブリッジ 遊歩道 芝浦", shape: "photo" }
+    ]
+  },
+  anime: {
+    label: "🎞️ 애니·영화 성지 (12곳)",
+    color: "#7c3aed",
+    points: [
+      { name: "하이큐!! 도쿄체육관", lat: 35.6794, lng: 139.7124, query: "東京体育館 千駄ヶ谷", shape: "activity" },
+      { name: "4월은 너의 거짓말 오이즈미", lat: 35.7496, lng: 139.5867, query: "大泉学園駅", shape: "activity" },
+      { name: "시간을 달리는 소녀 나카이역", lat: 35.7149, lng: 139.6871, query: "中井駅 東京", shape: "activity" },
+      { name: "시간을 달리는 소녀 도쿄국립박물관", lat: 35.7188, lng: 139.7765, query: "東京国立博物館 上野", shape: "activity" },
+      { name: "🎬 퍼펙트 데이즈(요요기 후카마치)", lat: 35.6673, lng: 139.6904, query: "代々木深町小公園", shape: "photo" },
+      { name: "🎬 퍼펙트 데이즈(에비스 문어공원)", lat: 35.6476, lng: 139.7127, query: "恵比寿東公園", shape: "photo" },
+      { name: "너의 이름은 스가 신사", lat: 35.6852, lng: 139.7226, query: "須賀神社 四谷", shape: "photo" },
+      { name: "날씨의 아이 타바타역", lat: 35.7380, lng: 139.7608, query: "田端駅 南口", shape: "photo" },
+      { name: "초속 5cm 산구바시 건널목", lat: 35.6795, lng: 139.6939, query: "参宮橋駅", shape: "photo" },
+      { name: "디지몬 후지TV 오다이바", lat: 35.6270, lng: 139.7745, query: "フジテレビ お台場", shape: "activity" },
+      { name: "스즈메 히지리바시", lat: 35.6993, lng: 139.7654, query: "聖橋 御茶ノ水", shape: "photo" },
+      { name: "체인소맨 간다 온나자카", lat: 35.7016, lng: 139.7634, query: "神田明神 女坂", shape: "activity" },
+      { name: "언어의 정원 신주쿠교엔", lat: 35.6852, lng: 139.7101, query: "新宿御苑 日本庭園", shape: "photo" }
+    ]
+  },
+  stationery: {
+    label: "✏️ 나의 문구 여행기 (6곳)",
+    color: "#2563eb",
+    points: [
+      { name: "야마다 문구점(미타카)", lat: 35.7011, lng: 139.5615, query: "山田文具店 三鷹", shape: "shop" },
+      { name: "36 사브로(키치조지)", lat: 35.7043, lng: 139.5776, query: "36 サブロ 吉祥寺", shape: "shop" },
+      { name: "THINK OF THINGS(센다가야)", lat: 35.6736, lng: 139.7085, query: "THINK OF THINGS 原宿", shape: "shop" },
+      { name: "큐쿄도 긴자 본점", lat: 35.6716, lng: 139.7653, query: "鳩居堂 銀座本店", shape: "shop" },
+      { name: "긴자 이토야", lat: 35.6736, lng: 139.7676, query: "銀座 伊東屋", shape: "shop" },
+      { name: "긴자 로프트", lat: 35.6738, lng: 139.7655, query: "銀座ロフト", shape: "shop" }
+    ]
+  },
+  saved: {
+    label: "📌 내 구글지도 북마크 스팟",
+    color: "#059669",
+    points: [
+      { name: "kagamirock(하라주쿠)", lat: 35.6675, lng: 139.7073, query: "kagamirock 原宿", shape: "shop" },
+      { name: "ether(아오야마)", lat: 35.6626, lng: 139.7133, query: "ether 南青山", shape: "shop" },
+      { name: "사쿠라이 티 세레모니", lat: 35.6645, lng: 139.7126, query: "櫻井焙茶研究所", shape: "food" },
+      { name: "파이어키즈(긴자 나인)", lat: 35.6683, lng: 139.7618, query: "ファイアーキッズ 銀座ナイン店", shape: "shop" },
+      { name: "갓파바시 도구거리", lat: 35.7145, lng: 139.7888, query: "かっぱ橋道具街", shape: "shop" }
+    ]
+  },
+  recs: {
+    label: "🎁 추천 · 그릇 · 체험 스팟",
+    color: "#d97706",
+    points: [
+      { name: "d47 시부야 히카리에", lat: 35.6590, lng: 139.7034, query: "d47 MUSEUM 渋谷ヒカリエ", shape: "food" },
+      { name: "오에도 골동품 시장", lat: 35.6769, lng: 139.7640, query: "東京国際フォーラム 大江戸骨董市", shape: "shop" },
+      { name: "센비키야 총본점", lat: 35.6869, lng: 139.7745, query: "千疋屋総本店 日本橋本店", shape: "shop" },
+      { name: "스파이럴 마켓(아오야마)", lat: 35.6641, lng: 139.7122, query: "スパイラルマーケット 青山", shape: "shop" },
+      { name: "보석함 캔(에큐트 우에노)", lat: 35.7138, lng: 139.7773, query: "HANAGATAYA エキュート上野", shape: "shop" }
+    ]
+  }
+};
+
+let exploreMapInstance = null;
+let exploreLayerGroup = null;
+let currentExploreSub = "illum";
+
+function renderExploreMap(subKey) {
+  currentExploreSub = subKey || "illum";
+  const mapEl = document.getElementById("explore-map");
+  const labelEl = document.getElementById("explore-map-label");
+  if (!mapEl || typeof L === "undefined") return;
+
+  if (!exploreMapInstance) {
+    exploreMapInstance = L.map("explore-map", { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 19
+    }).addTo(exploreMapInstance);
+    exploreLayerGroup = L.layerGroup().addTo(exploreMapInstance);
+  }
+
+  exploreLayerGroup.clearLayers();
+  const cfg = EXPLORE_MAP_PINS[currentExploreSub];
+  if (!cfg || !cfg.points.length) return;
+  if (labelEl) labelEl.textContent = cfg.label;
+
+  const latlngs = cfg.points.map((pt, i) => {
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="day-pin day-pin-${pt.shape || "photo"}" style="background:${cfg.color}" title="${i + 1}. ${pt.name}"><span>${i + 1}</span></div>`,
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
+    });
+    const marker = L.marker([pt.lat, pt.lng], { icon })
+      .bindPopup(`<strong>${i + 1}. ${pt.name}</strong><br/><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.query)}" target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>`);
+    marker.bindTooltip(`${i + 1}. ${pt.name}`, {
+      permanent: true,
+      direction: "right",
+      offset: [10, 0],
+      className: "pin-label"
+    });
+    marker.addTo(exploreLayerGroup);
+    return [pt.lat, pt.lng];
+  });
+
+  if (latlngs.length > 1) {
+    exploreMapInstance.fitBounds(latlngs, { padding: [32, 32] });
+  } else {
+    exploreMapInstance.setView(latlngs[0], 14);
+  }
 }
 
 document.querySelectorAll(".nav-btn, .dock-btn").forEach((btn) => {
@@ -1360,6 +1526,8 @@ document.querySelectorAll(".subtab").forEach((btn) => {
     btn.classList.add("active");
     const panel = document.getElementById(`sub-${btn.dataset.sub}`);
     if (panel) panel.classList.add("active");
+    renderExploreMap(btn.dataset.sub);
+    if (exploreMapInstance) setTimeout(() => exploreMapInstance.invalidateSize(), 60);
   });
 });
 
