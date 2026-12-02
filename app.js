@@ -146,6 +146,13 @@ const SCHEDULES = {
         type: "spot",
         desc: "루이비통 케야키자카 육교(19분) → 세븐일레븐 5-2-1(9분) → 히가시아자부 1-3(15분) → 아자부다이 힐즈 트리. (아자부주반 '아마노야' 감미도코로 도보권)",
         query: "麻布台ヒルズ"
+      },
+      {
+        time: "덤 · 20시 전",
+        title: "🍵 [찻잎 쇼핑] 사보에 도쿄 (SABOE TOKYO · 아자부다이 힐즈)",
+        type: "shop",
+        desc: "아자부다이 힐즈 가든 플라자 C 1F! 오가타 신이치로 디렉팅 일본차 브랜드. 10가지 블렌딩 찻잎(T., Collection) 시향·구매 및 다구 구경.",
+        query: "SABOE TOKYO 麻布台ヒルズ"
       }
     ]
   },
@@ -422,6 +429,13 @@ const RECOMMENDATIONS = [
     title: "사쿠라이 재패니즈 티 익스피리언스",
     desc: "오모테산도(미나미아오야마) 위치. 금요일 ether 쇼핑 후 차 한잔하기 좋은 모던 일본차 바.",
     query: "櫻井焙茶研究所"
+  },
+  {
+    cat: "shopping",
+    badge: "🍵 찻잎 쇼핑 · 아자부다이 힐즈",
+    title: "사보에 도쿄 (SABOE TOKYO)",
+    desc: "아자부다이 힐즈 가든 플라자 C 1F. 10종 블렌딩 일본 찻잎(T., Collection) 시향·구매 및 다구·히가시야 과자.",
+    query: "SABOE TOKYO 麻布台ヒルズ"
   },
   {
     cat: "food",
