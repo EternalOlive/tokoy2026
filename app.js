@@ -552,29 +552,29 @@ const RECOMMENDATIONS = [
 ];
 
 const CHECKLIST_ITEMS = [
-  { label: "니베아 크림 케어 바디워시 w농후 보습 (649엔)", query: "ニベア クリームケア ボディウォッシュ 濃厚保湿" },
-  { label: "엄마 감기약 — 용각산 다이렉트 스틱 피치 16포 (龍角散ダイレクト スティック ピーチ)", img: "images/mom_ryukakusan.jpg", query: "龍角散ダイレクト スティック ピーチ 16包" },
-  { label: "우루리스 헤어오일 (검은색 × 1)", img: "images/myeongji_donki.jpg", query: "ウルリス ウォーターコンク ヘアオイル" },
-  { label: "비오레 더 바디 젖은 피부용 바디로션", query: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液" },
-  { label: "코세 메이크업 킵 미스트", query: "コーセー メイク キープ ミスト" },
-  { label: "멘소래담 립 퐁듀 로제 핑크", query: "メンソレータム リップフォンデュ ロゼピンク" },
-  { label: "니베아 크림", query: "ニベアクリーム 青缶" },
-  { label: "도지마롤 (백화점 지하)", query: "モンシェール 堂島ロール" },
-  { label: "기차역 에키벤 도시락", query: "東京駅 駅弁屋 祭" },
-  { label: "[로프트·명지] 치이카와 틴케이스", img: "images/myeongji_loft.jpg", query: "ちいかわ 缶ケース ロフト" },
-  { label: "[로프트·명지] 강아지 모눈 노트 (이상한 동물 과자 공방 × isshoni A6, 1,485엔)", img: "images/myeongji_loft.jpg", query: "お菓子などうぶつ工房 isshoni A6 方眼" },
-  { label: "[로프트·명지] 점착 메모지 (C IS FOR CAT · THE GOOD DOGS, 660엔)", img: "images/myeongji_loft.jpg", query: "C IS FOR CAT THE GOOD DOGS 付箋" },
-  { label: "[로프트·명지] 파스텔 귀엽띠띠 메모 패드", img: "images/myeongji_loft.jpg", query: "ロフト パステル メモパッド" },
-  { label: "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)", img: "images/myeongji_loft.jpg", query: "ロフト ガーゼ ハンカチ かわいい" },
-  { label: "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1", img: "images/myeongji_loft.jpg", query: "ちいかわ くりまんじゅう グッズ" },
-  { label: "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1", img: "images/myeongji_donki.jpg", query: "ゴリラ 着圧 ソックス" },
-  { label: "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개 (수정됨)", img: "images/myeongji_donki.jpg", query: "ビオレ おうちdeエステ 炭 洗顔ジェル" },
-  { label: "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1", img: "images/myeongji_donki.jpg", query: "コーセー メイク キープ ミスト クール" },
-  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1", img: "images/myeongji_donki.jpg", query: "小林製薬 ブレスケア ミント 緑" },
-  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1", img: "images/myeongji_donki.jpg", query: "小林製薬 ブレスケア ピーチ" },
-  { label: "[돈키/드럭·명지] 술지게미 팩 × 1", img: "images/myeongji_donki.jpg", query: "酒粕パック ワフードメイド" },
-  { label: "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7", img: "images/myeongji_donki.jpg", query: "Anua アゼライン酸 パック" },
-  { label: "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1", img: "images/myeongji_donki.jpg", query: "ブルボン アルフォート ミニチョコレート" }
+  { label: "니베아 크림 케어 바디워시 w농후 보습 (649엔)", jp: "ニベア クリームケア ボディウォッシュ W濃厚保湿", query: "ニベア クリームケア ボディウォッシュ W濃厚保湿" },
+  { label: "엄마 감기약 — 용각산 다이렉트 스틱 피치 16포", jp: "龍角散ダイレクト スティック ピーチ 16包", img: "images/item_ryukakusan.jpg", query: "龍角散ダイレクト スティック ピーチ 16包" },
+  { label: "우루리스 헤어오일 (검은색 × 1)", jp: "ululis (ウルリス) ウォーターコンク ヘアオイル ブラック", img: "images/item_donki_5.jpg", query: "ウルリス ウォーターコンク ヘアオイル 黒" },
+  { label: "비오레 더 바디 젖은 피부용 바디로션", jp: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液", query: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液" },
+  { label: "코세 메이크업 킵 미스트", jp: "コーセー メイク キープ ミスト EX", query: "コーセー メイク キープ ミスト EX" },
+  { label: "멘소래담 립 퐁듀 로제 핑크", jp: "メンソレータム リップフォンデュ ロゼピンク", query: "メンソレータム リップフォンデュ ロゼピンク" },
+  { label: "니베아 크림", jp: "ニベアクリーム (青缶)", query: "ニベアクリーム 青缶" },
+  { label: "도지마롤 (백화점 지하)", jp: "パティスリー モンシェール 堂島ロール", query: "モンシェール 堂島ロール" },
+  { label: "기차역 에키벤 도시락", jp: "東京駅 駅弁屋 祭", query: "東京駅 駅弁屋 祭" },
+  { label: "[로프트·명지] 치이카와 틴케이스", jp: "ちいかわ スクエア缶ケース", img: "images/item_loft_1.jpg", query: "ちいかわ 缶ケース ロフト" },
+  { label: "[로프트·명지] 강아지 모눈 노트 (1,485엔)", jp: "お菓子などうぶつ工房 × isshoni. ナンバー A6 方眼ノート 17", img: "images/item_loft_2.jpg", query: "お菓子などうぶつ工房 isshoni A6 方眼" },
+  { label: "[로프트·명지] 점착 메모지 (660엔 · 20-547)", jp: "C IS FOR CAT ・ THE GOOD DOGS 付箋 (20-547)", img: "images/item_loft_3.jpg", query: "C IS FOR CAT THE GOOD DOGS 付箋" },
+  { label: "[로프트·명지] 파스텔 귀엽띠띠 메모 패드", jp: "パステルデザイン メモパッド", img: "images/item_loft_4.jpg", query: "ロフト パステル メモパッド" },
+  { label: "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)", jp: "ガーゼハンカチ (かわいい柄・薄手)", img: "images/item_loft_5.jpg", query: "ロフト ガーゼ ハンカチ かわいい" },
+  { label: "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1", jp: "ちいかわ くりまんじゅう グッズ", img: "images/item_loft_6.jpg", query: "ちいかわ くりまんじゅう グッズ" },
+  { label: "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1", jp: "ゴリラのひとつかみ / 着圧ソックス", img: "images/item_donki_1.jpg", query: "ゴリラ 着圧 ソックス" },
+  { label: "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개", jp: "ビオレ おうちdeエステ 肌をなめらかにする マッサージ洗顔ジェル 炭", img: "images/item_donki_2.jpg", query: "ビオレ おうちdeエステ 炭 洗顔ジェル" },
+  { label: "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1", jp: "コーセー メイク キープ ミスト EX COOL (クール)", img: "images/item_donki_3.jpg", query: "コーセー メイク キープ ミスト クール" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1", jp: "小林製薬 ブレスケア ミント (緑)", img: "images/item_donki_6.jpg", query: "小林製薬 ブレスケア ミント 緑" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1", jp: "小林製薬 ブレスケア ピーチ (ピンク)", img: "images/item_donki_7.jpg", query: "小林製薬 ブレスケア ピーチ" },
+  { label: "[돈키/드럭·명지] 술지게미 팩 × 1", jp: "ワフードメイド 酒粕パック", img: "images/item_donki_8.jpg", query: "ワフードメイド 酒粕パック" },
+  { label: "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7", jp: "Anua (アヌア) アゼライン酸15 マスクパック", img: "images/item_donki_9.jpg", query: "Anua アゼライン酸 パック" },
+  { label: "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1", jp: "ブルボン アルフォート ミニチョコレート", img: "images/item_donki_10.jpg", query: "ブルボン アルフォート ミニチョコレート" }
 ];
 
 const DAY_PINS = {
@@ -876,25 +876,68 @@ function initChecklist() {
     ul.innerHTML = rows.map(({ item, idx }) => {
       const checked = saved[idx] ? "checked" : "";
       const label = typeof item === "string" ? item : item.label;
+      const jp = typeof item === "string" ? "" : (item.jp || "");
       const query = typeof item === "string" ? item : (item.query || item.label);
       const imgTag = item.img
-        ? `<a href="${item.img}" target="_blank" rel="noopener noreferrer" title="참고 사진 크게 보기"><img class="check-thumb" src="${item.img}" alt="${label}" loading="lazy" /></a>`
+        ? `<img class="check-thumb" src="${item.img}" alt="${label}" loading="lazy" data-staff="${idx}" />`
         : "";
       return `
         <li class="check-row">
           <label>
             <input type="checkbox" data-idx="${idx}" ${checked} />
-            <span>${label}</span>
+            <span>${label}${jp ? `<small class="check-jp">${jp}</small>` : ""}</span>
           </label>
           <div class="check-actions">
             ${imgTag}
-            <a class="map-link" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer">사진</a>
+            <button class="mini-btn" type="button" data-staff="${idx}">직원용</button>
           </div>
         </li>
       `;
     }).join("");
     updateProgress();
   }
+
+  const modal = document.getElementById("staff-modal");
+  const modalImg = document.getElementById("staff-img");
+  const modalJp = document.getElementById("staff-jp");
+  const modalKo = document.getElementById("staff-ko");
+  const modalSearch = document.getElementById("staff-search");
+
+  function openStaffModal(idx) {
+    const item = CHECKLIST_ITEMS[idx];
+    if (!item || !modal) return;
+    if (item.img) {
+      modalImg.src = item.img;
+      modalImg.classList.remove("hidden");
+    } else {
+      modalImg.src = "";
+      modalImg.classList.add("hidden");
+    }
+    modalJp.textContent = item.jp || item.query || item.label;
+    modalKo.textContent = item.label;
+    modalSearch.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.query || item.label)}`;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  ul.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-staff]");
+    if (trigger) {
+      openStaffModal(Number(trigger.dataset.staff));
+    }
+  });
+
+  document.getElementById("staff-close")?.addEventListener("click", () => {
+    modal?.classList.remove("open");
+    modal?.setAttribute("aria-hidden", "true");
+  });
+
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+  });
 
   document.querySelectorAll("#checklist-segment .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
