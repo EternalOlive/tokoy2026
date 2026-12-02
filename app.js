@@ -438,6 +438,13 @@ const RECOMMENDATIONS = [
     query: "トラベラーズファクトリー 中目黒"
   },
   {
+    cat: "culture",
+    badge: "🎷 재즈 킷사 · 바이닐 카페",
+    title: "도쿄 재즈 카페 3선 (시부야 JBS · 요츠야 이글 · 신주쿠 피트인)",
+    desc: "• 시부야 JBS: 도겐자카 2층, LP 1만여 장이 벽을 채운 아담한 바이닐 재즈 바\n• 요츠야 이글(EAGLE): 1967년 노포(낮 대화 금지·집중 감상, 밤엔 가볍게 한잔)\n• 신주쿠 피트인(PIT INN): 1965년 개업 일본 모던 재즈 라이브 성지",
+    query: "JBS 渋谷 道玄坂"
+  },
+  {
     cat: "food",
     badge: "추가 추천 · 말차/고급스시",
     title: "아사쿠사 스즈키엔(말차 1~7단계) & 긴자 미코스시",
@@ -982,15 +989,15 @@ const ANIME_SPOTS = [
     shotQuery: "초속 5센티미터 산구바시 건널목 성지순례 비교"
   },
   {
-    title: "디지몬 어드벤처",
-    place: "오다이바 (후지TV · 레인보우 브리지) · 히카리가오카",
+    title: "디지몬 어드벤처: 우리들의 워게임!",
+    place: "오다이바 도쿄만 (타이치·코시로 집) · 아키하바라/신주쿠",
     scenes: [
-      "후지TV 본사 구형 전망대 & 오다이바 해변: 반데몬 결전 및 엔젤우몬 등장 배경",
-      "히카리가오카 아파트 단지: 선택받은 아이들이 살던 동네 & 그레이몬 첫 전투"
+      "오다이바 맨션 & 도쿄만: 타이치·코시로가 노트북으로 디아블로몬을 추적하던 거실과 마지막 미사일이 추락한 도쿄만",
+      "전 세계 이메일 폭주·오메가몬 각성: 시계 초침이 멈추며 미사일 탄두가 바다에 불발로 떨어지는 클라이맥스"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/20160312_143/wlsrn1008_1457767187850sRJ8I_JPEG/KakaoTalk_20160307_121704284.jpg?type=w420",
-    mapQuery: "フジテレビ本社ビル お台場",
-    shotQuery: "디지몬 오다이바 후지TV 성지순례 비교"
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Rainbow_bridge_from_odaiba.jpg?width=800",
+    mapQuery: "お台場海浜公園 東京湾",
+    shotQuery: "ぼくらのウォーゲーム お台場"
   },
   {
     title: "스즈메의 문단속",
@@ -1015,14 +1022,16 @@ const ANIME_SPOTS = [
     shotQuery: "체인소맨 레제편 온나자카 성지순례 비교"
   },
   {
-    title: "언어의 정원",
-    place: "신주쿠 교엔 (일본 정원 정자)",
+    title: "📖 노르웨이의 숲 (상실의 시대)",
+    place: "요츠야역 외호(해자)길 → 이치가야 → 진보초 → 혼고",
     scenes: [
-      "신주쿠 교엔 내 아즈마야(정자) & 연못 다리: 비 오는 날 타키와 유키노가 만나 맥주·초콜릿을 나누며 구두를 스케치하던 정자"
+      "요츠야역~이치가야 해자(外濠) 산책로: 2장에서 와타나베와 나오코가 열차에서 내려 걷기 시작한 성곽 해자길",
+      "진보초 교차로~오차노미즈~혼고(도쿄대): 두 사람이 약 4시간 동안 걸었던 대표 산책 루트",
+      "요츠야 이글(EAGLE, 1967~): 소설 속 신주쿠 DUG(폐점) 감성을 그대로 느낄 수 있는 인근 정통 재즈 킷사"
     ],
-    img: "https://i.namu.wiki/i/oArEAtiSk6ygYoSw0muITXVQ2qDhhH_b-yclfQUkaBrtESrQ4TWFl-_I33mXpLJDPjZFA3K9TXC7p1pVPffkcA.webp",
-    mapQuery: "新宿御苑 亭",
-    shotQuery: "언어의 정원 신주쿠 교엔 정자 스샷 비교"
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sotobori_moat_at_Ichigaya.jpg?width=800",
+    mapQuery: "四ツ谷駅 外濠公園",
+    shotQuery: "ノルウェイの森 散歩 四ツ谷 市ヶ谷"
   }
 ];
 
@@ -1042,7 +1051,7 @@ const SAVED_GEMS = [
   { name: "올 시즌즈 커피 (신주쿠/요츠야)", list: "26일본 · 추천하는 도쿄", desc: "메모: 푸딩이 맛있다고 저장해 둔 카페", query: "ALL SEASONS COFFEE 新宿" },
   { name: "OVERRIDE 神宮前 (모자가게)", list: "26일본 · 별표", desc: "메모: 모자를 살 수 있다고 저장한 하라주쿠 샵", query: "OVERRIDE 神宮前" },
   { name: "kagamirock & kindal 하라주쿠", list: "26일본 · 별표", desc: "아카이브·빈티지 의류 쇼핑(하라주쿠/오모테산도)", query: "kagamirock 原宿" },
-  { name: "I'm donut? 요코하마 해머헤드", list: "26일본", desc: "요코하마 항구 도넛 맛집(아카렌가 인근)", query: "I'm donut 横浜ハンマーヘッド" },
+  { name: "I'm donut? (도쿄·요코하마 체인)", list: "26일본 · 체인", desc: "[체인] 나카메구로 본점·시부야·하라주쿠·오모테산도·요코하마 해머헤드 등 도쿄 대표 생도넛 체인", query: "I'm donut 渋谷" },
   { name: "토리코로루 본점 (긴자)", list: "추천하는 도쿄 · 별표", desc: "타베로그 킷사텐 백명점 · 회전문의 클래식 카페", query: "トリコロール 本店 銀座" },
   { name: "긴자 카가리 / 긴자 하치고", list: "가고 싶은 장소 · 추천", desc: "긴자 대표 미슐랭/타베로그 라멘 명점", query: "銀座 篝 本店" },
   { name: "타지마야 커피점 본점 & 네즈카페", list: "가고 싶은 장소 · 추천", desc: "신주쿠 노포 킷사텐 & 미나미아오야마 네즈미술관 카페", query: "但馬屋珈琲店 本店" }
@@ -1410,10 +1419,10 @@ const EXPLORE_MAP_PINS = {
       { name: "🎬 퍼펙트 데이즈(에비스 문어공원)", lat: 35.6476, lng: 139.7127, query: "恵比寿東公園", shape: "photo" },
       { name: "날씨의 아이 타바타역", lat: 35.7380, lng: 139.7608, query: "田端駅 南口", shape: "photo" },
       { name: "초속 5cm 산구바시 건널목", lat: 35.6795, lng: 139.6939, query: "参宮橋駅", shape: "photo" },
-      { name: "디지몬 후지TV 오다이바", lat: 35.6270, lng: 139.7745, query: "フジテレビ お台場", shape: "activity" },
+      { name: "디지몬 우리들의 워게임(오다이바)", lat: 35.6298, lng: 139.7720, query: "お台場海浜公園 東京湾", shape: "activity" },
       { name: "스즈메 히지리바시", lat: 35.6993, lng: 139.7654, query: "聖橋 御茶ノ水", shape: "photo" },
       { name: "체인소맨 간다 온나자카", lat: 35.7016, lng: 139.7634, query: "神田明神 女坂", shape: "activity" },
-      { name: "언어의 정원 신주쿠교엔", lat: 35.6852, lng: 139.7101, query: "新宿御苑 日本庭園", shape: "photo" }
+      { name: "📖 노르웨이의 숲(요츠야 해자길)", lat: 35.6886, lng: 139.7322, query: "四ツ谷駅 外濠公園", shape: "photo" }
     ]
   },
   stationery: {
