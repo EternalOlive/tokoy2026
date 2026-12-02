@@ -325,7 +325,7 @@ const ILLUM_SPOTS = [
     name: "✨ 세븐일레븐 롯폰기 5초메 & 히가시아자부 1-3 골목",
     hours: "상시 (야간 추천)",
     tip: "케야키자카 육교→도보 9분 세븐일레븐(5-2-1)→도보 15분 Tower Front Kamiyacho 도쿄타워 골목.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Zojo-ji_temple_and_Tokyo_Tower_in_New_Years_eve_2012.JPG?width=800",
     query: "1 Chome-3 Higashiazabu, Minato City, Tokyo",
     photoQuery: "東麻布 東京タワー 路地 スポット"
   },
@@ -341,7 +341,7 @@ const ILLUM_SPOTS = [
     name: "🗼 시바공원 지하주차장 계단 (아카바네바시)",
     hours: "상시 (이른 아침·야간 추천)",
     tip: "아카바네바시역 도보 3분(이키이키 플라자 인근). 콘크리트 계단 벽 사이로 도쿄타워가 대칭으로 들어오는 인생샷 명소.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Tower_seen_from_Shiba_Park.jpg?width=800",
     query: "芝公園4丁目 地下駐車場 階段 東京タワー",
     photoQuery: "東京タワー 地下駐車場 階段 スポット"
   },
@@ -349,7 +349,7 @@ const ILLUM_SPOTS = [
     name: "🗼 아카바네바시역 교차로 (아카바네바시구치)",
     hours: "상시 (일몰~야간 점등)",
     tip: "도에이 오에도선 아카바네바시역 출구 바로 앞 횡단보도. 도심 도로 정면에 도쿄타워가 압도적으로 꽉 차는 스트리트 구도.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Tower_from_Akabanebashi.jpg?width=800",
     query: "赤羽橋駅 赤羽橋口",
     photoQuery: "赤羽橋駅 東京タワー 撮影スポット"
   },
@@ -357,7 +357,7 @@ const ILLUM_SPOTS = [
     name: "🗼 프린스 시바 공원 (잔디 광장)",
     hours: "상시 (주간·노을·야간)",
     tip: "더 프린스 파크 타워 도쿄 앞 넓은 잔디밭. 대기 줄 없이 여유롭게 로우앵글로 도쿄타워 전신을 담기 좋은 공원 스팟.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Tower_seen_from_Shiba_Park.jpg?width=800",
     query: "プリンス芝公園",
     photoQuery: "プリンス芝公園 東京タワー"
   },
@@ -365,7 +365,7 @@ const ILLUM_SPOTS = [
     name: "🗼 조조지(증상사) 본당 · 산몬",
     hours: "09:00~17:00 (경내 상시)",
     tip: "전통 목조 사찰 지붕 뒤로 붉은 도쿄타워가 솟아오르는 '전통과 현대' 대비 대표 구도. 시바공원 산책 연계.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Z%C5%8Dj%C5%8D-ji_and_Tokyo_Tower.jpg?width=800",
     query: "増上寺",
     photoQuery: "増上寺 東京タワー"
   },
@@ -373,7 +373,7 @@ const ILLUM_SPOTS = [
     name: "🌉 오다이바 해변공원 (레인보우 브릿지 + 도쿄타워)",
     hours: "상시 (일몰·블루아워 추천)",
     tip: "자유의 여신상~아쿠아시티 앞 산책로에서 줌(2~3배)으로 찍으면 레인보우 브릿지 다리 아치 정중앙 뒤로 도쿄타워가 들어오는 대표 뷰.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Rainbow_colored_Rainbow_Bridge_at_night.jpg?width=800",
     query: "お台場海浜公園 自由の女神像",
     photoQuery: "お台場 レインボーブリッジ 東京タワー 夜景"
   },
@@ -381,7 +381,7 @@ const ILLUM_SPOTS = [
     name: "🌉 레인보우 브릿지 산책로 (다리 위 도쿄타워 뷰)",
     hours: "09:00~21:00 (동절기 18:00 / 셋째 월 휴무)",
     tip: "시바우라 부두 쪽 북쪽 루트(North Route) 보행로를 걸으며 운하와 빌딩숲 너머 도쿄타워를 바라보는 다리 위 뷰.",
-    img: "https://img.nightscape.tokyo/uploads/2023/01/ropponngi-keyaki-street-01.jpg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Rainbow_bridge_from_odaiba.jpg?width=800",
     query: "レインボーブリッジ 遊歩道 芝浦",
     photoQuery: "レインボーブリッジ 遊歩道 東京タワー"
   }
@@ -942,7 +942,7 @@ const ANIME_SPOTS = [
       "본관 중앙 대계단·전시실: 마코토와 치아키가 복원된 그림을 보며 대화하던 박물관",
       "이모 마녀 아줌마가 일하던 복원실 배경"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/MjAyMTA3MjBfMTc4/MDAxNjI2NzUxNjA3NjY2.UqFV9S8PO3FXQo8EC5Y8LdjWVBlLI7PKX1wr0y3_X_Eg.j9nRrsVIBsxT_Vmm8c-my1ZREMuhBAWbCGxxVylq_0gg.PNG.sunwan2922/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%283235%29.png?type=w800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_National_Museum_Honkan_2010.jpg?width=800",
     mapQuery: "東京国立博物館 上野",
     shotQuery: "시간을 달리는 소녀 도쿄국립박물관"
   },
@@ -954,7 +954,7 @@ const ANIME_SPOTS = [
       "하루노오가와 커뮤니티 파크(시게루 반): 요요기공원역 인근 블루·그린 투명 화장실",
       "에비스 동쪽 공원(문어 공원, 마키 후미히코): 히라야마가 점심 샌드위치를 먹던 공원"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/MjAxODAxMTZfNSAg/MDAxNTE2MTEzMTg1MjEw.gjlvGi0kEcqjjnrioyX6oRvp3rr56G3WHV0nP2vYdnAg.T4bBpx7r-yI_lljZuOGpIvU9WaGqjD5VYI3O_20eKy4g.JPEG.rofhdsl/01%ED%99%94_%EB%84%A4%EB%A6%AC%EB%A7%88_%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0_01.JPG?type=w800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Toilet_Project_01.jpg?width=800",
     mapQuery: "代々木深町小公園",
     shotQuery: "퍼펙트 데이즈 도쿄 화장실 로케이션"
   },
