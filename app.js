@@ -587,29 +587,29 @@ const RECOMMENDATIONS = [
 ];
 
 const CHECKLIST_ITEMS = [
-  { label: "니베아 크림 케어 바디워시 w농후 보습 (649엔)", jp: "ニベア クリームケア ボディウォッシュ W濃厚保湿", query: "ニベア クリームケア ボディウォッシュ W濃厚保湿" },
-  { label: "엄마 감기약 — 용각산 다이렉트 스틱 피치 16포", jp: "龍角散ダイレクト スティック ピーチ 16包", img: "images/item_ryukakusan.jpg", query: "龍角散ダイレクト スティック ピーチ 16包" },
-  { label: "우루리스 헤어오일 (검은색 × 1)", jp: "ululis (ウルリス) ウォーターコンク ヘアオイル ブラック", img: "images/item_donki_5.jpg", query: "ウルリス ウォーターコンク ヘアオイル 黒" },
-  { label: "비오레 더 바디 젖은 피부용 바디로션", jp: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液", query: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液" },
-  { label: "코세 메이크업 킵 미스트", jp: "コーセー メイク キープ ミスト EX", query: "コーセー メイク キープ ミスト EX" },
-  { label: "멘소래담 립 퐁듀 로제 핑크", jp: "メンソレータム リップフォンデュ ロゼピンク", query: "メンソレータム リップフォンデュ ロゼピンク" },
-  { label: "니베아 크림", jp: "ニベアクリーム (青缶)", query: "ニベアクリーム 青缶" },
-  { label: "도지마롤 (백화점 지하)", jp: "パティスリー モンシェール 堂島ロール", query: "モンシェール 堂島ロール" },
-  { label: "기차역 에키벤 도시락", jp: "東京駅 駅弁屋 祭", query: "東京駅 駅弁屋 祭" },
-  { label: "[로프트·명지] 치이카와 틴케이스", jp: "ちいかわ スクエア缶ケース", img: "images/item_loft_1.jpg", query: "ちいかわ 缶ケース ロフト" },
-  { label: "[로프트·명지] 강아지 모눈 노트 (1,485엔)", jp: "お菓子などうぶつ工房 × isshoni. ナンバー A6 方眼ノート 17", img: "images/item_loft_2.jpg", query: "お菓子などうぶつ工房 isshoni A6 方眼" },
-  { label: "[로프트·명지] 점착 메모지 (660엔 · 20-547)", jp: "C IS FOR CAT ・ THE GOOD DOGS 付箋 (20-547)", img: "images/item_loft_3.jpg", query: "C IS FOR CAT THE GOOD DOGS 付箋" },
-  { label: "[로프트·명지] 파스텔 귀엽띠띠 메모 패드", jp: "パステルデザイン メモパッド", img: "images/item_loft_4.jpg", query: "ロフト パステル メモパッド" },
-  { label: "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)", jp: "ガーゼハンカチ (かわいい柄・薄手)", img: "images/item_loft_5.jpg", query: "ロフト ガーゼ ハンカチ かわいい" },
-  { label: "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1", jp: "ちいかわ くりまんじゅう グッズ", img: "images/item_loft_6.jpg", query: "ちいかわ くりまんじゅう グッズ" },
-  { label: "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1", jp: "ゴリラのひとつかみ / 着圧ソックス", img: "images/item_donki_1.jpg", query: "ゴリラ 着圧 ソックス" },
-  { label: "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개", jp: "ビオレ おうちdeエステ 肌をなめらかにする マッサージ洗顔ジェル 炭", img: "images/item_donki_2.jpg", query: "ビオレ おうちdeエステ 炭 洗顔ジェル" },
-  { label: "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1", jp: "コーセー メイク キープ ミスト EX COOL (クール)", img: "images/item_donki_3.jpg", query: "コーセー メイク キープ ミスト クール" },
-  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1", jp: "小林製薬 ブレスケア ミント (緑)", img: "images/item_donki_6.jpg", query: "小林製薬 ブレスケア ミント 緑" },
-  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1", jp: "小林製薬 ブレスケア ピーチ (ピンク)", img: "images/item_donki_7.jpg", query: "小林製薬 ブレスケア ピーチ" },
-  { label: "[돈키/드럭·명지] 술지게미 팩 × 1", jp: "ワフードメイド 酒粕パック", img: "images/item_donki_8.jpg", query: "ワフードメイド 酒粕パック" },
-  { label: "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7", jp: "Anua (アヌア) アゼライン酸15 マスクパック", img: "images/item_donki_9.jpg", query: "Anua アゼライン酸 パック" },
-  { label: "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1", jp: "ブルボン アルフォート ミニチョコレート", img: "images/item_donki_10.jpg", query: "ブルボン アルフォート ミニチョコレート" }
+  { label: "니베아 크림 케어 바디워시 w농후 보습 (649엔)", jp: "ニベア クリームケア ボディウォッシュ W濃厚保湿", img: "images/item_nivea_bodywash.jpg", query: "ニベア クリームケア ボディウォッシュ W濃厚保湿", priceJpy: 649, group: "me", store: "donki" },
+  { label: "엄마 감기약 — 용각산 다이렉트 스틱 피치 16포", jp: "龍角散ダイレクト スティック ピーチ 16包", img: "images/item_ryukakusan.jpg", query: "龍角散ダイレクト スティック ピーチ 16包", priceJpy: 750, group: "me", store: "donki" },
+  { label: "우루리스 헤어오일 (검은색 × 1)", jp: "ululis (ウルリス) ウォーターコンク ヘアオイル ブラック", img: "images/item_donki_5.jpg", query: "ウルリス ウォーターコンク ヘアオイル 黒", priceJpy: 1540, group: "me", store: "donki" },
+  { label: "비오레 더 바디 젖은 피부용 바디로션", jp: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液", img: "images/item_biore_bodylotion.jpg", query: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液", priceJpy: 990, group: "me", store: "donki" },
+  { label: "코세 메이크업 킵 미스트", jp: "コーセー メイク キープ ミスト EX", img: "images/item_kose_mist.png", query: "コーセー メイク キープ ミスト EX", priceJpy: 1320, group: "me", store: "donki" },
+  { label: "멘소래담 립 퐁듀 로제 핑크", jp: "メンソレータム リップフォンデュ ロゼピンク", img: "images/item_lip_fondue.jpg", query: "メンソレータム リップフォンデュ ロゼピンク", priceJpy: 770, group: "me", store: "donki" },
+  { label: "니베아 크림", jp: "ニベアクリーム (青缶)", img: "images/item_nivea_creme.jpg", query: "ニベアクリーム 青缶", priceJpy: 550, group: "me", store: "donki" },
+  { label: "도지마롤 (백화점 지하)", jp: "パティスリー モンシェール 堂島ロール", img: "images/item_dojima_roll.jpg", query: "モンシェール 堂島ロール", priceJpy: 1620, group: "me", store: "depachika" },
+  { label: "기차역 에키벤 도시락", jp: "東京駅 駅弁屋 祭", img: "images/item_ekiben.jpg", query: "東京駅 駅弁屋 祭", priceJpy: 1350, group: "me", store: "station" },
+  { label: "[로프트·명지] 치이카와 틴케이스", jp: "ちいかわ スクエア缶ケース", img: "images/item_loft_1.jpg", query: "ちいかわ 缶ケース ロフト", priceJpy: 880, group: "myeongji", store: "loft" },
+  { label: "[로프트·명지] 강아지 모눈 노트 (1,485엔)", jp: "お菓子などうぶつ工房 × isshoni. ナンバー A6 方眼ノート 17", img: "images/item_loft_2.jpg", query: "お菓子などうぶつ工房 isshoni A6 方眼", priceJpy: 1485, group: "myeongji", store: "loft" },
+  { label: "[로프트·명지] 점착 메모지 (660엔 · 20-547)", jp: "C IS FOR CAT ・ THE GOOD DOGS 付箋 (20-547)", img: "images/item_loft_3.jpg", query: "C IS FOR CAT THE GOOD DOGS 付箋", priceJpy: 660, group: "myeongji", store: "loft" },
+  { label: "[로프트·명지] 파스텔 귀엽띠띠 메모 패드", jp: "パステルデザイン メモパッド", img: "images/item_loft_4.jpg", query: "ロフト パステル メモパッド", priceJpy: 550, group: "myeongji", store: "loft" },
+  { label: "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)", jp: "ガーゼハンカチ (かわいい柄・薄手)", img: "images/item_loft_5.jpg", query: "ロフト ガーゼ ハンカチ かわいい", priceJpy: 880, group: "myeongji", store: "loft" },
+  { label: "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1", jp: "ちいかわ くりまんじゅう グッズ", img: "images/item_loft_6.jpg", query: "ちいかわ くりまんじゅう グッズ", priceJpy: 1100, group: "myeongji", store: "loft" },
+  { label: "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1", jp: "ゴリラのひとつかみ / 着圧ソックス", img: "images/item_donki_1.jpg", query: "ゴリラ 着圧 ソックス", priceJpy: 2200, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개", jp: "ビオレ おうちdeエステ 肌をなめらかにする マッサージ洗顔ジェル 炭", img: "images/item_donki_2.jpg", query: "ビオレ おうちdeエステ 炭 洗顔ジェル", priceJpy: 880, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1", jp: "コーセー メイク キープ ミスト EX COOL (クール)", img: "images/item_donki_3.jpg", query: "コーセー メイク キープ ミスト クール", priceJpy: 1320, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1", jp: "小林製薬 ブレスケア ミント (緑)", img: "images/item_donki_6.jpg", query: "小林製薬 ブレスケア ミント 緑", priceJpy: 450, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1", jp: "小林製薬 ブレスケア ピーチ (ピンク)", img: "images/item_donki_7.jpg", query: "小林製薬 ブレスケア ピーチ", priceJpy: 450, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 술지게미 팩 × 1", jp: "ワフードメイド 酒粕パック", img: "images/item_donki_8.jpg", query: "ワフードメイド 酒粕パック", priceJpy: 1320, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7", jp: "Anua (アヌア) アゼライン酸15 マスクパック", img: "images/item_donki_9.jpg", query: "Anua アゼライン酸 パック", priceJpy: 770, group: "myeongji", store: "donki" },
+  { label: "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1", jp: "ブルボン アルフォート ミニチョコレート", img: "images/item_donki_10.jpg", query: "ブルボン アルフォート ミニチョコレート", priceJpy: 150, group: "myeongji", store: "donki" }
 ];
 
 const DAY_PINS = {
@@ -891,13 +891,17 @@ function initChecklist() {
   const ul = document.getElementById("checklist");
   const progText = document.getElementById("checklist-progress");
   const progFill = document.getElementById("progress-fill");
+  const dutyEl = document.getElementById("checklist-duty-free");
   const storageKey = "tokyo-trip-checklist-v1";
   let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-  } catch {
-    saved = {};
-  }
+  const loadSaved = () => {
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch {
+      saved = {};
+    }
+  };
+  loadSaved();
 
   function updateProgress() {
     const done = CHECKLIST_ITEMS.filter((_, idx) => Boolean(saved[idx])).length;
@@ -906,16 +910,30 @@ function initChecklist() {
     if (progFill) progFill.style.width = `${Math.round((done / total) * 100)}%`;
   }
 
+  function renderDutyFreePills() {
+    if (!dutyEl) return;
+    const loftTotal = CHECKLIST_ITEMS.filter((it) => it.store === "loft").reduce((s, it) => s + (it.priceJpy || 0), 0);
+    const donkiTotal = CHECKLIST_ITEMS.filter((it) => it.store === "donki").reduce((s, it) => s + (it.priceJpy || 0), 0);
+    dutyEl.innerHTML = `
+      <span class="duty-pill ${loftTotal >= 5500 ? "pass" : "warn"}">✏️ 로프트(명지) ${loftTotal.toLocaleString("ko-KR")}엔 · ${loftTotal >= 5500 ? "✅ 면세 컷(5,500엔↑)" : "⚠️ 면세 미달"}</span>
+      <span class="duty-pill ${donkiTotal >= 5500 ? "pass" : "warn"}">🛍️ 돈키·드럭 합계 ${donkiTotal.toLocaleString("ko-KR")}엔 · ${donkiTotal >= 5500 ? "✅ 면세 컷(5,500엔↑)" : "⚠️ 면세 미달"}</span>
+    `;
+  }
+
   let segFilter = "all";
 
   function render() {
-    const rows = CHECKLIST_ITEMS.map((item, idx) => ({ item, idx }))
-      .filter(({ idx }) => segFilter === "all" || !saved[idx]);
+    const rows = CHECKLIST_ITEMS.map((item, idx) => ({ item, idx })).filter(({ item, idx }) => {
+      if (segFilter === "todo") return !saved[idx];
+      if (segFilter === "me") return item.group === "me";
+      if (segFilter === "myeongji") return item.group === "myeongji";
+      return true;
+    });
     ul.innerHTML = rows.map(({ item, idx }) => {
       const checked = saved[idx] ? "checked" : "";
       const label = typeof item === "string" ? item : item.label;
       const jp = typeof item === "string" ? "" : (item.jp || "");
-      const query = typeof item === "string" ? item : (item.query || item.label);
+      const priceTag = item.priceJpy ? `<span class="check-price-tag">~${item.priceJpy.toLocaleString("ko-KR")}엔</span>` : "";
       const imgTag = item.img
         ? `<img class="check-thumb" src="${item.img}" alt="${label}" loading="lazy" data-staff="${idx}" />`
         : "";
@@ -923,7 +941,7 @@ function initChecklist() {
         <li class="check-row">
           <label>
             <input type="checkbox" data-idx="${idx}" ${checked} />
-            <span>${label}${jp ? `<small class="check-jp">${jp}</small>` : ""}</span>
+            <span>${label}${priceTag}${jp ? `<small class="check-jp">${jp}</small>` : ""}</span>
           </label>
           <div class="check-actions">
             ${imgTag}
@@ -933,6 +951,7 @@ function initChecklist() {
       `;
     }).join("");
     updateProgress();
+    renderDutyFreePills();
   }
 
   const modal = document.getElementById("staff-modal");
@@ -988,15 +1007,24 @@ function initChecklist() {
 
   ul.addEventListener("change", (e) => {
     if (e.target.matches('input[type="checkbox"]')) {
-      saved[e.target.dataset.idx] = e.target.checked;
+      const idx = Number(e.target.dataset.idx);
+      const checked = e.target.checked;
+      saved[idx] = checked;
       localStorage.setItem(storageKey, JSON.stringify(saved));
       updateProgress();
+      window.dispatchEvent(new CustomEvent("checklist-item-changed", { detail: { idx, checked } }));
     }
   });
 
   document.getElementById("reset-checklist").addEventListener("click", () => {
     saved = {};
     localStorage.removeItem(storageKey);
+    render();
+    window.dispatchEvent(new CustomEvent("checklist-reset"));
+  });
+
+  window.addEventListener("budget-checklist-sync", () => {
+    loadSaved();
     render();
   });
 
@@ -1777,6 +1805,1148 @@ document.getElementById("toggle-labels")?.addEventListener("click", (e) => {
   renderDayMap(currentDayKey);
 });
 
+const BUDGET_CATEGORIES = [
+  { id: "fixed", title: "✈️ 숙박 · 항공 · 통신 (사전 고정비)" },
+  { id: "transport", title: "🚆 교통 · 렌터카 · 고속도로" },
+  { id: "food", title: "🍽️ 식비 · 카페 · 티 세레모니" },
+  { id: "activity", title: "🎟️ 입장권 · 체험 · 예비비" },
+  { id: "shop_me", title: "🛍️ 내 쇼핑 · 드럭스토어 · 선물" },
+  { id: "shop_mj", title: "🎀 명지 부탁템 (대리구매 별도 정산)" }
+];
+
+const PAY_METHODS = {
+  ali_union: { label: "🟦 알리·유니온", short: "알리·유니온" },
+  suica: { label: "🚇 Suica·교통", short: "Suica" },
+  card_suica: { label: "💳 일반카드", short: "일반카드" },
+  cash: { label: "💴 현금 필수", short: "현금 필수" },
+  prepaid: { label: "🎫 사전결제", short: "사전결제" }
+};
+
+function createDefaultBudgetItems() {
+  const base = [
+    { id: "f1", cat: "fixed", title: "에어로케이 왕복 항공권 (청주 ↔ 나리타)", amount: 280000, currency: "KRW", basis: "per_person", payMethod: "prepaid", confirmed: false, enabled: true },
+    { id: "f2", cat: "fixed", title: "숙소 (친구 찬스 무료 숙박)", amount: 0, currency: "JPY", basis: "solo", payMethod: "prepaid", confirmed: true, enabled: true },
+    { id: "f3", cat: "fixed", title: "일본 eSIM · 여행자보험", amount: 25000, currency: "KRW", basis: "per_person", payMethod: "prepaid", confirmed: false, enabled: true },
+
+    { id: "t1", cat: "transport", title: "[목] 나리타 T3 → 닛포리(게이세이 특급) → 신요코하마", amount: 1900, currency: "JPY", basis: "per_person", payMethod: "suica", enabled: true },
+    { id: "t2", cat: "transport", title: "[금] 신요코하마 ↔ 긴자 · 오모테산도 · 시부야", amount: 1500, currency: "JPY", basis: "per_person", payMethod: "suica", enabled: true },
+    { id: "t3", cat: "transport", title: "[토] 신요코하마 ↔ 미타카/키치조지 ↔ 롯폰기", amount: 1600, currency: "JPY", basis: "per_person", payMethod: "suica", enabled: true },
+    { id: "t4", cat: "transport", title: "[일·기본] 후지산 렌터카 1일 (동행 2인 ½ 기준 · 미확정)", amount: 7000, currency: "JPY", basis: "solo", plan: "sun-fuji", payMethod: "card_suica", confirmed: false, enabled: true },
+    { id: "t5", cat: "transport", title: "[일·기본] 고속도로 ETC · 주유비 (동행 2인 ½ 기준 · 미확정)", amount: 4000, currency: "JPY", basis: "solo", plan: "sun-fuji", payMethod: "card_suica", confirmed: false, enabled: true },
+    { id: "t6", cat: "transport", title: "[일·예비1] 요코하마 · 미나토미라이 전철", amount: 700, currency: "JPY", basis: "per_person", plan: "sun-yokohama", payMethod: "suica", enabled: true },
+    { id: "t7", cat: "transport", title: "[일·예비2] 도쿄 국제포럼 · 긴자 · 와세다 전철", amount: 1400, currency: "JPY", basis: "per_person", plan: "sun-tokyo", payMethod: "suica", enabled: true },
+    { id: "t8", cat: "transport", title: "[월] 요코하마 → 나리타 T3 (N'EX 나리타 익스프레스)", amount: 4480, currency: "JPY", basis: "per_person", payMethod: "suica", enabled: true },
+
+    { id: "e1", cat: "food", title: "[목] 조나단 탄마치점 저녁 & 편의점 야식", amount: 2200, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true },
+    { id: "e2a", cat: "food", title: "[금] 츠지한 니혼바시 본점 포장 (점심 · 노면점 현금)", amount: 1800, currency: "JPY", basis: "per_person", payMethod: "cash", enabled: true },
+    { id: "e2b", cat: "food", title: "[금] 차노하(마쓰야 긴자) · 사쿠라이 티 세레모니", amount: 2200, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true },
+    { id: "e3", cat: "food", title: "[금] 시부야 히카리에 d47 식당 저녁", amount: 2500, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true },
+    { id: "e4", cat: "food", title: "[토] 키치조지 토니스피자 아점", amount: 1600, currency: "JPY", basis: "per_person", payMethod: "cash", enabled: true },
+    { id: "e5", cat: "food", title: "[토] 국립신미술관 카페(론드) & 저녁(폴 보퀴즈)", amount: 4000, currency: "JPY", basis: "per_person", payMethod: "card_suica", enabled: true },
+    { id: "e6", cat: "food", title: "[일·기본] 후지노미야 야키소바 · 휴게소 · 저녁", amount: 3500, currency: "JPY", basis: "per_person", plan: "sun-fuji", payMethod: "cash", enabled: true },
+    { id: "e7", cat: "food", title: "[일·예비1] 뉴 그랜드 나폴리탄 · 주반칸 · 차이나타운", amount: 5500, currency: "JPY", basis: "per_person", plan: "sun-yokohama", payMethod: "card_suica", enabled: true },
+    { id: "e8", cat: "food", title: "[일·예비2] 긴자 스시 · 카페 드 람브르 · 리가 로얄", amount: 8000, currency: "JPY", basis: "per_person", plan: "sun-tokyo", payMethod: "card_suica", enabled: true },
+    { id: "e9", cat: "food", title: "[월] 나리타 공항 아침 · 면세 간식", amount: 1500, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true },
+
+    { id: "a1", cat: "activity", title: "[토] 미타카의 숲 지브리 박물관 입장권 (2인 사전예약 · 본인부담)", amount: 2000, currency: "JPY", basis: "solo", payMethod: "prepaid", confirmed: true, enabled: true },
+    { id: "a2", cat: "activity", title: "[토] 키치조지 파칭코 체험 (상한 예산)", amount: 3000, currency: "JPY", basis: "per_person", payMethod: "cash", enabled: true },
+    { id: "a3", cat: "activity", title: "[일·예비1] 컵라면 박물관 + 마이 컵누들 체험", amount: 1000, currency: "JPY", basis: "per_person", plan: "sun-yokohama", payMethod: "cash", enabled: true },
+    { id: "a4", cat: "activity", title: "신사 오마모리 · 코인로커 · 자판기 예비비", amount: 3000, currency: "JPY", basis: "per_person", payMethod: "cash", enabled: true },
+
+    { id: "s_gen1", cat: "shop_me", title: "긴자 문구(이토야·큐쿄도) · 다구/찻잎 · 빈티지 예산", amount: 15000, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true },
+    { id: "s_gen2", cat: "shop_me", title: "보석함 캔 · 센비키야 지인 선물", amount: 5000, currency: "JPY", basis: "per_person", payMethod: "ali_union", enabled: true }
+  ];
+
+  const checklistItems = CHECKLIST_ITEMS.map((item, idx) => ({
+    id: `chk_${idx}`,
+    cat: item.group === "myeongji" ? "shop_mj" : "shop_me",
+    store: item.store || "donki",
+    title: item.label.replace(/^\[(?:로프트|돈키\/드럭)·명지\]\s*/, ""),
+    amount: item.priceJpy || 1000,
+    currency: "JPY",
+    basis: "solo",
+    payMethod: idx === 8 ? "suica" : "ali_union",
+    taxEligible: true,
+    confirmed: false,
+    enabled: true
+  }));
+
+  return [...base, ...checklistItems];
+}
+
+function initBudget() {
+  const storageKey = "tokyo-trip-budget-v2";
+  const checklistStorageKey = "tokyo-trip-checklist-v1";
+  const defaultItems = createDefaultBudgetItems();
+  const defaultPayById = Object.fromEntries(defaultItems.map((it) => [it.id, it.payMethod]));
+  const inferPayMethod = (it) => {
+    if (it.payMethod && PAY_METHODS[it.payMethod]) return it.payMethod;
+    if (defaultPayById[it.id]) return defaultPayById[it.id];
+    if (it.id === "e2") return "ali_union";
+    if (it.cat === "shop_me" || it.cat === "shop_mj") return "ali_union";
+    if (it.cat === "fixed") return it.currency === "JPY" ? "ali_union" : "prepaid";
+    if (it.cat === "transport") return "suica";
+    if (it.cat === "activity") return "cash";
+    return "card_suica";
+  };
+
+  const defaultState = () => ({
+    ratePer100: 826,
+    people: 1,
+    sunPlan: "sun-fuji",
+    includeFixed: true,
+    taxFree: false,
+    autoSyncConfirmed: true,
+    payFilter: "all",
+    activeSeg: "estimate",
+    items: createDefaultBudgetItems(),
+    members: ["나", "명지"],
+    transactions: []
+  });
+
+  let state = defaultState();
+  let hadSavedState = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (raw && Array.isArray(raw.items)) {
+      hadSavedState = true;
+      state = {
+        ...defaultState(),
+        ...raw,
+        items: raw.items.map((it) => ({
+          ...it,
+          payMethod: inferPayMethod(it),
+          confirmed: Boolean(it.confirmed)
+        })),
+        members: Array.isArray(raw.members) && raw.members.length ? raw.members : ["나", "명지"],
+        transactions: Array.isArray(raw.transactions) ? raw.transactions : []
+      };
+    }
+  } catch {
+    state = defaultState();
+  }
+
+  const saveState = () => {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  };
+
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const fmtKrw = (n) => `${Math.round(n).toLocaleString("ko-KR")}원`;
+  const fmtJpy = (n) => `${Math.round(n).toLocaleString("ko-KR")}엔`;
+
+  const toKrw = (amount, currency) => {
+    const val = Number(amount) || 0;
+    return currency === "JPY" ? (val * state.ratePer100) / 100 : val;
+  };
+
+  const toJpy = (amount, currency) => {
+    const val = Number(amount) || 0;
+    return currency === "JPY" ? val : (val * 100) / (state.ratePer100 || 826);
+  };
+
+  const effectiveAmount = (item) => {
+    let amt = Number(item.amount) || 0;
+    if (state.taxFree && item.taxEligible && item.currency === "JPY") {
+      amt = Math.round(amt / 1.1);
+    }
+    return amt;
+  };
+
+  const itemTotalKrw = (item) => {
+    if (!item.enabled) return 0;
+    if (item.plan && item.plan !== state.sunPlan) return 0;
+    if (!state.includeFixed && item.cat === "fixed") return 0;
+    const baseKrw = toKrw(effectiveAmount(item), item.currency);
+    return item.basis === "per_person" ? baseKrw * state.people : baseKrw;
+  };
+
+  const itemTotalJpy = (item) => {
+    if (!item.enabled) return 0;
+    if (item.plan && item.plan !== state.sunPlan) return 0;
+    if (!state.includeFixed && item.cat === "fixed") return 0;
+    const baseJpy = toJpy(effectiveAmount(item), item.currency);
+    return item.basis === "per_person" ? baseJpy * state.people : baseJpy;
+  };
+
+  const rateInput = document.getElementById("budget-rate");
+  const sunSelect = document.getElementById("budget-sun-plan");
+  const peopleText = document.getElementById("budget-people-count");
+  const fixedCheck = document.getElementById("budget-include-fixed");
+  const taxFreeCheck = document.getElementById("budget-taxfree");
+  const kpisEl = document.getElementById("budget-kpis");
+  const payBreakdownEl = document.getElementById("budget-pay-breakdown");
+  const confirmBarEl = document.getElementById("budget-confirm-bar");
+  const dutyBarEl = document.getElementById("budget-duty-free");
+  const groupsEl = document.getElementById("budget-estimate-groups");
+  const mjReceiptEl = document.getElementById("myeongji-receipt-box");
+
+  const catToTxLabel = {
+    fixed: "숙박",
+    transport: "교통",
+    food: "식비",
+    activity: "체험",
+    shop_me: "쇼핑",
+    shop_mj: "쇼핑"
+  };
+
+  function syncItemTransaction(item) {
+    if (!state.autoSyncConfirmed) return;
+    const isActive = item.confirmed && item.enabled && (!item.plan || item.plan === state.sunPlan) && (state.includeFixed || item.cat !== "fixed");
+    const existingIdx = state.transactions.findIndex((tx) => tx.sourceItemId === item.id);
+
+    if (!isActive) {
+      if (existingIdx !== -1) state.transactions.splice(existingIdx, 1);
+      return;
+    }
+
+    if (item.cat === "shop_mj" && !state.members.includes("명지")) {
+      state.members.push("명지");
+    }
+
+    const payer = item.paidBy && state.members.includes(item.paidBy) ? item.paidBy : state.members[0];
+    const travelers = state.members.filter((m) => m !== "명지");
+    const splitAmong =
+      item.cat === "shop_mj"
+        ? ["명지"]
+        : item.basis === "solo"
+          ? [payer]
+          : travelers.length
+            ? travelers
+            : [...state.members];
+
+    const amt = item.currency === "JPY" ? Math.round(itemTotalJpy(item)) : Math.round(itemTotalKrw(item));
+    if (amt <= 0) {
+      if (existingIdx !== -1) state.transactions.splice(existingIdx, 1);
+      return;
+    }
+
+    const txObj = {
+      id: existingIdx !== -1 ? state.transactions[existingIdx].id : `tx_cf_${item.id}`,
+      sourceItemId: item.id,
+      title: `${item.title} (확정)`,
+      amount: amt,
+      currency: item.currency,
+      payer,
+      cat: catToTxLabel[item.cat] || "체험",
+      payMethod: item.payMethod || "card_suica",
+      splitAmong
+    };
+
+    if (existingIdx !== -1) {
+      state.transactions[existingIdx] = txObj;
+    } else {
+      state.transactions.unshift(txObj);
+    }
+  }
+
+  function resyncAllConfirmedTransactions() {
+    if (!state.autoSyncConfirmed) return;
+    state.items.forEach((it) => syncItemTransaction(it));
+  }
+
+  function syncControls() {
+    if (rateInput) rateInput.value = state.ratePer100;
+    if (sunSelect) sunSelect.value = state.sunPlan;
+    if (peopleText) peopleText.textContent = `${state.people}명`;
+    if (fixedCheck) fixedCheck.checked = state.includeFixed;
+    if (taxFreeCheck) taxFreeCheck.checked = state.taxFree;
+    document.querySelectorAll("#budget-pay-filters .filter-btn").forEach((b) => {
+      b.classList.toggle("active", (b.dataset.pfilter || "all") === state.payFilter);
+    });
+  }
+
+  function computeTotals() {
+    const visible = state.items.filter((it) => !it.plan || it.plan === state.sunPlan);
+    const tripItems = visible.filter((it) => it.cat !== "shop_mj");
+    const mjItems = visible.filter((it) => it.cat === "shop_mj");
+
+    const tripTotalKrw = tripItems.reduce((s, it) => s + itemTotalKrw(it), 0);
+    const tripTotalJpy = tripItems.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const perPersonKrw = tripTotalKrw / Math.max(1, state.people);
+    const perPersonJpy = tripTotalJpy / Math.max(1, state.people);
+
+    const localJpyItems = tripItems.filter((it) => it.cat !== "fixed" && it.currency === "JPY");
+    const localTotalJpy = localJpyItems.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const localPerPersonJpy = localTotalJpy / Math.max(1, state.people);
+
+    const mjTotalJpy = mjItems.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const mjTotalKrw = mjItems.reduce((s, it) => s + itemTotalKrw(it), 0);
+
+    const byPay = {
+      ali_union: { tripJpy: 0, tripKrw: 0, mjJpy: 0, mjKrw: 0 },
+      suica: { tripJpy: 0, tripKrw: 0, mjJpy: 0, mjKrw: 0 },
+      card_suica: { tripJpy: 0, tripKrw: 0, mjJpy: 0, mjKrw: 0 },
+      cash: { tripJpy: 0, tripKrw: 0, mjJpy: 0, mjKrw: 0 },
+      prepaid: { tripJpy: 0, tripKrw: 0, mjJpy: 0, mjKrw: 0 }
+    };
+
+    visible.forEach((it) => {
+      const pm = byPay[it.payMethod] ? it.payMethod : "card_suica";
+      const krw = itemTotalKrw(it);
+      const jpy = itemTotalJpy(it);
+      if (it.cat === "shop_mj") {
+        byPay[pm].mjKrw += krw;
+        byPay[pm].mjJpy += jpy;
+      } else {
+        byPay[pm].tripKrw += krw;
+        byPay[pm].tripJpy += jpy;
+      }
+    });
+
+    const activeAll = visible.filter((it) => it.enabled && (state.includeFixed || it.cat !== "fixed"));
+    const confirmedKrw = activeAll.filter((it) => it.confirmed).reduce((s, it) => s + itemTotalKrw(it), 0);
+    const confirmedJpy = activeAll.filter((it) => it.confirmed).reduce((s, it) => s + itemTotalJpy(it), 0);
+    const confirmedCount = activeAll.filter((it) => it.confirmed).length;
+
+    return { tripTotalKrw, tripTotalJpy, perPersonKrw, perPersonJpy, localTotalJpy, localPerPersonJpy, mjTotalJpy, mjTotalKrw, confirmedKrw, confirmedJpy, confirmedCount, byPay };
+  }
+
+  function renderKpis() {
+    if (!kpisEl) return;
+    const t = computeTotals();
+    const secondCard = state.people === 1
+      ? `
+        <div class="budget-kpi">
+          <div class="budget-kpi-label">✓ 확정 지출 (${t.confirmedCount}건)</div>
+          <div class="budget-kpi-val">${fmtKrw(t.confirmedKrw)}</div>
+          <div class="budget-kpi-sub">남은 예상 ${fmtKrw(Math.max(0, t.tripTotalKrw + t.mjTotalKrw - t.confirmedKrw))}</div>
+        </div>
+      `
+      : `
+        <div class="budget-kpi">
+          <div class="budget-kpi-label">1인당 예상 경비</div>
+          <div class="budget-kpi-val">${fmtKrw(t.perPersonKrw)}</div>
+          <div class="budget-kpi-sub">약 ${fmtJpy(t.perPersonJpy)} / 1인</div>
+        </div>
+      `;
+
+    kpisEl.innerHTML = `
+      <div class="budget-kpi kpi-primary">
+        <div class="budget-kpi-label">총 예상 여행 경비 (${state.people}인 · 부탁템 제외)</div>
+        <div class="budget-kpi-val">${fmtKrw(t.tripTotalKrw)}</div>
+        <div class="budget-kpi-sub">약 ${fmtJpy(t.tripTotalJpy)}</div>
+      </div>
+      ${secondCard}
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">현지 필요 엔화 (${state.people}인${state.people > 1 ? " / 1인" : ""})</div>
+        <div class="budget-kpi-val">${fmtJpy(t.localTotalJpy)}</div>
+        <div class="budget-kpi-sub">${state.people > 1 ? `1인당 ${fmtJpy(t.localPerPersonJpy)} · ` : ""}교통·식비·렌트·쇼핑</div>
+      </div>
+      <div class="budget-kpi">
+        <div class="budget-kpi-label">🎀 명지 부탁템 정산 예정</div>
+        <div class="budget-kpi-val">${fmtKrw(t.mjTotalKrw)}</div>
+        <div class="budget-kpi-sub">${fmtJpy(t.mjTotalJpy)}${state.taxFree ? " (면세 반영)" : " (세금포함)"}</div>
+      </div>
+    `;
+
+    if (payBreakdownEl) {
+      const ali = t.byPay.ali_union;
+      const aliWithMjJpy = ali.tripJpy + ali.mjJpy;
+      const aliWithMjKrw = ali.tripKrw + ali.mjKrw;
+      const suica = t.byPay.suica;
+      const suicaNoNexJpy = state.items
+        .filter((it) => it.enabled && it.payMethod === "suica" && it.id !== "t8" && (!it.plan || it.plan === state.sunPlan))
+        .reduce((s, it) => s + itemTotalJpy(it), 0);
+      const card = t.byPay.card_suica;
+      const cash = t.byPay.cash;
+      const pre = t.byPay.prepaid;
+
+      payBreakdownEl.innerHTML = `
+        <div class="pay-box pay-ali">
+          <div class="pay-box-head">🟦 알리·유니온페이</div>
+          <div class="pay-box-val">${fmtJpy(aliWithMjJpy)}</div>
+          <div class="pay-box-sub">${fmtKrw(aliWithMjKrw)} (부탁템 포함)<br/>본인만 ${fmtJpy(ali.tripJpy)}</div>
+        </div>
+        <div class="pay-box pay-suica">
+          <div class="pay-box-head">🚇 Suica · 교통</div>
+          <div class="pay-box-val">${fmtJpy(suica.tripJpy + suica.mjJpy)}</div>
+          <div class="pay-box-sub">N'EX 제외 시 ${fmtJpy(suicaNoNexJpy)}<br/>${fmtKrw(suica.tripKrw + suica.mjKrw)}</div>
+        </div>
+        <div class="pay-box">
+          <div class="pay-box-head">💳 일반카드</div>
+          <div class="pay-box-val">${fmtJpy(card.tripJpy + card.mjJpy)}</div>
+          <div class="pay-box-sub">${fmtKrw(card.tripKrw + card.mjKrw)}<br/>렌터카·미술관 등</div>
+        </div>
+        <div class="pay-box">
+          <div class="pay-box-head">💴 현금 필수 준비</div>
+          <div class="pay-box-val">${fmtJpy(cash.tripJpy + cash.mjJpy)}</div>
+          <div class="pay-box-sub">${fmtKrw(cash.tripKrw + cash.mjKrw)}<br/>츠지한·파칭코 등</div>
+        </div>
+        <div class="pay-box">
+          <div class="pay-box-head">🎫 사전결제</div>
+          <div class="pay-box-val">${fmtKrw(pre.tripKrw)}</div>
+          <div class="pay-box-sub">약 ${fmtJpy(pre.tripJpy)}<br/>항공·지브리·무료숙소</div>
+        </div>
+      `;
+    }
+  }
+
+  function renderConfirmBar() {
+    if (!confirmBarEl) return;
+    const activeItems = state.items.filter(
+      (it) => it.enabled && (!it.plan || it.plan === state.sunPlan) && (state.includeFixed || it.cat !== "fixed")
+    );
+    const confirmedItems = activeItems.filter((it) => it.confirmed);
+    const totalAllKrw = activeItems.reduce((s, it) => s + itemTotalKrw(it), 0);
+    const confirmedKrw = confirmedItems.reduce((s, it) => s + itemTotalKrw(it), 0);
+    const remainingKrw = Math.max(0, totalAllKrw - confirmedKrw);
+    const pct = totalAllKrw > 0 ? Math.min(100, Math.round((confirmedKrw / totalAllKrw) * 100)) : 0;
+
+    confirmBarEl.innerHTML = `
+      <div class="confirm-bar-top">
+        <div class="confirm-stats">
+          <span>✓ 확정 ${confirmedItems.length}건 · ${fmtKrw(confirmedKrw)}</span>
+          <span style="color:var(--muted);font-weight:600;"> / 남은 예상 ${fmtKrw(remainingKrw)} (${pct}%)</span>
+        </div>
+        <div class="confirm-actions">
+          <label class="open-only-toggle" style="font-size:12px;">
+            <input id="auto-sync-confirmed" type="checkbox" ${state.autoSyncConfirmed ? "checked" : ""} />
+            <span>확정 시 정산 자동 반영</span>
+          </label>
+          <button class="mini-btn" id="confirm-fixed-btn" type="button">사전고정비 일괄확정</button>
+          ${confirmedItems.length ? `<button class="mini-btn" id="unconfirm-all-btn" type="button">확정 전체해제</button>` : ""}
+        </div>
+      </div>
+      <div class="confirm-progress"><div class="confirm-progress-fill" style="width:${pct}%"></div></div>
+    `;
+  }
+
+  function renderDutyFreeBar() {
+    if (!dutyBarEl) return;
+    const loftSum = state.items
+      .filter((it) => it.enabled && it.store === "loft")
+      .reduce((s, it) => s + (Number(it.amount) || 0), 0);
+    const donkiSum = state.items
+      .filter((it) => it.enabled && it.store === "donki")
+      .reduce((s, it) => s + (Number(it.amount) || 0), 0);
+
+    dutyBarEl.innerHTML = `
+      <span class="duty-pill ${loftSum >= 5500 ? "pass" : "warn"}">✏️ 로프트(명지) 정가 ${fmtJpy(loftSum)} · ${loftSum >= 5500 ? "✅ 면세 가능(5,500엔↑)" : "⚠️ 면세 미달"}</span>
+      <span class="duty-pill ${donkiSum >= 5500 ? "pass" : "warn"}">🛍️ 돈키·드럭 정가 ${fmtJpy(donkiSum)} · ${donkiSum >= 5500 ? "✅ 면세 가능(5,500엔↑)" : "⚠️ 면세 미달"}</span>
+    `;
+  }
+
+  function renderEstimateGroups() {
+    if (!groupsEl) return;
+    renderConfirmBar();
+    renderDutyFreeBar();
+    const basisLabels = {
+      per_person: `1인×${state.people}`,
+      shared: `공동÷${state.people}`,
+      solo: "1회(개인)"
+    };
+
+    const html = BUDGET_CATEGORIES.map((cat) => {
+      if (cat.id === "fixed" && !state.includeFixed) return "";
+      const list = state.items.filter(
+        (it) =>
+          it.cat === cat.id &&
+          (!it.plan || it.plan === state.sunPlan) &&
+          (state.payFilter === "all" || it.payMethod === state.payFilter)
+      );
+      if (!list.length) return "";
+      const catKrw = list.reduce((s, it) => s + itemTotalKrw(it), 0);
+      const catJpy = list.reduce((s, it) => s + itemTotalJpy(it), 0);
+      return `
+        <div class="budget-group">
+          <div class="budget-group-head">
+            <h3>${cat.title}</h3>
+            <div class="budget-group-total">
+              ${fmtKrw(catKrw)}
+              <small>${fmtJpy(catJpy)}</small>
+            </div>
+          </div>
+          <ul class="budget-list">
+            ${list.map((it) => {
+              const eff = effectiveAmount(it);
+              const totKrw = itemTotalKrw(it);
+              const unit = it.currency === "JPY" ? "엔" : "원";
+              const taxNote = state.taxFree && it.taxEligible && it.currency === "JPY" ? ` · 면세 ${fmtJpy(eff)}` : "";
+              const pm = it.payMethod || "card_suica";
+              const payer = it.paidBy && state.members.includes(it.paidBy) ? it.paidBy : state.members[0];
+              const payerSelect = it.confirmed && state.autoSyncConfirmed
+                ? `<select class="payer-mini est-payer" aria-label="결제자">${state.members.map((m) => `<option value="${escapeHtml(m)}" ${payer === m ? "selected" : ""}>결제:${escapeHtml(m)}</option>`).join("")}</select>`
+                : "";
+              return `
+                <li class="budget-row ${it.enabled ? "" : "is-off"} ${it.confirmed ? "is-confirmed" : ""}" data-id="${it.id}">
+                  <div class="budget-row-left">
+                    <input type="checkbox" class="est-toggle" ${it.enabled ? "checked" : ""} aria-label="${escapeHtml(it.title)} 포함" />
+                    <div>
+                      <div class="budget-row-title">${escapeHtml(it.title)}</div>
+                      <div class="budget-row-meta">
+                        <span class="basis-pill">${basisLabels[it.basis] || "1회"}</span>
+                        <select class="pay-select pay-${pm} est-pay" aria-label="${escapeHtml(it.title)} 결제수단">
+                          ${Object.entries(PAY_METHODS).map(([k, v]) => `<option value="${k}" ${pm === k ? "selected" : ""}>${v.label}</option>`).join("")}
+                        </select>
+                        ${payerSelect}
+                        <span>단가 ${Math.round(it.amount).toLocaleString("ko-KR")}${unit}${taxNote}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="budget-row-right">
+                    <input class="budget-amt-input est-amt" type="number" min="0" step="10" value="${it.amount}" aria-label="${escapeHtml(it.title)} 금액" />
+                    <span style="font-size:12px;color:var(--muted);">${unit}</span>
+                    <span class="budget-krw-sub">${it.enabled ? fmtKrw(totKrw) : "제외"}</span>
+                    <button class="btn-confirm ${it.confirmed ? "active" : ""} est-confirm" type="button" aria-pressed="${Boolean(it.confirmed)}">${it.confirmed ? "✓ 확정" : "확정"}</button>
+                    <button class="btn-icon-del est-del" type="button" title="삭제" aria-label="항목 삭제">✕</button>
+                  </div>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        </div>
+      `;
+    }).join("");
+
+    groupsEl.innerHTML = html || `<p class="muted" style="padding:18px 4px;">선택한 결제수단에 해당하는 항목이 없습니다.</p>`;
+  }
+
+  function renderMembersAndForm() {
+    const chipsEl = document.getElementById("members-chips");
+    const payerEl = document.getElementById("tx-payer");
+    const splitEl = document.getElementById("tx-split-checks");
+    if (chipsEl) {
+      chipsEl.innerHTML = state.members
+        .map((m, i) => `
+          <span class="member-chip">
+            ${escapeHtml(m)}
+            ${state.members.length > 1 ? `<button type="button" data-del-member="${i}" aria-label="${escapeHtml(m)} 삭제">✕</button>` : ""}
+          </span>
+        `)
+        .join("");
+    }
+    if (payerEl) {
+      const prev = payerEl.value;
+      payerEl.innerHTML = state.members.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+      if (state.members.includes(prev)) payerEl.value = prev;
+    }
+    if (splitEl) {
+      splitEl.innerHTML = state.members
+        .map((m) => `
+          <label>
+            <input type="checkbox" name="split-member" value="${escapeHtml(m)}" checked />
+            <span>${escapeHtml(m)}</span>
+          </label>
+        `)
+        .join("");
+    }
+  }
+
+  function computeSettlement() {
+    const paid = {};
+    const share = {};
+    state.members.forEach((m) => {
+      paid[m] = 0;
+      share[m] = 0;
+    });
+
+    let totalKrw = 0;
+    let aliUnionKrw = 0;
+    state.transactions.forEach((tx) => {
+      const krw = toKrw(tx.amount, tx.currency);
+      totalKrw += krw;
+      if (tx.payMethod === "ali_union") aliUnionKrw += krw;
+      if (paid[tx.payer] !== undefined) paid[tx.payer] += krw;
+      const targets = (tx.splitAmong || []).filter((m) => share[m] !== undefined);
+      const activeTargets = targets.length ? targets : state.members;
+      const each = krw / activeTargets.length;
+      activeTargets.forEach((m) => {
+        share[m] += each;
+      });
+    });
+
+    const balances = state.members.map((m) => ({
+      name: m,
+      paid: paid[m],
+      share: share[m],
+      net: paid[m] - share[m]
+    }));
+
+    const debtors = balances.filter((b) => b.net < -1).map((b) => ({ name: b.name, amt: -b.net })).sort((a, b) => b.amt - a.amt);
+    const creditors = balances.filter((b) => b.net > 1).map((b) => ({ name: b.name, amt: b.net })).sort((a, b) => b.amt - a.amt);
+
+    const transfers = [];
+    let i = 0;
+    let j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const send = Math.min(debtors[i].amt, creditors[j].amt);
+      if (send >= 1) {
+        transfers.push({ from: debtors[i].name, to: creditors[j].name, krw: send });
+      }
+      debtors[i].amt -= send;
+      creditors[j].amt -= send;
+      if (debtors[i].amt < 1) i++;
+      if (creditors[j].amt < 1) j++;
+    }
+
+    return { totalKrw, aliUnionKrw, balances, transfers };
+  }
+
+  function renderMyeongjiReceipt() {
+    if (!mjReceiptEl) return;
+    const mjItems = state.items.filter((it) => it.cat === "shop_mj" && it.enabled);
+    const bought = mjItems.filter((it) => it.confirmed);
+    const boughtJpy = bought.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const boughtKrw = bought.reduce((s, it) => s + itemTotalKrw(it), 0);
+    const totalJpy = mjItems.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const totalKrw = mjItems.reduce((s, it) => s + itemTotalKrw(it), 0);
+
+    mjReceiptEl.innerHTML = `
+      <div class="mj-receipt-head">
+        <h3>🎀 명지 부탁템 전용 정산서 (${bought.length} / ${mjItems.length} 구매확정)</h3>
+        <button class="mini-btn" id="copy-mj-receipt-btn" type="button">📋 명지 카톡 정산서 복사</button>
+      </div>
+      <div class="mj-receipt-stats">
+        <span>구매완료(확정): <strong>${fmtJpy(boughtJpy)}</strong> (${fmtKrw(boughtKrw)})</span>
+        <span style="color:var(--muted);">전체 예정: ${fmtJpy(totalJpy)} (${fmtKrw(totalKrw)})${state.taxFree ? " · 면세" : ""}</span>
+      </div>
+    `;
+  }
+
+  function renderSettlement() {
+    const summaryEl = document.getElementById("settle-summary-box");
+    const listEl = document.getElementById("settle-tx-list");
+    renderMyeongjiReceipt();
+    if (!summaryEl || !listEl) return;
+
+    const res = computeSettlement();
+    const transfersHtml = res.transfers.length
+      ? res.transfers
+          .map((t) => `<div class="transfer-pill"><span>${escapeHtml(t.from)} → ${escapeHtml(t.to)}</span><span>${fmtKrw(t.krw)} (약 ${fmtJpy(toJpy(t.krw, "KRW"))})</span></div>`)
+          .join("")
+      : `<p class="muted">${state.transactions.length ? "모두 정산이 딱 맞습니다!" : "아래에서 지출 내역을 추가하면 누가 누구에게 얼마를 보내야 하는지 자동 계산됩니다."}</p>`;
+
+    const aliSub = res.aliUnionKrw > 0
+      ? ` · <span style="color:#1d4ed8;">🟦 알리/유니온 ${fmtKrw(res.aliUnionKrw)} (${fmtJpy(toJpy(res.aliUnionKrw, "KRW"))})</span>`
+      : "";
+
+    summaryEl.innerHTML = `
+      <div class="settle-summary-head">
+        <h3>정산 요약 · 누적 지출 ${fmtKrw(res.totalKrw)}${aliSub}</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" id="copy-settle-btn" type="button">📋 정산 결과 복사</button>
+          ${state.transactions.length ? `<button class="mini-btn" id="clear-tx-btn" type="button">내역 비우기</button>` : ""}
+        </div>
+      </div>
+      <div class="balance-grid">
+        ${res.balances.map((b) => {
+          const cls = b.net > 1 ? "pos" : b.net < -1 ? "neg" : "";
+          const label = b.net > 1 ? `+${fmtKrw(b.net)} 받을 돈` : b.net < -1 ? `${fmtKrw(Math.abs(b.net))} 보낼 돈` : "정산 완료 (0원)";
+          return `
+            <div class="balance-card">
+              <strong>${escapeHtml(b.name)}</strong>
+              <small>결제 ${fmtKrw(b.paid)} · 본인몫 ${fmtKrw(b.share)}</small>
+              <div class="balance-net ${cls}">${label}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <div class="transfer-list">${transfersHtml}</div>
+    `;
+
+    if (!state.transactions.length) {
+      listEl.innerHTML = "";
+    } else {
+      listEl.innerHTML = `
+        <ul class="tx-table">
+          ${state.transactions.map((tx) => {
+            const krw = toKrw(tx.amount, tx.currency);
+            const orig = tx.currency === "JPY" ? fmtJpy(tx.amount) : fmtKrw(tx.amount);
+            const splitDesc = (tx.splitAmong || []).join(", ");
+            const pmLabel = PAY_METHODS[tx.payMethod]?.label || "💳 카드·Suica";
+            return `
+              <li class="tx-row">
+                <div class="tx-info">
+                  <strong>[${escapeHtml(tx.cat)}] ${escapeHtml(tx.title)}</strong>
+                  <small>${pmLabel} · 결제: ${escapeHtml(tx.payer)} · 분배: ${escapeHtml(splitDesc)}</small>
+                </div>
+                <div class="tx-amt">
+                  <div>
+                    <div>${fmtKrw(krw)}</div>
+                    ${tx.currency === "JPY" ? `<small style="font-weight:600;color:var(--muted);">${orig}</small>` : ""}
+                  </div>
+                  <button class="btn-icon-del" data-del-tx="${tx.id}" type="button" aria-label="지출 삭제">✕</button>
+                </div>
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      `;
+    }
+  }
+
+  function renderAllBudget() {
+    syncControls();
+    renderKpis();
+    renderEstimateGroups();
+    renderMembersAndForm();
+    renderSettlement();
+  }
+
+  rateInput?.addEventListener("input", (e) => {
+    const val = Number(e.target.value);
+    if (val > 0) {
+      state.ratePer100 = val;
+      saveState();
+      renderKpis();
+      renderEstimateGroups();
+      renderSettlement();
+    }
+  });
+
+  sunSelect?.addEventListener("change", (e) => {
+    state.sunPlan = e.target.value;
+    resyncAllConfirmedTransactions();
+    saveState();
+    renderKpis();
+    renderEstimateGroups();
+    renderSettlement();
+  });
+
+  document.getElementById("people-minus")?.addEventListener("click", () => {
+    if (state.people > 1) {
+      state.people -= 1;
+      resyncAllConfirmedTransactions();
+      saveState();
+      renderAllBudget();
+    }
+  });
+
+  document.getElementById("people-plus")?.addEventListener("click", () => {
+    if (state.people < 20) {
+      state.people += 1;
+      resyncAllConfirmedTransactions();
+      saveState();
+      renderAllBudget();
+    }
+  });
+
+  fixedCheck?.addEventListener("change", (e) => {
+    state.includeFixed = e.target.checked;
+    resyncAllConfirmedTransactions();
+    saveState();
+    renderKpis();
+    renderEstimateGroups();
+    renderSettlement();
+  });
+
+  taxFreeCheck?.addEventListener("change", (e) => {
+    state.taxFree = e.target.checked;
+    resyncAllConfirmedTransactions();
+    saveState();
+    renderKpis();
+    renderEstimateGroups();
+    renderSettlement();
+  });
+
+  document.querySelectorAll("#budget-segment .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#budget-segment .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const seg = btn.dataset.bseg || "estimate";
+      state.activeSeg = seg;
+      document.getElementById("budget-panel-estimate")?.classList.toggle("active", seg === "estimate");
+      document.getElementById("budget-panel-settle")?.classList.toggle("active", seg === "settle");
+      saveState();
+    });
+  });
+
+  document.querySelectorAll("#budget-pay-filters .filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#budget-pay-filters .filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.payFilter = btn.dataset.pfilter || "all";
+      saveState();
+      renderEstimateGroups();
+    });
+  });
+
+  function syncChecklistStorageFromItems() {
+    try {
+      const chk = JSON.parse(localStorage.getItem(checklistStorageKey) || "{}");
+      state.items.forEach((it) => {
+        if (it.id.startsWith("chk_")) chk[it.id.slice(4)] = Boolean(it.confirmed);
+      });
+      localStorage.setItem(checklistStorageKey, JSON.stringify(chk));
+      window.dispatchEvent(new CustomEvent("budget-checklist-sync"));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  confirmBarEl?.addEventListener("change", (e) => {
+    if (e.target.id === "auto-sync-confirmed") {
+      state.autoSyncConfirmed = e.target.checked;
+      if (state.autoSyncConfirmed) resyncAllConfirmedTransactions();
+      saveState();
+      renderAllBudget();
+    }
+  });
+
+  confirmBarEl?.addEventListener("click", (e) => {
+    if (e.target.id === "confirm-fixed-btn") {
+      state.items.forEach((it) => {
+        if ((it.cat === "fixed" || it.payMethod === "prepaid") && it.enabled) {
+          it.confirmed = true;
+          syncItemTransaction(it);
+        }
+      });
+      saveState();
+      renderAllBudget();
+    } else if (e.target.id === "unconfirm-all-btn") {
+      state.items.forEach((it) => {
+        if (it.confirmed) {
+          it.confirmed = false;
+          syncItemTransaction(it);
+        }
+      });
+      syncChecklistStorageFromItems();
+      saveState();
+      renderAllBudget();
+    }
+  });
+
+  groupsEl?.addEventListener("change", (e) => {
+    const row = e.target.closest(".budget-row");
+    if (!row) return;
+    const item = state.items.find((it) => it.id === row.dataset.id);
+    if (!item) return;
+
+    if (e.target.classList.contains("est-toggle")) {
+      item.enabled = e.target.checked;
+      syncItemTransaction(item);
+      saveState();
+      renderKpis();
+      renderEstimateGroups();
+      renderMembersAndForm();
+      renderSettlement();
+    } else if (e.target.classList.contains("est-amt")) {
+      item.amount = Math.max(0, Number(e.target.value) || 0);
+      syncItemTransaction(item);
+      saveState();
+      renderKpis();
+      renderEstimateGroups();
+      renderMembersAndForm();
+      renderSettlement();
+    } else if (e.target.classList.contains("est-pay")) {
+      item.payMethod = e.target.value;
+      syncItemTransaction(item);
+      saveState();
+      renderKpis();
+      renderEstimateGroups();
+      renderSettlement();
+    } else if (e.target.classList.contains("est-payer")) {
+      item.paidBy = e.target.value;
+      syncItemTransaction(item);
+      saveState();
+      renderSettlement();
+    }
+  });
+
+  groupsEl?.addEventListener("click", (e) => {
+    const confirmBtn = e.target.closest(".est-confirm");
+    if (confirmBtn) {
+      const row = confirmBtn.closest(".budget-row");
+      const item = row && state.items.find((it) => it.id === row.dataset.id);
+      if (!item) return;
+      item.confirmed = !item.confirmed;
+      if (item.confirmed && !item.enabled) item.enabled = true;
+      syncItemTransaction(item);
+      if (item.id.startsWith("chk_")) syncChecklistStorageFromItems();
+      saveState();
+      renderAllBudget();
+      return;
+    }
+    const delBtn = e.target.closest(".est-del");
+    if (!delBtn) return;
+    const row = delBtn.closest(".budget-row");
+    if (!row) return;
+    const removedId = row.dataset.id;
+    state.items = state.items.filter((it) => it.id !== removedId);
+    state.transactions = state.transactions.filter((tx) => tx.sourceItemId !== removedId);
+    saveState();
+    renderKpis();
+    renderEstimateGroups();
+    renderSettlement();
+  });
+
+  document.getElementById("budget-add-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("est-add-title")?.value.trim();
+    const cat = document.getElementById("est-add-cat")?.value || "activity";
+    const amount = Number(document.getElementById("est-add-amount")?.value || 0);
+    const currency = document.getElementById("est-add-currency")?.value || "JPY";
+    const basis = document.getElementById("est-add-basis")?.value || "per_person";
+    const payMethod = document.getElementById("est-add-pay")?.value || "ali_union";
+    if (!title) return;
+
+    state.items.push({
+      id: `custom_${Date.now()}`,
+      cat,
+      title,
+      amount: Math.max(0, amount),
+      currency,
+      basis,
+      payMethod,
+      taxEligible: cat === "shop_me" || cat === "shop_mj",
+      enabled: true
+    });
+    saveState();
+    e.target.reset();
+    renderKpis();
+    renderEstimateGroups();
+  });
+
+  document.getElementById("member-add-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("member-name-input");
+    const name = input?.value.trim();
+    if (!name || state.members.includes(name)) return;
+    state.members.push(name);
+    if (input) input.value = "";
+    saveState();
+    renderMembersAndForm();
+    renderSettlement();
+  });
+
+  document.getElementById("members-chips")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-del-member]");
+    if (!btn || state.members.length <= 1) return;
+    const idx = Number(btn.dataset.delMember);
+    const removed = state.members[idx];
+    state.members.splice(idx, 1);
+    state.transactions.forEach((tx) => {
+      if (tx.payer === removed) tx.payer = state.members[0];
+      tx.splitAmong = (tx.splitAmong || []).filter((m) => m !== removed);
+      if (!tx.splitAmong.length) tx.splitAmong = [...state.members];
+    });
+    saveState();
+    renderMembersAndForm();
+    renderSettlement();
+  });
+
+  document.getElementById("settle-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("tx-title")?.value.trim();
+    const amount = Number(document.getElementById("tx-amount")?.value || 0);
+    const currency = document.getElementById("tx-currency")?.value || "JPY";
+    const payer = document.getElementById("tx-payer")?.value || state.members[0];
+    const cat = document.getElementById("tx-cat")?.value || "식비";
+    const payMethod = document.getElementById("tx-pay")?.value || "ali_union";
+    const checked = Array.from(document.querySelectorAll('input[name="split-member"]:checked')).map((el) => el.value);
+    if (!title || amount <= 0) return;
+
+    state.transactions.unshift({
+      id: `tx_${Date.now()}`,
+      title,
+      amount,
+      currency,
+      payer,
+      cat,
+      payMethod,
+      splitAmong: checked.length ? checked : [...state.members]
+    });
+    saveState();
+    document.getElementById("tx-title").value = "";
+    document.getElementById("tx-amount").value = "";
+    renderSettlement();
+  });
+
+  document.getElementById("import-mj-btn")?.addEventListener("click", () => {
+    const t = computeTotals();
+    if (t.mjTotalJpy <= 0) return;
+    if (!state.members.includes("명지")) state.members.push("명지");
+    state.transactions.unshift({
+      id: `tx_mj_${Date.now()}`,
+      title: `명지 부탁템 대리구매 일괄${state.taxFree ? " (면세)" : ""}`,
+      amount: Math.round(t.mjTotalJpy),
+      currency: "JPY",
+      payer: state.members[0],
+      cat: "쇼핑",
+      payMethod: "ali_union",
+      splitAmong: ["명지"]
+    });
+    saveState();
+    renderMembersAndForm();
+    renderSettlement();
+  });
+
+  document.getElementById("settle-tx-list")?.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-tx]");
+    if (!del) return;
+    const targetTx = state.transactions.find((tx) => tx.id === del.dataset.delTx);
+    if (targetTx?.sourceItemId) {
+      const src = state.items.find((it) => it.id === targetTx.sourceItemId);
+      if (src) {
+        src.confirmed = false;
+        if (src.id.startsWith("chk_")) syncChecklistStorageFromItems();
+      }
+    }
+    state.transactions = state.transactions.filter((tx) => tx.id !== del.dataset.delTx);
+    saveState();
+    renderEstimateGroups();
+    renderSettlement();
+  });
+
+  document.getElementById("settle-summary-box")?.addEventListener("click", (e) => {
+    if (e.target.id === "clear-tx-btn") {
+      state.transactions = [];
+      state.items.forEach((it) => {
+        if (it.confirmed) it.confirmed = false;
+      });
+      syncChecklistStorageFromItems();
+      saveState();
+      renderEstimateGroups();
+      renderSettlement();
+    } else if (e.target.id === "copy-settle-btn") {
+      const res = computeSettlement();
+      const t = computeTotals();
+      const aliAllJpy = t.byPay.ali_union.tripJpy + t.byPay.ali_union.mjJpy;
+      const aliAllKrw = t.byPay.ali_union.tripKrw + t.byPay.ali_union.mjKrw;
+      const lines = [
+        `[2026 도쿄·후지산·요코하마 정산] (환율 100엔=${state.ratePer100}원)`,
+        `• 예상 경비(${state.people}인): ${fmtKrw(t.tripTotalKrw)} (1인 ${fmtKrw(t.perPersonKrw)})`,
+        `• 알리·유니온페이 예상(부탁템 포함): ${fmtJpy(aliAllJpy)} (${fmtKrw(aliAllKrw)})`,
+        `• 명지 부탁템 예상: ${fmtKrw(t.mjTotalKrw)} (${fmtJpy(t.mjTotalJpy)})`
+      ];
+      if (state.transactions.length) {
+        lines.push("", "• 실지출 정산:");
+        res.balances.forEach((b) => {
+          lines.push(`  - ${b.name}: 결제 ${fmtKrw(b.paid)} / 부담 ${fmtKrw(b.share)}`);
+        });
+        if (res.transfers.length) {
+          lines.push("", "• 송금 안내:");
+          res.transfers.forEach((tr) => lines.push(`  - ${tr.from} → ${tr.to}: ${fmtKrw(tr.krw)}`));
+        }
+      }
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+        e.target.textContent = "✓ 복사 완료!";
+        setTimeout(() => {
+          e.target.textContent = "📋 정산 결과 복사";
+        }, 1800);
+      });
+    }
+  });
+
+  mjReceiptEl?.addEventListener("click", (e) => {
+    if (e.target.id !== "copy-mj-receipt-btn") return;
+    const mjItems = state.items.filter((it) => it.cat === "shop_mj" && it.enabled);
+    const bought = mjItems.filter((it) => it.confirmed);
+    const targetList = bought.length ? bought : mjItems;
+    const totJpy = targetList.reduce((s, it) => s + itemTotalJpy(it), 0);
+    const totKrw = targetList.reduce((s, it) => s + itemTotalKrw(it), 0);
+    const header = bought.length
+      ? `[명지 부탁템 구매 정산서] (${bought.length}건 구매확정)`
+      : `[명지 부탁템 예상 정산서] (${mjItems.length}건 전체 기준)`;
+    const lines = [
+      header,
+      `적용 환율: 100엔 = ${state.ratePer100}원${state.taxFree ? " · 면세 반영" : ""}`,
+      ""
+    ];
+    targetList.forEach((it) => {
+      lines.push(`• ${it.title}: ${fmtJpy(itemTotalJpy(it))} (${fmtKrw(itemTotalKrw(it))})`);
+    });
+    lines.push("", `합계: ${fmtJpy(totJpy)} / ${fmtKrw(totKrw)}`);
+    navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+      e.target.textContent = "✓ 복사 완료!";
+      setTimeout(() => {
+        e.target.textContent = "📋 명지 카톡 정산서 복사";
+      }, 1800);
+    });
+  });
+
+  document.getElementById("export-budget-btn")?.addEventListener("click", (e) => {
+    const payload = {
+      budget: state,
+      checklist: JSON.parse(localStorage.getItem(checklistStorageKey) || "{}")
+    };
+    navigator.clipboard?.writeText(JSON.stringify(payload)).then(() => {
+      e.target.textContent = "✓ 백업 복사됨";
+      setTimeout(() => {
+        e.target.textContent = "💾 데이터 백업 복사";
+      }, 1800);
+    });
+  });
+
+  document.getElementById("import-budget-btn")?.addEventListener("click", () => {
+    const raw = window.prompt("백업했던 JSON 데이터를 붙여넣어 주세요:");
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed.budget && Array.isArray(parsed.budget.items)) {
+        state = {
+          ...defaultState(),
+          ...parsed.budget,
+          items: parsed.budget.items.map((it) => ({
+            ...it,
+            payMethod: inferPayMethod(it),
+            confirmed: Boolean(it.confirmed)
+          }))
+        };
+        saveState();
+      }
+      if (parsed.checklist && typeof parsed.checklist === "object") {
+        localStorage.setItem(checklistStorageKey, JSON.stringify(parsed.checklist));
+        window.dispatchEvent(new CustomEvent("budget-checklist-sync"));
+      }
+      renderAllBudget();
+    } catch {
+      window.alert("올바른 JSON 백업 형식이 아닙니다.");
+    }
+  });
+
+  window.addEventListener("checklist-item-changed", (e) => {
+    const idx = e.detail?.idx;
+    const checked = Boolean(e.detail?.checked);
+    const item = state.items.find((it) => it.id === `chk_${idx}`);
+    if (!item) return;
+    item.confirmed = checked;
+    if (checked && !item.enabled) item.enabled = true;
+    syncItemTransaction(item);
+    saveState();
+    renderAllBudget();
+  });
+
+  window.addEventListener("checklist-reset", () => {
+    state.items.forEach((it) => {
+      if (it.id.startsWith("chk_") && it.confirmed) {
+        it.confirmed = false;
+        syncItemTransaction(it);
+      }
+    });
+    saveState();
+    renderAllBudget();
+  });
+
+  document.getElementById("reset-budget")?.addEventListener("click", () => {
+    state = defaultState();
+    resyncAllConfirmedTransactions();
+    localStorage.removeItem(storageKey);
+    syncChecklistStorageFromItems();
+    renderAllBudget();
+  });
+
+  if (state.activeSeg === "settle") {
+    document.querySelectorAll("#budget-segment .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.bseg === "settle");
+    });
+    document.getElementById("budget-panel-estimate")?.classList.remove("active");
+    document.getElementById("budget-panel-settle")?.classList.add("active");
+  }
+
+  if (!hadSavedState) {
+    resyncAllConfirmedTransactions();
+    saveState();
+  }
+  renderAllBudget();
+}
+
 renderSchedule("thu");
 renderIllum();
 renderAnime();
@@ -1788,3 +2958,4 @@ renderBackups();
 renderTabelogFilters();
 renderTabelogGrid();
 initChecklist();
+initBudget();

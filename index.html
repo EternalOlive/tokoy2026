@@ -23,6 +23,7 @@
         <button class="nav-btn" data-view="explore" type="button">🧭 스팟 탐색</button>
         <button class="nav-btn" data-view="tabelog" type="button">☕ 타베로그</button>
         <button class="nav-btn" data-view="tools" type="button">⚡ 긴급·체크</button>
+        <button class="nav-btn" data-view="budget" type="button">💴 예산·정산</button>
       </nav>
       <div class="top-links">
         <a class="pill-link" href="https://www.google.com/maps/@35.4329891,137.8639616,8z/data=!4m7!1m3!11m2!2sHLugFMuKGNXUz8PIVzSvgw!3e3!11m2!2sHLugFMuKGNXUz8PIVzSvgw!3e3" target="_blank" rel="noopener noreferrer">⭐ 핵심일정</a>
@@ -197,10 +198,10 @@
         <section class="card compact-card">
           <h2>💡 출국·현지 핵심 팁</h2>
           <ul class="checklist" style="margin-top:8px;">
-            <li>💳 <strong>교통카드</strong>: 애플지갑 Suica/PASMO 5,000엔 사전 충전</li>
+            <li>💳 <strong>교통카드</strong>: 애플지갑 Suica/PASMO — 시내 전철 약 5,000엔 (N'EX 포함 시 약 9,500엔 충전 추천)</li>
             <li>🛂 <strong>면세</strong>: 로프트·이토야·돈키 5,500엔↑ 면세 (여권 지참, 소모품 미개봉)</li>
-            <li>🎟️ <strong>토 지브리·야경</strong>: 13:00 여권·바우처 캡처 / 야외 촬영 핫팩·장갑</li>
-            <li>🚗 <strong>일 후지산·카밋</strong>: 스노우타이어·ETC 확인 / 다이코쿠 PA 19시 전 진입</li>
+            <li>🎟️ <strong>토 지브리·야경</strong>: 13:00 여권·바우처 캡처(2인 예약) / 야외 촬영 핫팩·장갑</li>
+            <li>🚗 <strong>일 후지산·카밋</strong>: 동행 렌터카(스노우타이어·ETC 확인) / 다이코쿠 PA 19시 전 진입</li>
           </ul>
         </section>
 
@@ -217,12 +218,197 @@
             </div>
             <button class="btn btn-ghost" id="reset-checklist" type="button">초기화</button>
           </div>
-          <div class="digo-segment" id="checklist-segment" role="tablist" aria-label="체크리스트 필터">
+          <div class="duty-free-pills" id="checklist-duty-free"></div>
+          <div class="digo-segment digo-segment-4" id="checklist-segment" role="tablist" aria-label="체크리스트 필터">
             <button class="seg-btn active" data-seg="all" type="button">전체</button>
             <button class="seg-btn" data-seg="todo" type="button">남은 항목</button>
+            <button class="seg-btn" data-seg="me" type="button">내 쇼핑</button>
+            <button class="seg-btn" data-seg="myeongji" type="button">명지 부탁템</button>
           </div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
           <ul class="checklist" id="checklist"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 5: BUDGET & SETTLEMENT -->
+    <section id="view-budget" class="view-panel" aria-label="예산 및 비용 정산">
+      <div class="tools-grid">
+        <section class="card compact-card">
+          <div class="section-head">
+            <div>
+              <h2>💴 도쿄 여행 예상 비용 · 예산 정산</h2>
+              <p class="muted">일정·렌터카·드럭스토어 체크리스트 기준 자동 계산 · 수정 사항 자동 저장</p>
+            </div>
+            <button class="btn btn-ghost" id="reset-budget" type="button">기본값 복원</button>
+          </div>
+
+          <div class="budget-controls">
+            <label class="budget-field">
+              <span>환율 (100엔당 원)</span>
+              <div class="input-unit">
+                <input id="budget-rate" type="number" min="500" max="2000" step="1" value="826" />
+                <span>원</span>
+              </div>
+            </label>
+            <label class="budget-field">
+              <span>일요일 코스</span>
+              <select id="budget-sun-plan">
+                <option value="sun-fuji">일 · 후지산 렌터카 (기본)</option>
+                <option value="sun-yokohama">일 · 요코하마 (예비1)</option>
+                <option value="sun-tokyo">일 · 도쿄 스시 (예비2)</option>
+              </select>
+            </label>
+            <label class="budget-field">
+              <span>여행 인원</span>
+              <div class="stepper">
+                <button id="people-minus" type="button" aria-label="인원 감소">−</button>
+                <strong id="budget-people-count">2명</strong>
+                <button id="people-plus" type="button" aria-label="인원 증가">+</button>
+              </div>
+            </label>
+            <div class="budget-toggles">
+              <label class="open-only-toggle">
+                <input id="budget-include-fixed" type="checkbox" checked />
+                <span>항공·숙소 포함</span>
+              </label>
+              <label class="open-only-toggle">
+                <input id="budget-taxfree" type="checkbox" />
+                <span>쇼핑 면세(10%↓)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="budget-kpi-grid" id="budget-kpis"></div>
+          <div class="pay-breakdown-grid" id="budget-pay-breakdown"></div>
+        </section>
+
+        <section class="card compact-card">
+          <div class="digo-segment" id="budget-segment" role="tablist" aria-label="예산 정산 모드">
+            <button class="seg-btn active" data-bseg="estimate" type="button">📊 예상 비용 계산기</button>
+            <button class="seg-btn" data-bseg="settle" type="button">🤝 실지출 · 더치페이 정산</button>
+          </div>
+
+          <!-- ESTIMATE PANEL -->
+          <div id="budget-panel-estimate" class="budget-subpanel active">
+            <div class="confirm-bar" id="budget-confirm-bar"></div>
+            <div class="duty-free-pills" id="budget-duty-free"></div>
+            <div class="filter-bar" id="budget-pay-filters" role="group" aria-label="결제수단 필터">
+              <button class="filter-btn active" data-pfilter="all" type="button">전체</button>
+              <button class="filter-btn" data-pfilter="ali_union" type="button">🟦 알리·유니온페이</button>
+              <button class="filter-btn" data-pfilter="suica" type="button">🚇 Suica·교통</button>
+              <button class="filter-btn" data-pfilter="card_suica" type="button">💳 일반카드</button>
+              <button class="filter-btn" data-pfilter="cash" type="button">💴 현금 필수</button>
+              <button class="filter-btn" data-pfilter="prepaid" type="button">🎫 사전결제</button>
+            </div>
+            <div id="budget-estimate-groups"></div>
+
+            <form class="budget-add-form" id="budget-add-form">
+              <h3>+ 예상 항목 직접 추가</h3>
+              <div class="budget-form-row">
+                <input id="est-add-title" type="text" placeholder="항목명 (예: 시부야 사우나, 빈티지 쇼핑)" required />
+                <select id="est-add-cat">
+                  <option value="fixed">✈️ 숙박·항공·통신</option>
+                  <option value="transport">🚆 교통·렌터카</option>
+                  <option value="food">🍽️ 식비·카페</option>
+                  <option value="activity">🎟️ 체험·예비비</option>
+                  <option value="shop_me">🛍️ 내 쇼핑·선물</option>
+                  <option value="shop_mj">🎀 명지 부탁템</option>
+                </select>
+                <input id="est-add-amount" type="number" min="0" step="10" placeholder="금액" required />
+                <select id="est-add-currency">
+                  <option value="JPY">엔 (¥)</option>
+                  <option value="KRW">원 (₩)</option>
+                </select>
+                <select id="est-add-basis">
+                  <option value="per_person">1인 기준 (×인원)</option>
+                  <option value="shared">공동 비용 (÷인원)</option>
+                  <option value="solo">개인/대리 (1회)</option>
+                </select>
+                <select id="est-add-pay">
+                  <option value="ali_union">🟦 알리·유니온</option>
+                  <option value="suica">🚇 Suica·교통</option>
+                  <option value="card_suica">💳 일반카드</option>
+                  <option value="cash">💴 현금 필수</option>
+                  <option value="prepaid">🎫 사전결제</option>
+                </select>
+                <button class="btn btn-dark" type="submit">추가</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- SETTLEMENT PANEL -->
+          <div id="budget-panel-settle" class="budget-subpanel">
+            <div class="mj-receipt-box" id="myeongji-receipt-box"></div>
+            <div class="members-bar">
+              <div class="members-chips" id="members-chips"></div>
+              <form class="member-add-form" id="member-add-form">
+                <input id="member-name-input" type="text" maxlength="12" placeholder="참여자 추가 (예: 동행)" />
+                <button class="mini-btn" type="submit">+ 추가</button>
+              </form>
+            </div>
+
+            <form class="settle-form" id="settle-form">
+              <div class="settle-form-grid">
+                <label class="budget-field">
+                  <span>지출 항목</span>
+                  <input id="tx-title" type="text" placeholder="예: 츠지한 점심 / 돈키호테" required />
+                </label>
+                <label class="budget-field">
+                  <span>결제 금액</span>
+                  <div class="input-unit">
+                    <input id="tx-amount" type="number" min="1" step="1" placeholder="3000" required />
+                    <select id="tx-currency">
+                      <option value="JPY">¥ 엔</option>
+                      <option value="KRW">₩ 원</option>
+                    </select>
+                  </div>
+                </label>
+                <label class="budget-field">
+                  <span>결제한 사람</span>
+                  <select id="tx-payer"></select>
+                </label>
+                <label class="budget-field">
+                  <span>분류</span>
+                  <select id="tx-cat">
+                    <option value="식비">🍽️ 식비</option>
+                    <option value="교통">🚆 교통·렌트</option>
+                    <option value="숙박">🏨 숙박·항공</option>
+                    <option value="쇼핑">🛍️ 쇼핑·대리</option>
+                    <option value="체험">🎟️ 체험·기타</option>
+                  </select>
+                </label>
+                <label class="budget-field">
+                  <span>결제수단</span>
+                  <select id="tx-pay">
+                    <option value="ali_union">🟦 알리·유니온</option>
+                    <option value="suica">🚇 Suica·교통</option>
+                    <option value="card_suica">💳 일반카드</option>
+                    <option value="cash">💴 현금</option>
+                  </select>
+                </label>
+              </div>
+              <div class="settle-split-row">
+                <span class="split-label">부담 대상:</span>
+                <div class="split-checks" id="tx-split-checks"></div>
+                <div class="settle-form-actions">
+                  <button class="mini-btn" id="import-mj-btn" type="button" title="예상 명지 부탁템 총액을 정산 내역으로 추가">🎀 명지 부탁템 불러오기</button>
+                  <button class="btn btn-dark" type="submit">지출 기록</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="settle-summary-box" id="settle-summary-box"></div>
+            <div class="settle-tx-list" id="settle-tx-list"></div>
+          </div>
+
+          <div class="budget-backup-bar">
+            <span class="muted" style="font-size:12px;">기기 간 이동·캐시 초기화 대비 백업</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="mini-btn" id="export-budget-btn" type="button">💾 데이터 백업 복사</button>
+              <button class="mini-btn" id="import-budget-btn" type="button">📥 백업 불러오기</button>
+            </div>
+          </div>
         </section>
       </div>
     </section>
@@ -246,6 +432,7 @@
     <button class="dock-btn" data-view="explore" type="button"><span>🧭</span>스팟 탐색</button>
     <button class="dock-btn" data-view="tabelog" type="button"><span>☕</span>타베로그</button>
     <button class="dock-btn" data-view="tools" type="button"><span>⚡</span>긴급·체크</button>
+    <button class="dock-btn" data-view="budget" type="button"><span>💴</span>예산·정산</button>
   </nav>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
