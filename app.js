@@ -949,7 +949,7 @@ const ANIME_SPOTS = [
       "본관 중앙 대계단·전시실: 마코토와 치아키가 복원된 그림을 보며 대화하던 박물관",
       "이모 마녀 아줌마가 일하던 복원실 배경"
     ],
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_National_Museum_Honkan_2010.jpg?width=800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_National_Museum,_Honkan_2010.jpg?width=800",
     mapQuery: "東京国立博物館 上野",
     shotQuery: "시간을 달리는 소녀 도쿄국립박물관"
   },
@@ -1029,7 +1029,7 @@ const ANIME_SPOTS = [
       "진보초 교차로~오차노미즈~혼고(도쿄대): 두 사람이 약 4시간 동안 걸었던 대표 산책 루트",
       "요츠야 이글(EAGLE, 1967~): 소설 속 신주쿠 DUG(폐점) 감성을 그대로 느낄 수 있는 인근 정통 재즈 킷사"
     ],
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sotobori_moat_at_Ichigaya.jpg?width=800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sotobori_Park-1.jpg?width=800",
     mapQuery: "四ツ谷駅 外濠公園",
     shotQuery: "ノルウェイの森 散歩 四ツ谷 市ヶ谷"
   }
