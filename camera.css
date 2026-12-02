@@ -78,8 +78,37 @@ body {
   flex-wrap: nowrap;
 }
 
+.ico {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ico-lg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.85;
+}
+
+.ico-xl {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.75;
+  margin: 0 auto;
+}
+
 .cam-pill {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   border: 1px solid var(--glass-border);
   background: var(--glass);
   color: var(--text);
@@ -87,6 +116,7 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border-radius: 999px;
   padding: 6px 11px;
+  min-height: 30px;
   font-size: 12.5px;
   font-weight: 700;
   line-height: 1.2;
@@ -401,6 +431,10 @@ body {
 
 .mini-pill {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.08);
   color: var(--text);
