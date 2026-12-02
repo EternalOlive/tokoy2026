@@ -747,12 +747,12 @@ function renderSchedule(dayKey) {
     <div class="timeline">
       ${data.steps
         .map(
-          (step) => `
+          (step, idx) => `
         <div class="step-card">
           <div class="step-time">${step.time}</div>
           <div>
             <h4 class="step-title">
-              ${step.title}
+              <span class="card-num">${idx + 1}</span>${step.title}
               <span class="badge badge-${step.type}">${badgeLabels[step.type]}</span>
             </h4>
             <p class="step-desc">${step.desc.replace(/\n/g, "<br/>")}</p>
@@ -770,7 +770,7 @@ function renderSchedule(dayKey) {
 function renderIllum() {
   const grid = document.getElementById("illum-grid");
   grid.innerHTML = ILLUM_SPOTS.map(
-    (s) => `
+    (s, idx) => `
     <article class="anime-card">
       <div class="anime-media">
         <img src="${s.img}" alt="${s.name}" loading="lazy" referrerpolicy="no-referrer" />
@@ -778,7 +778,7 @@ function renderIllum() {
       </div>
       <div class="anime-body">
         <div>
-          <h3>${s.name}</h3>
+          <h3><span class="card-num">${idx + 1}</span>${s.name}</h3>
           <p>${s.tip}</p>
         </div>
         <div class="anime-links">
@@ -798,11 +798,11 @@ function renderRecs(filter = "all") {
   const items = filter === "all" ? base : base.filter((r) => r.cat === filter);
   grid.innerHTML = items
     .map(
-      (r) => `
+      (r, idx) => `
     <article class="info-card">
       <div>
         <span class="tag">${r.badge}</span>
-        <h3 style="margin-top:8px;">${r.title}</h3>
+        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${r.title}</h3>
         <p>${r.desc}</p>
       </div>
       <div class="info-meta">
@@ -820,11 +820,11 @@ function renderBackups() {
   const items = RECOMMENDATIONS.filter((r) => r.cat === "backup");
   grid.innerHTML = items
     .map(
-      (r) => `
+      (r, idx) => `
     <article class="info-card">
       <div>
         <span class="tag">${r.badge}</span>
-        <h3 style="margin-top:8px;">${r.title}</h3>
+        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${r.title}</h3>
         <p>${r.desc}</p>
       </div>
       <div class="info-meta">
@@ -1114,11 +1114,11 @@ function renderStationery() {
   const grid = document.getElementById("stationery-grid");
   if (!grid) return;
   grid.innerHTML = STATIONERY_SIX.map(
-    (s) => `
+    (s, idx) => `
     <article class="info-card">
       <div>
         <span class="tag">✏️ ${s.area}</span>
-        <h3 style="margin-top:8px;">${s.name}</h3>
+        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${s.name}</h3>
         <p>${s.desc}</p>
       </div>
       <div class="info-meta">
@@ -1132,11 +1132,11 @@ function renderSavedGems() {
   const grid = document.getElementById("saved-grid");
   if (!grid) return;
   grid.innerHTML = SAVED_GEMS.map(
-    (g) => `
+    (g, idx) => `
     <article class="info-card">
       <div>
         <span class="tag">📌 ${g.list}</span>
-        <h3 style="margin-top:8px;">${g.name}</h3>
+        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${g.name}</h3>
         <p>${g.desc}</p>
       </div>
       <div class="info-meta">
@@ -1232,7 +1232,7 @@ function renderDesserts(cat = "all") {
 
 function renderAnime() {
   const grid = document.getElementById("anime-grid");
-  grid.innerHTML = ANIME_SPOTS.map((a) => `
+  grid.innerHTML = ANIME_SPOTS.map((a, idx) => `
       <article class="anime-card">
         <div class="anime-media">
           <img src="${a.img}" alt="${a.title} - ${a.place}" loading="lazy" referrerpolicy="no-referrer" />
@@ -1240,7 +1240,7 @@ function renderAnime() {
         </div>
         <div class="anime-body">
           <div>
-            <h3>${a.title}</h3>
+            <h3><span class="card-num">${idx + 1}</span>${a.title}</h3>
             <p class="anime-place">📍 ${a.place}</p>
             <ul class="scene-list">${a.scenes.map((sc) => `<li>${sc}</li>`).join("")}</ul>
           </div>
@@ -1416,7 +1416,6 @@ const EXPLORE_MAP_PINS = {
       { name: "시간을 달리는 소녀 나카이역", lat: 35.7149, lng: 139.6871, query: "中井駅 東京", shape: "activity" },
       { name: "시간을 달리는 소녀 도쿄국립박물관", lat: 35.7188, lng: 139.7765, query: "東京国立博物館 上野", shape: "activity" },
       { name: "🎬 퍼펙트 데이즈(요요기 후카마치)", lat: 35.6673, lng: 139.6904, query: "代々木深町小公園", shape: "photo" },
-      { name: "🎬 퍼펙트 데이즈(에비스 문어공원)", lat: 35.6476, lng: 139.7127, query: "恵比寿東公園", shape: "photo" },
       { name: "날씨의 아이 타바타역", lat: 35.7380, lng: 139.7608, query: "田端駅 南口", shape: "photo" },
       { name: "초속 5cm 산구바시 건널목", lat: 35.6795, lng: 139.6939, query: "参宮橋駅", shape: "photo" },
       { name: "디지몬 우리들의 워게임(오다이바)", lat: 35.6298, lng: 139.7720, query: "お台場海浜公園 東京湾", shape: "activity" },
