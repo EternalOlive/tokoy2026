@@ -973,7 +973,7 @@ const ANIME_SPOTS = [
       "아타고 신사 돌계단: 도심 속 가파른 신사 계단 모티브",
       "긴자 아사히이나리 신사: 빌딩 옥상 작은 신사 모티브"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/MjAyMDAzMjhfMTI3/MDAxNTg1Mzc1NDU0Nzcw.fZlxLaG_XGNQxnhwzBAMWy3LidB3ekd8FGrwc8sogzgg.J4U4HcQSpSa8uk_mlqFJcUw6W3DPmTgggVJDE_2cpbgg.PNG.sunwan2922/Screenshot_2020-03-22-16-41-39.png?type=w800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Atago-jinja_(Minato,_Tokyo)_Sando2.jpg?width=800",
     mapQuery: "田端駅 南口",
     shotQuery: "날씨의 아이 타바타역 성지순례 비교"
   },
@@ -984,7 +984,7 @@ const ANIME_SPOTS = [
       "산구바시역 1번 건널목(오다큐선): 오프닝·엔딩에서 타카키와 아카리가 열차를 사이에 두고 스쳐 지나가던 곳",
       "요요기공원 앞 삼거리: 어릴 적 하굣길 벚꽃 컷"
     ],
-    img: "https://t1.daumcdn.net/cfile/tistory/2252DD4656F34E1C2A",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sangubashi_Station.JPG?width=800",
     mapQuery: "参宮橋駅",
     shotQuery: "초속 5센티미터 산구바시 건널목 성지순례 비교"
   },
