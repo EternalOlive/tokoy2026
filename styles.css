@@ -1,22 +1,24 @@
 :root {
-  --bg: #f5f3ee;
+  --bg: #f7f8fa;
   --surface: #ffffff;
-  --surface-soft: #faf8f4;
-  --ink: #17202a;
-  --muted: #5b6571;
-  --border: #e4dfd4;
-  --accent: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --surface-soft: #f2f4f7;
+  --ink: #0a0f13;
+  --muted: #6a7282;
+  --border: #e4e4e5;
+  --accent: #04b46d;
+  --accent-soft: rgba(4, 180, 109, 0.1);
+  --cobalt: #3e61ff;
+  --lime: #e8f590;
   --food: #e65100;
   --food-bg: #fff4ed;
-  --shop: #7e22ce;
-  --shop-bg: #faf5ff;
-  --spot: #0f9d58;
-  --spot-bg: #ecfdf5;
-  --planb: #0284c7;
+  --shop: #655dd0;
+  --shop-bg: #f5f3ff;
+  --spot: #04b46d;
+  --spot-bg: rgba(4, 180, 109, 0.1);
+  --planb: #4a8dd8;
   --planc: #b45309;
-  --radius: 14px;
-  --shadow: 0 4px 18px rgba(23, 32, 42, 0.06);
+  --radius: 22px;
+  --shadow: 0 8px 24px rgba(10, 15, 19, 0.05);
 }
 
 * {
@@ -29,17 +31,18 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Slim Sticky Topbar */
+/* Slim Sticky Topbar (Digo Obsidian) */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(22, 34, 56, 0.96);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 15, 19, 0.96);
+  backdrop-filter: blur(12px);
   color: #fff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .topbar-inner {
@@ -59,11 +62,13 @@ body {
 }
 
 .brand-badge {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.16);
-  padding: 4px 9px;
+  background: rgba(4, 180, 109, 0.22);
+  color: #88e0bf;
+  border: 1px solid rgba(4, 180, 109, 0.4);
+  padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -83,12 +88,12 @@ body {
 .nav-btn {
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.72);
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
-  padding: 7px 13px;
-  border-radius: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -99,8 +104,8 @@ body {
 }
 
 .nav-btn.active {
-  background: #fff;
-  color: #162238;
+  background: var(--accent);
+  color: #fff;
 }
 
 .top-links {
@@ -175,13 +180,14 @@ body {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 13px;
+  border-radius: 999px;
+  padding: 8px 15px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
   white-space: nowrap;
+  transition: all 0.15s ease;
 }
 
 .tab.active {
@@ -336,9 +342,10 @@ body {
   padding: 0 6px;
   margin-right: 6px;
   border-radius: 999px;
-  background: #1e293b;
+  background: var(--accent);
   color: #fff;
-  font-size: 11.5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
   font-weight: 800;
   vertical-align: middle;
 }
