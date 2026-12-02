@@ -915,7 +915,7 @@ const ANIME_SPOTS = [
       "도쿄 체육관 정문 계단·곡선 지붕: 카라스노·네코마·이나리자키가 봄고 전국대회에 입장하던 컷",
       "내부 메인 아레나: '쓰레기장의 결전' 등 전국대회 공식 경기장 배경"
     ],
-    img: "https://i.namu.wiki/i/wlXatQHsp-yitV4ElU0g3B-3tPS7EjI9J9W-cxxbwJasuoUCExy3TNu16uUMusx8ha5DOhDNSc3bIcU4j0fIoQ.webp",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tokyo_Metropolitan_Gymnasium_201904a.jpg?width=800",
     mapQuery: "東京体育館 千駄ヶ谷",
     shotQuery: "하이큐 도쿄체육관 성지순례 비교"
   },
@@ -927,7 +927,7 @@ const ANIME_SPOTS = [
       "네리마 문화센터 앞 흰 돔·자판기: 1화에서 카오리를 처음 만나던 공원 광장",
       "파티스리 카미타니: 작품 속 케이크 가게 모델"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/MjAxODAxMTZfNSAg/MDAxNTE2MTEzMTg1MjEw.gjlvGi0kEcqjjnrioyX6oRvp3rr56G3WHV0nP2vYdnAg.T4bBpx7r-yI_lljZuOGpIvU9WaGqjD5VYI3O_20eKy4g.JPEG.rofhdsl/01%ED%99%94_%EB%84%A4%EB%A6%AC%EB%A7%88_%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0_01.JPG?type=w800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Oizumi-gakuen_station.jpg?width=800",
     mapQuery: "大泉学園駅",
     shotQuery: "4월은 너의 거짓말 오이즈미가쿠엔 성지순례 비교"
   },
@@ -938,7 +938,7 @@ const ANIME_SPOTS = [
       "나카이역 상점가 시계탑 아치: 마코토가 하교하며 지나가던 동네 아치 문",
       "테츠가쿠도 공원 야구장: 마코토·치아키·코스케가 캐치볼하던 언덕 공터"
     ],
-    img: "https://mblogthumb-phinf.pstatic.net/MjAyMTA3MjBfMTc4/MDAxNjI2NzUxNjA3NjY2.UqFV9S8PO3FXQo8EC5Y8LdjWVBlLI7PKX1wr0y3_X_Eg.j9nRrsVIBsxT_Vmm8c-my1ZREMuhBAWbCGxxVylq_0gg.PNG.sunwan2922/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%283235%29.png?type=w800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Seibu-railway-Nakai-station-platform.jpg?width=800",
     mapQuery: "中井駅 東京",
     shotQuery: "시간을 달리는 소녀 나카이역 성지순례 비교"
   },
@@ -1005,7 +1005,7 @@ const ANIME_SPOTS = [
     scenes: [
       "히지리바시 다리 위(도쿄도립 오차노미즈 방면): 마루노우치선·추오선·소부선 3개 열차가 교차하는 강 위에서 거대 미미즈가 출현하던 장면"
     ],
-    img: "https://i.namu.wiki/i/L5OBPWvsqs3mBKhcLia8RUk-OpfRtJ50tDqZds4y9nIJ5A9F4K-tV07zLeELj89LhGmhQIh25wA1O-fG96aobg.webp",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Hijiribashi_Bridge.jpg?width=800",
     mapQuery: "聖橋 御茶ノ水",
     shotQuery: "스즈메의 문단속 오차노미즈 히지리바시 비교"
   },
@@ -1017,7 +1017,7 @@ const ANIME_SPOTS = [
       "가톨릭 간다 성당 인근 공중전화 부스: 덴지와 레제가 비를 피하며 처음 만난 곳",
       "카페 트로와바그(진보초): 레제가 아르바이트하던 찻집 모티브"
     ],
-    img: "https://www.wallpaperalchemy.com/storage/wallpapers/7523/reze-rainy-phone-booth-chainsaw-man-4k-wallpaper.jpeg",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanda_Myojin_-01.jpg?width=800",
     mapQuery: "神田女坂 猿楽町",
     shotQuery: "체인소맨 레제편 온나자카 성지순례 비교"
   },
@@ -1236,7 +1236,7 @@ function renderAnime() {
       <article class="anime-card">
         <div class="anime-media">
           <img src="${a.img}" alt="${a.title} - ${a.place}" loading="lazy" referrerpolicy="no-referrer" />
-          <span class="anime-caption">애니메이션 장면 (구글 검색)</span>
+          <span class="anime-caption">실제 성지 현장 사진</span>
         </div>
         <div class="anime-body">
           <div>
