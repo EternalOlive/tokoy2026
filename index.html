@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026 도쿄 · 후지산 · 요코하마 여행 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Slim App Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">2026.12 1st Week</span>
+        <h1>도쿄 · 요코하마 · 후지산</h1>
+      </div>
+      <nav class="top-nav" aria-label="메인 메뉴">
+        <button class="nav-btn active" data-view="schedule" type="button">📅 일정·지도</button>
+        <button class="nav-btn" data-view="explore" type="button">🧭 스팟 탐색</button>
+        <button class="nav-btn" data-view="tabelog" type="button">☕ 타베로그</button>
+        <button class="nav-btn" data-view="tools" type="button">⚡ 긴급·체크</button>
+      </nav>
+      <div class="top-links">
+        <a class="pill-link" href="https://www.google.com/maps/@35.4329891,137.8639616,8z/data=!4m7!1m3!11m2!2sHLugFMuKGNXUz8PIVzSvgw!3e3!11m2!2sHLugFMuKGNXUz8PIVzSvgw!3e3" target="_blank" rel="noopener noreferrer">⭐ 핵심일정</a>
+        <a class="pill-link" href="https://www.google.com/maps/@35.6761587,139.5164784,11z/data=!4m7!1m3!11m2!2sK2APEt1XjqOc5ZpcZXW5Bw!3e3!11m2!2sK2APEt1XjqOc5ZpcZXW5Bw!3e3" target="_blank" rel="noopener noreferrer">🗼 타베로그·빈티지</a>
+        <a class="pill-link pill-ghost" href="https://www.google.com/maps/d/edit?mid=1seEHFCWoLHijFHNVO0JXEBSx_PyKcKY" target="_blank" rel="noopener noreferrer">📍 내 지도</a>
+        <a class="pill-link pill-ghost" href="https://docs.google.com/spreadsheets/d/1YuLkQbkV9EFrTuuVe8pUmKAJUIkPha74TwJZZYqs6Qg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📊 시트</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: SCHEDULE & MAP -->
+    <section id="view-schedule" class="view-panel active" aria-label="일정 및 지도">
+      <div class="day-bar-wrap">
+        <div class="tabs" role="tablist" aria-label="요일별 일정">
+          <button class="tab active" role="tab" aria-selected="true" data-day="thu">목 · 숙소/조나단</button>
+          <button class="tab" role="tab" aria-selected="false" data-day="fri">금 · 츠지한/긴자/시부야</button>
+          <button class="tab" role="tab" aria-selected="false" data-day="sat">토 · 지브리/파칭코/야경</button>
+          <button class="tab" role="tab" aria-selected="false" data-day="sun-fuji">일 · 후지산(기본)</button>
+          <button class="tab tab-planb" role="tab" aria-selected="false" data-day="sun-yokohama">일 · 예비1 요코하마</button>
+          <button class="tab tab-planc" role="tab" aria-selected="false" data-day="sun-tokyo">일 · 예비2 도쿄 스시</button>
+          <button class="tab" role="tab" aria-selected="false" data-day="mon">월 · 공항/귀국</button>
+        </div>
+      </div>
+
+      <div class="schedule-split">
+        <div id="schedule-content" class="schedule-left"></div>
+        <aside class="schedule-right">
+          <div class="map-box">
+            <div class="map-box-head">
+              <div>
+                <strong id="day-map-label">동선 지도</strong>
+                <span class="map-hint">핀 클릭 시 구글 지도 열기</span>
+              </div>
+              <div class="map-controls">
+                <button id="toggle-labels" class="mini-btn active" type="button" aria-pressed="true">라벨 ON</button>
+                <a class="mini-link" href="https://www.google.com/maps/d/edit?mid=1seEHFCWoLHijFHNVO0JXEBSx_PyKcKY" target="_blank" rel="noopener noreferrer">내 지도</a>
+              </div>
+            </div>
+            <div id="day-map" aria-label="요일별 동선 인터랙티브 지도"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXPLORE SPOTS (SUB-TABS) -->
+    <section id="view-explore" class="view-panel" aria-label="스팟 탐색">
+      <div class="card compact-card">
+        <div class="subtab-bar" role="tablist" aria-label="스팟 카테고리">
+          <button class="subtab active" data-sub="illum" type="button">✨ 트리·야경·타워 (10)</button>
+          <button class="subtab" data-sub="anime" type="button">🎞️ 애니 성지 (10)</button>
+          <button class="subtab" data-sub="stationery" type="button">✏️ 문구 6선</button>
+          <button class="subtab" data-sub="saved" type="button">📌 내 북마크</button>
+          <button class="subtab" data-sub="recs" type="button">🎁 추천·그릇·체험</button>
+        </div>
+
+        <div id="sub-illum" class="subpanel active">
+          <div class="sub-head">
+            <h2>✨ 겨울 일루미네이션 · 도쿄 크리스마스 트리</h2>
+            <p class="muted">12월 점등(16:00~23:00/24:00) 기준 도보·히비야선 연계 핵심 야경</p>
+          </div>
+          <div class="spot-grid" id="illum-grid"></div>
+        </div>
+
+        <div id="sub-anime" class="subpanel">
+          <div class="sub-head">
+            <h2>🎞️ 도쿄 애니메이션 성지순례 10선</h2>
+            <p class="muted">구글 검색 실제 애니 스샷 + 정확한 [위치 ↔ 장면] 매핑</p>
+          </div>
+          <div class="anime-grid" id="anime-grid"></div>
+        </div>
+
+        <div id="sub-stationery" class="subpanel">
+          <div class="sub-head">
+            <h2>✏️ 나의 문구 여행기 6선</h2>
+            <p class="muted">구글 내 지도 별표(⭐) 등록 완료 · 금(긴자/센다가야) &amp; 토(미타카/키치조지) 연동</p>
+          </div>
+          <div class="spot-grid" id="stationery-grid"></div>
+        </div>
+
+        <div id="sub-saved" class="subpanel">
+          <div class="sub-head">
+            <h2>📌 내 다른 구글지도 북마크 발굴 스팟</h2>
+            <p class="muted"><code>26일본</code> · <code>가고 싶은 장소</code> · <code>추천하는 도쿄</code> · <code>즐겨찾기</code>에서 선별</p>
+          </div>
+          <div class="spot-grid" id="saved-grid"></div>
+        </div>
+
+        <div id="sub-recs" class="subpanel">
+          <div class="sub-head">
+            <h2>🎁 미등록 북마크 · 그릇 · 티 세레모니 · 추가 추천</h2>
+            <p class="muted">보석함 캔 4대 판매처, 도지마롤, 센비키야, 갓파바시·스파이럴 마켓, 사우나·클럽</p>
+          </div>
+          <div class="filter-bar" id="rec-filters" role="group" aria-label="추천 필터">
+            <button class="filter-btn active" data-filter="all" type="button">전체</button>
+            <button class="filter-btn" data-filter="shopping" type="button">🛍️ 빈티지·그릇·문구</button>
+            <button class="filter-btn" data-filter="food" type="button">🍣 선물·말차·식당</button>
+            <button class="filter-btn" data-filter="culture" type="button">🎬 체험·사우나·클럽</button>
+          </div>
+          <div class="rec-grid" id="rec-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TABELOG DIRECTORY -->
+    <section id="view-tabelog" class="view-panel" aria-label="타베로그 카페 및 디저트">
+      <div class="card compact-card">
+        <div class="tabelog-top">
+          <div>
+            <h2>☕ 타베로그 도쿄 카페 · 디저트 가이드</h2>
+            <p class="muted">원하시는 리스트를 선택하고 가게명·역·메뉴로 바로 검색하세요.</p>
+          </div>
+          <div class="dataset-switch" role="tablist" aria-label="타베로그 데이터셋">
+            <button class="ds-btn active" data-ds="top41" type="button">🍰 평점 TOP 40 (+1)</button>
+            <button class="ds-btn" data-ds="cafe50" type="button">☕ 백명점 카페 50선</button>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <input id="tabelog-search" class="search-input" type="search" placeholder="가게명, 역 이름(예: 긴자, 시부야, 푸딩, 빵) 검색..." autocomplete="off" />
+          <label class="open-only-toggle">
+            <input id="hide-closed-sun" type="checkbox" />
+            <span>일요일 휴무 제외</span>
+          </label>
+        </div>
+
+        <div class="filter-bar" id="tabelog-filters"></div>
+        <div class="cafe-grid" id="tabelog-grid"></div>
+        <div class="load-more-wrap" id="tabelog-more-wrap">
+          <button id="tabelog-more-btn" class="btn btn-ghost" type="button">더 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EMERGENCY TOOLS & CHECKLIST -->
+    <section id="view-tools" class="view-panel" aria-label="긴급 검색 및 체크리스트">
+      <div class="tools-grid">
+        <section class="card compact-card">
+          <h2>⚡ 현위치 근처 예비 식당 · 편의점 바로 찾기</h2>
+          <p class="muted" style="margin-bottom:14px;">일정이 틀어지거나 웨이팅이 길 때 탭하면 현재 위치 주변 구글 지도가 열립니다.</p>
+          <div class="quick-buttons">
+            <a class="chip-btn chip-food" href="https://www.google.com/maps/search/スシロー/" target="_blank" rel="noopener noreferrer">🍣 스시로</a>
+            <a class="chip-btn chip-food" href="https://www.google.com/maps/search/はま寿司/" target="_blank" rel="noopener noreferrer">🍣 하마스시</a>
+            <a class="chip-btn chip-cafe" href="https://www.google.com/maps/search/コメダ珈琲店/" target="_blank" rel="noopener noreferrer">☕ 코메다 커피</a>
+            <a class="chip-btn chip-food" href="https://www.google.com/maps/search/吉野家/" target="_blank" rel="noopener noreferrer">🥣 요시노야</a>
+            <a class="chip-btn chip-food" href="https://www.google.com/maps/search/築地+すしざんまい/" target="_blank" rel="noopener noreferrer">🍣 스시잔마이(24h)</a>
+            <a class="chip-btn chip-shop" href="https://www.google.com/maps/search/ドン・キホーテ/" target="_blank" rel="noopener noreferrer">🛍️ 돈키호테</a>
+            <a class="chip-btn chip-shop" href="https://www.google.com/maps/search/マツモトキヨシ/" target="_blank" rel="noopener noreferrer">💊 드럭스토어</a>
+          </div>
+        </section>
+
+        <section class="card compact-card">
+          <h2>☔ 돌발 상황 대처 카드</h2>
+          <div class="rec-grid" id="backup-grid" style="margin-top:12px;"></div>
+        </section>
+
+        <section class="card compact-card">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2>🛒 드럭스토어 · 선물 체크리스트</h2>
+              <p class="muted" id="checklist-progress">0 / 0 완료</p>
+            </div>
+            <button class="btn btn-ghost" id="reset-checklist" type="button">초기화</button>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <ul class="checklist" id="checklist"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- iPhone Bottom Tab Navigation -->
+  <nav class="mobile-dock" aria-label="모바일 메인 메뉴">
+    <button class="dock-btn active" data-view="schedule" type="button"><span>📅</span>일정·지도</button>
+    <button class="dock-btn" data-view="explore" type="button"><span>🧭</span>스팟 탐색</button>
+    <button class="dock-btn" data-view="tabelog" type="button"><span>☕</span>타베로그</button>
+    <button class="dock-btn" data-view="tools" type="button"><span>⚡</span>긴급·체크</button>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
