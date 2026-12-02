@@ -135,6 +135,20 @@ body {
   color: var(--muted);
 }
 
+.pill-camera {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.sub-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 /* Main App Container */
 .app-main {
   max-width: 1220px;

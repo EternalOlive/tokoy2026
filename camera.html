@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" />
+  <title>성지순례 오버레이 카메라 · 도쿄 2026</title>
+  <link rel="stylesheet" href="camera.css" />
+</head>
+<body>
+  <div class="cam-app" id="cam-app">
+    <!-- Top Floating Bar -->
+    <header class="cam-topbar">
+      <div class="cam-topbar-left">
+        <a class="cam-pill cam-back" href="index.html" aria-label="가이드로 돌아가기">← 가이드</a>
+        <button class="cam-pill" id="btn-ratio" type="button" aria-label="화면 비율 변경">전체</button>
+        <button class="cam-pill" id="btn-grid" type="button" aria-pressed="false" aria-label="3x3 격자선"># 격자</button>
+      </div>
+      <div class="cam-topbar-right">
+        <button class="cam-pill" id="btn-save-mode" type="button" title="촬영 저장 방식 전환">저장: 원본</button>
+        <button class="cam-pill hidden" id="btn-torch" type="button" aria-pressed="false" aria-label="플래시 라이트">⚡</button>
+        <button class="cam-pill" id="btn-flip-cam" type="button" aria-label="전후면 카메라 전환">🔄</button>
+      </div>
+    </header>
+
+    <!-- Camera Stage & Framed Viewfinder -->
+    <main class="cam-stage-wrap" id="cam-stage-wrap">
+      <div class="cam-frame" id="cam-frame" data-ratio="4:3">
+        <!-- Live Camera Video -->
+        <video id="cam-video" playsinline autoplay muted></video>
+
+        <!-- 3x3 Rule-of-Thirds Grid -->
+        <div class="cam-grid hidden" id="cam-grid" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Draggable / Resizable / Lockable Reference Overlay -->
+        <div class="overlay-layer" id="overlay-layer">
+          <div class="overlay-box hidden" id="overlay-box" role="region" aria-label="참고 이미지 오버레이">
+            <img id="overlay-img" alt="성지순례 참고 이미지" draggable="false" />
+            <div class="overlay-border" aria-hidden="true"></div>
+            <button class="overlay-handle" id="overlay-handle" type="button" aria-label="크기 조절 핸들">⤢</button>
+          </div>
+        </div>
+
+        <!-- Zoom HUD Pill -->
+        <div class="zoom-hud hidden" id="zoom-hud">1.0×</div>
+
+        <!-- Shutter Flash Effect -->
+        <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+
+        <!-- Permission / HTTPS / Error Overlay -->
+        <div class="cam-status-card" id="cam-status-card">
+          <div class="cam-status-inner">
+            <div class="cam-status-icon">📷</div>
+            <h1 id="cam-status-title">성지순례 카메라 준비 중</h1>
+            <p id="cam-status-msg">후면 카메라 권한을 허용하면 바로 촬영할 수 있습니다.</p>
+            <div class="cam-status-actions">
+              <button class="cam-action-btn primary" id="btn-start-cam" type="button">카메라 켜기</button>
+              <a class="cam-action-btn" href="index.html">가이드로 돌아가기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="cam-dock">
+      <!-- Overlay Quick Toolbar (shown when an image is loaded or panel open) -->
+      <div class="overlay-panel hidden" id="overlay-panel">
+        <div class="overlay-panel-row">
+          <label class="slider-label" for="opacity-range">
+            <span>투명도</span>
+            <strong id="opacity-val">55%</strong>
+          </label>
+          <input id="opacity-range" type="range" min="10" max="100" value="55" />
+          <button class="mini-pill" id="btn-overlay-eye" type="button" aria-pressed="true" title="오버레이 보이기/숨기기">👁️ 표시</button>
+          <button class="mini-pill" id="btn-overlay-lock" type="button" aria-pressed="false" title="잠그면 오버레이 위에서도 카메라 핀치 줌 가능">🔓 이동</button>
+        </div>
+        <div class="overlay-panel-row overlay-presets">
+          <button class="mini-pill" id="btn-preset-full" type="button">전체 겹치기</button>
+          <button class="mini-pill" id="btn-preset-pip" type="button">우상단 작게</button>
+          <button class="mini-pill" id="btn-preset-center" type="button">중앙</button>
+          <button class="mini-pill" id="btn-overlay-flip" type="button" aria-pressed="false">↔ 좌우반전</button>
+          <button class="mini-pill danger" id="btn-overlay-clear" type="button">지우기</button>
+        </div>
+      </div>
+
+      <!-- Lens & Zoom Strip -->
+      <div class="zoom-strip">
+        <div class="lens-pills" id="lens-pills" aria-label="카메라 렌즈 선택"></div>
+        <div class="zoom-slider-wrap">
+          <span class="zoom-readout" id="zoom-readout">1.0×</span>
+          <input id="zoom-range" type="range" min="1" max="6" step="0.05" value="1" aria-label="디지털 확대 배율" />
+        </div>
+        <div class="zoom-presets" id="zoom-presets" aria-label="빠른 배율">
+          <button class="zoom-chip active" data-zoom="1" type="button">1×</button>
+          <button class="zoom-chip" data-zoom="1.5" type="button">1.5×</button>
+          <button class="zoom-chip" data-zoom="2" type="button">2×</button>
+          <button class="zoom-chip" data-zoom="3" type="button">3×</button>
+          <button class="zoom-chip" data-zoom="5" type="button">5×</button>
+        </div>
+      </div>
+
+      <!-- Main Shutter Row -->
+      <div class="shutter-row">
+        <label class="dock-tool-btn" for="overlay-file-input" title="아이폰 사진첩에서 참고 이미지 선택">
+          <span class="dock-tool-icon">🖼️</span>
+          <span class="dock-tool-text">이미지 선택</span>
+        </label>
+        <input class="sr-only" id="overlay-file-input" type="file" accept="image/*" />
+
+        <button class="shutter-btn" id="btn-shutter" type="button" aria-label="사진 촬영">
+          <span class="shutter-ring">
+            <span class="shutter-core"></span>
+          </span>
+        </button>
+
+        <button class="dock-tool-btn" id="btn-toggle-panel" type="button" aria-expanded="false">
+          <span class="dock-tool-icon">🎛️</span>
+          <span class="dock-tool-text" id="panel-btn-text">오버레이</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Captured Photo Preview & iPhone Save Sheet -->
+    <div class="preview-modal hidden" id="preview-modal" role="dialog" aria-modal="true" aria-label="촬영 결과 미리보기">
+      <div class="preview-header">
+        <button class="cam-pill" id="btn-retake" type="button">✕ 다시 찍기</button>
+        <span class="preview-meta" id="preview-meta"></span>
+      </div>
+      <div class="preview-body">
+        <img id="preview-img" alt="촬영된 사진 미리보기" />
+      </div>
+      <div class="preview-footer">
+        <p class="preview-tip">💡 아이폰에서는 <b>사진첩에 저장 / 공유</b> → <b>이미지 저장</b>을 누르거나 위 사진을 <b>길게 눌러</b> 바로 저장할 수 있어요.</p>
+        <div class="preview-actions">
+          <button class="cam-action-btn primary" id="btn-share-save" type="button">📲 사진첩에 저장 / 공유</button>
+          <a class="cam-action-btn" id="btn-download-save" download="pilgrimage-shot.jpg" href="#">⬇️ 파일 저장</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="camera.js"></script>
+</body>
+</html>
