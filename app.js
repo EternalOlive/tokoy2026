@@ -552,29 +552,29 @@ const RECOMMENDATIONS = [
 ];
 
 const CHECKLIST_ITEMS = [
-  "니베아 크림 케어 바디워시 w농후 보습 (649엔)",
-  "엄마 감기약",
-  "우루리스 헤어오일 (검은색 × 1)",
-  "비오레 더 바디 젖은 피부용 바디로션",
-  "코세 메이크업 킵 미스트",
-  "멘소래담 립 퐁듀 로제 핑크",
-  "니베아 크림",
-  "도지마롤 (백화점 지하)",
-  "기차역 에키벤 도시락",
-  "[로프트·명지] 치이카와 틴케이스",
-  "[로프트·명지] 강아지 모눈 노트 (이상한 동물 과자 공방 × isshoni A6, 1,485엔)",
-  "[로프트·명지] 점착 메모지 (C IS FOR CAT · THE GOOD DOGS, 660엔)",
-  "[로프트·명지] 파스텔 귀엽띠띠 메모 패드",
-  "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)",
-  "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1",
-  "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1",
-  "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개 (수정됨)",
-  "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1",
-  "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1",
-  "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1",
-  "[돈키/드럭·명지] 술지게미 팩 × 1",
-  "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7",
-  "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1"
+  { label: "니베아 크림 케어 바디워시 w농후 보습 (649엔)", query: "ニベア クリームケア ボディウォッシュ 濃厚保湿" },
+  { label: "엄마 감기약 — 용각산 다이렉트 스틱 피치 16포 (龍角散ダイレクト スティック ピーチ)", img: "images/mom_ryukakusan.jpg", query: "龍角散ダイレクト スティック ピーチ 16包" },
+  { label: "우루리스 헤어오일 (검은색 × 1)", img: "images/myeongji_donki.jpg", query: "ウルリス ウォーターコンク ヘアオイル" },
+  { label: "비오레 더 바디 젖은 피부용 바디로션", query: "ビオレu ザ ボディ ぬれた肌に使うボディ乳液" },
+  { label: "코세 메이크업 킵 미스트", query: "コーセー メイク キープ ミスト" },
+  { label: "멘소래담 립 퐁듀 로제 핑크", query: "メンソレータム リップフォンデュ ロゼピンク" },
+  { label: "니베아 크림", query: "ニベアクリーム 青缶" },
+  { label: "도지마롤 (백화점 지하)", query: "モンシェール 堂島ロール" },
+  { label: "기차역 에키벤 도시락", query: "東京駅 駅弁屋 祭" },
+  { label: "[로프트·명지] 치이카와 틴케이스", img: "images/myeongji_loft.jpg", query: "ちいかわ 缶ケース ロフト" },
+  { label: "[로프트·명지] 강아지 모눈 노트 (이상한 동물 과자 공방 × isshoni A6, 1,485엔)", img: "images/myeongji_loft.jpg", query: "お菓子などうぶつ工房 isshoni A6 方眼" },
+  { label: "[로프트·명지] 점착 메모지 (C IS FOR CAT · THE GOOD DOGS, 660엔)", img: "images/myeongji_loft.jpg", query: "C IS FOR CAT THE GOOD DOGS 付箋" },
+  { label: "[로프트·명지] 파스텔 귀엽띠띠 메모 패드", img: "images/myeongji_loft.jpg", query: "ロフト パステル メモパッド" },
+  { label: "[로프트·명지] 손수건 (얇은 천 재질 · 귀여운 디자인)", img: "images/myeongji_loft.jpg", query: "ロフト ガーゼ ハンカチ かわいい" },
+  { label: "[로프트·명지] 치이카와 쿠리만쥬 굿즈 × 1", img: "images/myeongji_loft.jpg", query: "ちいかわ くりまんじゅう グッズ" },
+  { label: "[돈키/드럭·명지] 고릴라 발가락 압박 수면양말 × 1", img: "images/myeongji_donki.jpg", query: "ゴリラ 着圧 ソックス" },
+  { label: "[돈키/드럭·명지] 비오레 딥클레이 세안젤 × 1개 (수정됨)", img: "images/myeongji_donki.jpg", query: "ビオレ おうちdeエステ 炭 洗顔ジェル" },
+  { label: "[돈키/드럭·명지] 코세 메이크업 픽서 쿨 × 1", img: "images/myeongji_donki.jpg", query: "コーセー メイク キープ ミスト クール" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 민트 (초록) × 1", img: "images/myeongji_donki.jpg", query: "小林製薬 ブレスケア ミント 緑" },
+  { label: "[돈키/드럭·명지] 고바야시 브레스 케어 피치 (핑크) × 1", img: "images/myeongji_donki.jpg", query: "小林製薬 ブレスケア ピーチ" },
+  { label: "[돈키/드럭·명지] 술지게미 팩 × 1", img: "images/myeongji_donki.jpg", query: "酒粕パック ワフードメイド" },
+  { label: "[돈키/드럭·명지] 아누아 아젤릭 마스크팩 × 7", img: "images/myeongji_donki.jpg", query: "Anua アゼライン酸 パック" },
+  { label: "[돈키/드럭·명지] 브루봉 알포트 미니 초콜릿 × 1", img: "images/myeongji_donki.jpg", query: "ブルボン アルフォート ミニチョコレート" }
 ];
 
 const DAY_PINS = {
@@ -872,12 +872,21 @@ function initChecklist() {
   function render() {
     ul.innerHTML = CHECKLIST_ITEMS.map((item, idx) => {
       const checked = saved[idx] ? "checked" : "";
+      const label = typeof item === "string" ? item : item.label;
+      const query = typeof item === "string" ? item : (item.query || item.label);
+      const imgTag = item.img
+        ? `<a href="${item.img}" target="_blank" rel="noopener noreferrer" title="참고 사진 크게 보기"><img class="check-thumb" src="${item.img}" alt="${label}" loading="lazy" /></a>`
+        : "";
       return `
-        <li>
+        <li class="check-row">
           <label>
             <input type="checkbox" data-idx="${idx}" ${checked} />
-            <span>${item}</span>
+            <span>${label}</span>
           </label>
+          <div class="check-actions">
+            ${imgTag}
+            <a class="map-link" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}" target="_blank" rel="noopener noreferrer">사진</a>
+          </div>
         </li>
       `;
     }).join("");
