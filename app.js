@@ -763,13 +763,12 @@ function renderSchedule(dayKey) {
         .map(
           (step, idx) => `
         <div class="step-card">
-          <div class="step-time">${step.time}</div>
+          <div class="step-index">${idx + 1}</div>
           <div>
             <h4 class="step-title">
-              <span class="card-num">${idx + 1}</span>${step.title}
-              <span class="badge badge-${step.type}">${badgeLabels[step.type]}</span>
+              ${step.title}
             </h4>
-            <p class="step-desc">${step.desc.replace(/\n/g, "<br/>")}</p>
+            <p class="step-desc"><span class="step-time">${step.time}</span> · ${badgeLabels[step.type]}<br/>${step.desc.replace(/\n/g, "<br/>")}</p>
           </div>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.query)}" target="_blank" rel="noopener noreferrer">위치 보기</a>
         </div>
@@ -869,8 +868,12 @@ function initChecklist() {
     if (progFill) progFill.style.width = `${Math.round((done / total) * 100)}%`;
   }
 
+  let segFilter = "all";
+
   function render() {
-    ul.innerHTML = CHECKLIST_ITEMS.map((item, idx) => {
+    const rows = CHECKLIST_ITEMS.map((item, idx) => ({ item, idx }))
+      .filter(({ idx }) => segFilter === "all" || !saved[idx]);
+    ul.innerHTML = rows.map(({ item, idx }) => {
       const checked = saved[idx] ? "checked" : "";
       const label = typeof item === "string" ? item : item.label;
       const query = typeof item === "string" ? item : (item.query || item.label);
@@ -892,6 +895,15 @@ function initChecklist() {
     }).join("");
     updateProgress();
   }
+
+  document.querySelectorAll("#checklist-segment .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#checklist-segment .seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      segFilter = btn.dataset.seg || "all";
+      render();
+    });
+  });
 
   ul.addEventListener("change", (e) => {
     if (e.target.matches('input[type="checkbox"]')) {

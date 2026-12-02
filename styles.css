@@ -1,24 +1,23 @@
 :root {
-  --bg: #f7f8fa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #f2f4f7;
-  --ink: #0a0f13;
-  --muted: #6a7282;
-  --border: #e4e4e5;
-  --accent: #04b46d;
-  --accent-soft: rgba(4, 180, 109, 0.1);
-  --cobalt: #3e61ff;
-  --lime: #e8f590;
-  --food: #e65100;
-  --food-bg: #fff4ed;
-  --shop: #655dd0;
-  --shop-bg: #f5f3ff;
-  --spot: #04b46d;
-  --spot-bg: rgba(4, 180, 109, 0.1);
-  --planb: #4a8dd8;
-  --planc: #b45309;
-  --radius: 22px;
-  --shadow: 0 8px 24px rgba(10, 15, 19, 0.05);
+  --surface-soft: #f3f4f6;
+  --ink: #14161a;
+  --muted: #8b95a1;
+  --border: #ebedf0;
+  --divider: #f1f3f5;
+  --accent: #14161a;
+  --accent-soft: #f3f4f6;
+  --food: #374151;
+  --food-bg: #f3f4f6;
+  --shop: #374151;
+  --shop-bg: #f3f4f6;
+  --spot: #14161a;
+  --spot-bg: #f3f4f6;
+  --planb: #14161a;
+  --planc: #14161a;
+  --radius: 20px;
+  --shadow: 0 2px 12px rgba(20, 22, 26, 0.04);
 }
 
 * {
@@ -34,15 +33,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Slim Sticky Topbar (Digo Obsidian) */
+/* Minimal White Sticky Topbar (Digo Style) */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(10, 15, 19, 0.96);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  color: #fff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  border-bottom: 1px solid var(--divider);
 }
 
 .topbar-inner {
@@ -65,9 +64,9 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 700;
-  background: rgba(4, 180, 109, 0.22);
-  color: #88e0bf;
-  border: 1px solid rgba(4, 180, 109, 0.4);
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
   padding: 4px 10px;
   border-radius: 999px;
   white-space: nowrap;
@@ -77,6 +76,7 @@ body {
   margin: 0;
   font-size: 16px;
   font-weight: 800;
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -88,7 +88,7 @@ body {
 .nav-btn {
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
@@ -99,18 +99,18 @@ body {
 }
 
 .nav-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--surface-soft);
+  color: var(--ink);
 }
 
 .nav-btn.active {
-  background: var(--accent);
+  background: var(--ink);
   color: #fff;
 }
 
 .top-links {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pill-link {
@@ -119,17 +119,18 @@ body {
   gap: 4px;
   padding: 6px 11px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
-  background: #fff;
-  color: #162238;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .pill-ghost {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  background: #fff;
+  color: var(--muted);
 }
 
 /* Main App Container */
@@ -425,29 +426,40 @@ body {
 .timeline {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
 }
 
 .step-card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 13px 14px;
-  background: var(--surface);
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  padding: 16px 4px;
+  background: transparent;
   display: grid;
-  grid-template-columns: 92px 1fr auto;
+  grid-template-columns: 28px 1fr auto;
   gap: 12px;
-  align-items: center;
-  box-shadow: 0 2px 10px rgba(23, 32, 42, 0.04);
+  align-items: start;
+  box-shadow: none;
+}
+
+.step-index {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  padding-top: 2px;
+  text-align: center;
 }
 
 .step-time {
-  font-weight: 800;
-  font-size: 12.5px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 5px 8px;
-  border-radius: 8px;
-  text-align: center;
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  padding: 0;
+  margin-right: 6px;
 }
 
 .step-title {
@@ -880,29 +892,84 @@ body {
   display: block;
 }
 
+.digo-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  margin-bottom: 14px;
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--ink);
+  color: #fff;
+}
+
 .checklist {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .checklist li {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  background: var(--surface-soft);
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+  padding: 12px 4px;
+  background: transparent;
 }
 
 .checklist label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
+}
+
+.checklist input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px dashed #cbd5e1;
+  background: #fff;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.checklist input[type="checkbox"]:checked {
+  border: 0;
+  background: var(--ink);
+}
+
+.checklist input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .checklist input:checked + span {
