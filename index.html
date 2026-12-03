@@ -60,6 +60,7 @@
                 <span class="map-hint">핀 클릭 시 구글 지도 열기</span>
               </div>
               <div class="map-controls">
+                <button id="toggle-pick-day-pin" class="mini-btn" type="button" aria-pressed="false">📍 지도 찍기</button>
                 <button id="toggle-labels" class="mini-btn active" type="button" aria-pressed="true">라벨 ON</button>
                 <a class="mini-link" href="https://www.google.com/maps/d/edit?mid=1seEHFCWoLHijFHNVO0JXEBSx_PyKcKY" target="_blank" rel="noopener noreferrer">내 지도</a>
               </div>
@@ -87,6 +88,9 @@
             <div>
               <strong id="explore-map-label">✨ 트리·야경·타워 지도</strong>
               <span class="map-hint">핀 클릭 시 구글 지도 열기</span>
+            </div>
+            <div class="map-controls">
+              <button id="toggle-pick-explore-pin" class="mini-btn" type="button" aria-pressed="false">📍 북마크 지도 찍기</button>
             </div>
           </div>
           <div id="explore-map" style="width:100%;height:300px;" aria-label="스팟 탐색 인터랙티브 지도"></div>
@@ -128,10 +132,55 @@
         </div>
 
         <div id="sub-saved" class="subpanel">
-          <div class="sub-head">
-            <h2>📌 내 다른 구글지도 북마크 발굴 스팟</h2>
-            <p class="muted"><code>26일본</code> · <code>가고 싶은 장소</code> · <code>추천하는 도쿄</code> · <code>즐겨찾기</code>에서 선별</p>
+          <div class="sub-head sub-head-row">
+            <div>
+              <h2>📌 내 다른 구글지도 북마크 발굴 스팟</h2>
+              <p class="muted"><code>26일본</code> · <code>가고 싶은 장소</code> · <code>추천하는 도쿄</code> · <code>즐겨찾기</code>에서 선별 + 직접 추가 가능</p>
+            </div>
+            <button class="btn btn-dark" id="toggle-saved-add-btn" type="button">+ 내 장소 추가</button>
           </div>
+
+          <form class="spot-add-box hidden" id="saved-add-form">
+            <div class="spot-add-head">
+              <strong>📌 새 북마크 장소 추가</strong>
+              <button class="mini-btn" id="saved-add-cancel" type="button">닫기</button>
+            </div>
+            <div class="spot-add-grid">
+              <label class="budget-field">
+                <span>장소명 *</span>
+                <input id="saved-add-name" type="text" placeholder="예: 블루보틀 아오야마 카페" required />
+              </label>
+              <label class="budget-field">
+                <span>카테고리·태그</span>
+                <input id="saved-add-list" type="text" placeholder="예: 카페 · 아오야마" />
+              </label>
+            </div>
+            <label class="budget-field" style="margin-top:8px;">
+              <span>메모 / 추천 이유</span>
+              <input id="saved-add-desc" type="text" placeholder="예: 금요일 오모테산도 쇼핑 후 휴식용" />
+            </label>
+            <div class="spot-geo-row">
+              <label class="budget-field" style="flex:1;min-width:180px;">
+                <span>검색어 또는 구글 지도 긴 URL 붙여넣기</span>
+                <input id="saved-add-query" type="text" placeholder="예: Blue Bottle Coffee Aoyama 또는 https://www.google.com/maps/.../@35.66...,139.71..." />
+              </label>
+              <button class="mini-btn" id="saved-geo-search" type="button">🔍 좌표 찾기</button>
+              <button class="mini-btn" id="saved-map-pick" type="button">📍 지도에서 찍기</button>
+            </div>
+            <div class="geo-results" id="saved-geo-results"></div>
+            <div class="spot-coord-row">
+              <label class="budget-field">
+                <span>위도 (선택)</span>
+                <input id="saved-add-lat" type="number" step="any" placeholder="35.6645" />
+              </label>
+              <label class="budget-field">
+                <span>경도 (선택)</span>
+                <input id="saved-add-lng" type="number" step="any" placeholder="139.7126" />
+              </label>
+              <button class="btn btn-dark" type="submit" style="margin-left:auto;">북마크에 추가</button>
+            </div>
+          </form>
+
           <div class="spot-grid" id="saved-grid"></div>
         </div>
 

@@ -709,6 +709,148 @@ let dayMapInstance = null;
 let dayLayerGroup = null;
 let showPinLabels = true;
 let currentDayKey = "thu";
+let pickDayPinMode = false;
+let dayDraftMarker = null;
+
+const CUSTOM_SCHEDULE_KEY = "tokyo-trip-custom-schedule-v1";
+const CUSTOM_SAVED_KEY = "tokyo-trip-custom-saved-v1";
+
+function escapeHtmlSafe(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function loadCustomSchedule() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CUSTOM_SCHEDULE_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCustomSchedule(data) {
+  localStorage.setItem(CUSTOM_SCHEDULE_KEY, JSON.stringify(data));
+}
+
+function loadCustomSaved() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CUSTOM_SAVED_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomSaved(list) {
+  localStorage.setItem(CUSTOM_SAVED_KEY, JSON.stringify(list));
+}
+
+function parseMapLocationInput(text) {
+  const s = String(text || "").trim();
+  if (!s) return null;
+  if (/maps\.app\.goo\.gl|goo\.gl\/maps/i.test(s)) {
+    return { shortLink: true };
+  }
+
+  let lat = null;
+  let lng = null;
+  const atMatch = s.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  const bangMatch = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+  const qMatch = s.match(/[?&](?:q|ll|query)=(-?\d+(?:\.\d+)?)(?:,|%2C)(-?\d+(?:\.\d+)?)/i);
+  const plainMatch = s.match(/^(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+
+  if (bangMatch) {
+    lat = Number(bangMatch[1]);
+    lng = Number(bangMatch[2]);
+  } else if (atMatch) {
+    lat = Number(atMatch[1]);
+    lng = Number(atMatch[2]);
+  } else if (qMatch) {
+    lat = Number(qMatch[1]);
+    lng = Number(qMatch[2]);
+  } else if (plainMatch) {
+    lat = Number(plainMatch[1]);
+    lng = Number(plainMatch[2]);
+  }
+
+  let placeName = "";
+  const placeMatch = s.match(/\/place\/([^/]+)/);
+  if (placeMatch) {
+    try {
+      placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, " "));
+    } catch {
+      placeName = "";
+    }
+  }
+
+  if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+    return { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)), placeName };
+  }
+  return placeName ? { placeName } : null;
+}
+
+async function runNominatimSearch({ queryInput, resultsEl, latInput, lngInput, titleInput }) {
+  const raw = (queryInput?.value || titleInput?.value || "").trim();
+  if (!raw) {
+    if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;">장소명 또는 구글 지도 긴 URL을 먼저 입력해 주세요.</span>`;
+    return;
+  }
+
+  const parsed = parseMapLocationInput(raw);
+  if (parsed?.shortLink) {
+    if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;color:#b45309;">단축 URL(maps.app.goo.gl)은 브라우저로 열어서 긴 주소(@35...,139...)를 복사하거나, 장소명으로 검색 / 지도 찍기를 이용해 주세요.</span>`;
+    return;
+  }
+  if (parsed && Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)) {
+    if (latInput) latInput.value = parsed.lat;
+    if (lngInput) lngInput.value = parsed.lng;
+    if (parsed.placeName && titleInput && !titleInput.value.trim()) titleInput.value = parsed.placeName;
+    if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;color:#059669;">✓ 링크에서 좌표(${parsed.lat}, ${parsed.lng})를 추출했습니다.</span>`;
+    return;
+  }
+
+  if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;">좌표 검색 중...</span>`;
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ko,ja,en&viewbox=138.2,36.1,140.7,35.0&q=${encodeURIComponent(raw)}`;
+    const res = await fetch(url);
+    const items = await res.json();
+    if (!Array.isArray(items) || !items.length) {
+      if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;">검색 결과가 없습니다. 일본어/영어 지명을 넣거나 '📍 지도에서 찍기'를 눌러 직접 찍어보세요.</span>`;
+      return;
+    }
+    const top = items[0];
+    if (latInput) latInput.value = Number(top.lat).toFixed(5);
+    if (lngInput) lngInput.value = Number(top.lon).toFixed(5);
+    if (resultsEl) {
+      resultsEl.innerHTML = items
+        .map((it) => {
+          const lat = Number(it.lat).toFixed(5);
+          const lng = Number(it.lon).toFixed(5);
+          const shortName = escapeHtmlSafe((it.display_name || "").split(",").slice(0, 3).join(", "));
+          return `<button class="geo-chip" type="button" data-pick-lat="${lat}" data-pick-lng="${lng}">📍 ${shortName} (${lat}, ${lng})</button>`;
+        })
+        .join("");
+    }
+  } catch {
+    if (resultsEl) resultsEl.innerHTML = `<span class="muted" style="font-size:12px;">네트워크 오류로 검색하지 못했습니다. '📍 지도에서 찍기'를 이용해 주세요.</span>`;
+  }
+}
+
+function setDayPickMode(active) {
+  pickDayPinMode = Boolean(active);
+  const btn = document.getElementById("toggle-pick-day-pin");
+  const mapEl = document.getElementById("day-map");
+  if (btn) {
+    btn.classList.toggle("active", pickDayPinMode);
+    btn.setAttribute("aria-pressed", String(pickDayPinMode));
+    btn.textContent = pickDayPinMode ? "📍 지도 클릭 대기중..." : "📍 지도 찍기";
+  }
+  if (mapEl) mapEl.classList.toggle("map-pick-active", pickDayPinMode);
+}
 
 function getSpotPinShape(name) {
   const s = name || "";
@@ -731,27 +873,64 @@ function renderDayMap(dayKey) {
       maxZoom: 19
     }).addTo(dayMapInstance);
     dayLayerGroup = L.layerGroup().addTo(dayMapInstance);
+
+    dayMapInstance.on("click", (ev) => {
+      if (!pickDayPinMode) return;
+      const lat = Number(ev.latlng.lat.toFixed(5));
+      const lng = Number(ev.latlng.lng.toFixed(5));
+      if (dayDraftMarker) dayDraftMarker.remove();
+      dayDraftMarker = L.circleMarker([lat, lng], {
+        radius: 9,
+        color: "#1d4ed8",
+        fillColor: "#3b82f6",
+        fillOpacity: 0.7
+      }).addTo(dayMapInstance);
+
+      const box = document.getElementById("sched-add-form");
+      if (box) box.classList.remove("hidden");
+      const latEl = document.getElementById("sched-add-lat");
+      const lngEl = document.getElementById("sched-add-lng");
+      const resEl = document.getElementById("sched-geo-results");
+      if (latEl) latEl.value = lat;
+      if (lngEl) lngEl.value = lng;
+      if (resEl) resEl.innerHTML = `<span class="muted" style="font-size:12px;color:#059669;">✓ 지도에서 위치(${lat}, ${lng})를 찍었습니다. 장소명을 입력하고 추가하세요!</span>`;
+      setDayPickMode(false);
+      document.getElementById("sched-add-title")?.focus();
+    });
   }
 
   dayLayerGroup.clearLayers();
   const cfg = DAY_PINS[dayKey];
-  if (!cfg || !cfg.points.length) return;
+  if (!cfg) return;
+  const customSteps = (loadCustomSchedule()[dayKey] || []).filter(
+    (s) => Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng))
+  );
+  const allPoints = [
+    ...cfg.points,
+    ...customSteps.map((s) => ({
+      name: s.title,
+      lat: Number(s.lat),
+      lng: Number(s.lng),
+      query: s.query || s.title
+    }))
+  ];
+  if (!allPoints.length) return;
   if (labelEl) labelEl.textContent = SCHEDULES[dayKey].title.split("—")[0].trim() + " 동선";
 
-  const latlngs = cfg.points.map((pt, i) => {
+  const latlngs = allPoints.map((pt, i) => {
     const shape = getSpotPinShape(pt.name);
     const icon = L.divIcon({
       className: "",
-      html: `<div class="day-pin day-pin-${shape}" style="background:${cfg.color}" title="${i + 1}. ${pt.name}"><span>${i + 1}</span></div>`,
+      html: `<div class="day-pin day-pin-${shape}" style="background:${cfg.color}" title="${i + 1}. ${escapeHtmlSafe(pt.name)}"><span>${i + 1}</span></div>`,
       iconSize: [26, 26],
       iconAnchor: [13, 13]
     });
     const marker = L.marker([pt.lat, pt.lng], { icon })
       .bindPopup(
-        `<strong>${i + 1}. ${pt.name}</strong><br/><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.query)}" target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>`
+        `<strong>${i + 1}. ${escapeHtmlSafe(pt.name)}</strong><br/><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.query)}" target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>`
       );
     if (showPinLabels) {
-      marker.bindTooltip(`${i + 1}. ${pt.name}`, {
+      marker.bindTooltip(`${i + 1}. ${escapeHtmlSafe(pt.name)}`, {
         permanent: true,
         direction: "right",
         offset: [10, 0],
@@ -792,6 +971,18 @@ function renderSchedule(dayKey) {
         .join("")}</div>`
     : "";
 
+  const customSteps = (loadCustomSchedule()[dayKey] || []).map((s) => ({ ...s, isCustom: true }));
+  const allSteps = [...data.steps, ...customSteps];
+  const extraMapSegs = customSteps
+    .map((s) => {
+      if (Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng))) {
+        return `${Number(s.lat)},${Number(s.lng)}`;
+      }
+      return encodeURIComponent(s.query || s.title);
+    })
+    .filter(Boolean);
+  const effectiveMapUrl = extraMapSegs.length ? `${data.mapUrl}/${extraMapSegs.join("/")}` : data.mapUrl;
+
   const dayTransitBtn = data.transitBanner
     ? `<button class="guide-btn" type="button" data-transit="${data.transitBanner}">🚆 공항↔요코하마 교통편 비교·타는법</button>`
     : "";
@@ -804,31 +995,93 @@ function renderSchedule(dayKey) {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
         ${dayTransitBtn}
-        <a class="map-link" href="${data.mapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 이 코스 구글 지도 길찾기</a>
+        <button class="btn btn-dark" type="button" id="open-sched-add-btn" style="padding:7px 12px;font-size:12.5px;">+ 위치 추가</button>
+        <a class="map-link" href="${effectiveMapUrl}" target="_blank" rel="noopener noreferrer">🗺️ 이 코스 구글 지도 길찾기</a>
       </div>
     </div>
     ${flowHtml}
     <div class="timeline">
-      ${data.steps
+      ${allSteps
         .map(
-          (step, idx) => `
+          (step, idx) => {
+            const titleText = step.isCustom ? escapeHtmlSafe(step.title) : step.title;
+            const descText = step.isCustom ? escapeHtmlSafe(step.desc || "직접 추가한 위치").replace(/\n/g, "<br/>") : step.desc.replace(/\n/g, "<br/>");
+            const timeText = step.isCustom ? escapeHtmlSafe(step.time || "자유 시간") : step.time;
+            const queryText = step.query || step.title;
+            const mapHref = Number.isFinite(Number(step.lat)) && Number.isFinite(Number(step.lng)) && (!step.query || /^https?:\/\//i.test(step.query) || step.query === step.title)
+              ? `https://www.google.com/maps/search/?api=1&query=${Number(step.lat)},${Number(step.lng)}`
+              : /^https?:\/\//i.test(queryText) && !/google\.com\/maps/i.test(queryText)
+                ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.title)}`
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
+            return `
         <div class="step-card">
           <div class="step-index">${idx + 1}</div>
           <div>
             <h4 class="step-title">
-              ${step.transitGuide ? `<span style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;" data-transit="${step.transitGuide}">${step.title}</span>` : step.title}
+              ${step.transitGuide ? `<span style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;" data-transit="${step.transitGuide}">${titleText}</span>` : titleText}
+              ${step.isCustom ? `<span class="custom-badge">내 추가</span>` : ""}
             </h4>
-            <p class="step-desc"><span class="step-time">${step.time}</span> · ${badgeLabels[step.type]}<br/>${step.desc.replace(/\n/g, "<br/>")}</p>
+            <p class="step-desc"><span class="step-time">${timeText}</span> · ${badgeLabels[step.type] || "관광·이동"}<br/>${descText}</p>
           </div>
           <div class="step-actions">
             ${step.transitGuide ? `<button class="guide-btn" type="button" data-transit="${step.transitGuide}">📖 타는법·상세</button>` : ""}
-            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(step.query)}" target="_blank" rel="noopener noreferrer">위치 보기</a>
+            <a class="map-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">위치 보기</a>
+            ${step.isCustom ? `<button class="mini-btn" type="button" data-del-custom-step="${step.id}">삭제</button>` : ""}
           </div>
         </div>
-      `
+      `;
+          }
         )
         .join("")}
     </div>
+    <form class="spot-add-box hidden" id="sched-add-form">
+      <div class="spot-add-head">
+        <strong>📍 이 일정(${data.title.split("—")[0].trim()})에 새 위치 추가</strong>
+        <button class="mini-btn" id="sched-add-cancel" type="button">닫기</button>
+      </div>
+      <div class="spot-add-grid-3">
+        <label class="budget-field">
+          <span>장소명 *</span>
+          <input id="sched-add-title" type="text" placeholder="예: 블루보틀 아오야마" required />
+        </label>
+        <label class="budget-field">
+          <span>시간 (선택)</span>
+          <input id="sched-add-time" type="text" placeholder="예: 16:30~17:10" />
+        </label>
+        <label class="budget-field">
+          <span>분류</span>
+          <select id="sched-add-type">
+            <option value="spot">관광·이동</option>
+            <option value="food">음식·카페</option>
+            <option value="shop">쇼핑</option>
+          </select>
+        </label>
+      </div>
+      <label class="budget-field" style="margin-top:8px;">
+        <span>메모 (선택)</span>
+        <input id="sched-add-desc" type="text" placeholder="예: 아오야마 산책 중 커피 한잔" />
+      </label>
+      <div class="spot-geo-row">
+        <label class="budget-field" style="flex:1;min-width:180px;">
+          <span>지도 핀 찍기 / 장소 검색 / 구글지도 긴 URL</span>
+          <input id="sched-add-query" type="text" placeholder="예: Blue Bottle Coffee Aoyama 또는 @35.66...,139.71... URL" />
+        </label>
+        <button class="mini-btn" id="sched-geo-search" type="button">🔍 좌표 찾기</button>
+        <button class="mini-btn" id="sched-map-pick" type="button">📍 지도에서 찍기</button>
+      </div>
+      <div class="geo-results" id="sched-geo-results"></div>
+      <div class="spot-coord-row">
+        <label class="budget-field">
+          <span>위도 (선택 · 지도핀용)</span>
+          <input id="sched-add-lat" type="number" step="any" placeholder="35.6645" />
+        </label>
+        <label class="budget-field">
+          <span>경도 (선택 · 지도핀용)</span>
+          <input id="sched-add-lng" type="number" step="any" placeholder="139.7126" />
+        </label>
+        <button class="btn btn-dark" type="submit" style="margin-left:auto;">일정에 추가</button>
+      </div>
+    </form>
   `;
   renderDayMap(dayKey);
 }
@@ -1359,18 +1612,42 @@ function renderStationery() {
 function renderSavedGems() {
   const grid = document.getElementById("saved-grid");
   if (!grid) return;
-  grid.innerHTML = SAVED_GEMS.map(
-    (g, idx) => `
+  const custom = loadCustomSaved().map((g) => ({ ...g, isCustom: true }));
+  const all = [...SAVED_GEMS, ...custom];
+  const dayOpts = `
+    <option value="thu">목</option>
+    <option value="fri" selected>금</option>
+    <option value="sat">토</option>
+    <option value="sun-fuji">일·후지</option>
+    <option value="sun-yokohama">일·요코하마</option>
+    <option value="sun-tokyo">일·도쿄</option>
+    <option value="mon">월</option>
+  `;
+  grid.innerHTML = all.map(
+    (g, idx) => {
+      const nameTxt = g.isCustom ? escapeHtmlSafe(g.name) : g.name;
+      const listTxt = g.isCustom ? escapeHtmlSafe(g.list || "내 북마크") : g.list;
+      const descTxt = g.isCustom ? escapeHtmlSafe(g.desc || "") : g.desc;
+      const mapHref = Number.isFinite(Number(g.lat)) && Number.isFinite(Number(g.lng)) && (!g.query || g.query === g.name)
+        ? `https://www.google.com/maps/search/?api=1&query=${Number(g.lat)},${Number(g.lng)}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.query || g.name)}`;
+      return `
     <article class="info-card">
       <div>
-        <span class="tag">📌 ${g.list}</span>
-        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${g.name}</h3>
-        <p>${g.desc}</p>
+        <span class="tag">📌 ${listTxt}</span>${g.isCustom ? `<span class="custom-badge">내 추가</span>` : ""}
+        <h3 style="margin-top:8px;"><span class="card-num">${idx + 1}</span>${nameTxt}</h3>
+        <p>${descTxt}</p>
       </div>
       <div class="info-meta">
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.query)}" target="_blank" rel="noopener noreferrer">구글 지도</a>
+        <div class="saved-card-actions">
+          <a class="map-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">구글 지도</a>
+          <select class="saved-day-select" aria-label="추가할 요일">${dayOpts}</select>
+          <button class="mini-btn" type="button" data-saved-to-day="${idx}">📅 일정에 넣기</button>
+          ${g.isCustom ? `<button class="mini-btn" type="button" data-del-custom-saved="${g.id}">삭제</button>` : ""}
+        </div>
       </div>
-    </article>`
+    </article>`;
+    }
   ).join("");
 }
 
@@ -1703,6 +1980,20 @@ const EXPLORE_MAP_PINS = {
 let exploreMapInstance = null;
 let exploreLayerGroup = null;
 let currentExploreSub = "illum";
+let pickExplorePinMode = false;
+let exploreDraftMarker = null;
+
+function setExplorePickMode(active) {
+  pickExplorePinMode = Boolean(active);
+  const btn = document.getElementById("toggle-pick-explore-pin");
+  const mapEl = document.getElementById("explore-map");
+  if (btn) {
+    btn.classList.toggle("active", pickExplorePinMode);
+    btn.setAttribute("aria-pressed", String(pickExplorePinMode));
+    btn.textContent = pickExplorePinMode ? "📍 지도 클릭 대기중..." : "📍 북마크 지도 찍기";
+  }
+  if (mapEl) mapEl.classList.toggle("map-pick-active", pickExplorePinMode);
+}
 
 function renderExploreMap(subKey) {
   currentExploreSub = subKey || "illum";
@@ -1717,23 +2008,62 @@ function renderExploreMap(subKey) {
       maxZoom: 19
     }).addTo(exploreMapInstance);
     exploreLayerGroup = L.layerGroup().addTo(exploreMapInstance);
+
+    exploreMapInstance.on("click", (ev) => {
+      if (!pickExplorePinMode) return;
+      const lat = Number(ev.latlng.lat.toFixed(5));
+      const lng = Number(ev.latlng.lng.toFixed(5));
+      if (exploreDraftMarker) exploreDraftMarker.remove();
+      exploreDraftMarker = L.circleMarker([lat, lng], {
+        radius: 9,
+        color: "#059669",
+        fillColor: "#10b981",
+        fillOpacity: 0.7
+      }).addTo(exploreMapInstance);
+
+      const savedTabBtn = document.querySelector('.subtab[data-sub="saved"]');
+      if (currentExploreSub !== "saved" && savedTabBtn) savedTabBtn.click();
+      document.getElementById("saved-add-form")?.classList.remove("hidden");
+      const latEl = document.getElementById("saved-add-lat");
+      const lngEl = document.getElementById("saved-add-lng");
+      const resEl = document.getElementById("saved-geo-results");
+      if (latEl) latEl.value = lat;
+      if (lngEl) lngEl.value = lng;
+      if (resEl) resEl.innerHTML = `<span class="muted" style="font-size:12px;color:#059669;">✓ 지도에서 위치(${lat}, ${lng})를 찍었습니다. 장소명을 입력하고 추가하세요!</span>`;
+      setExplorePickMode(false);
+      document.getElementById("saved-add-name")?.focus();
+    });
   }
 
   exploreLayerGroup.clearLayers();
   const cfg = EXPLORE_MAP_PINS[currentExploreSub];
-  if (!cfg || !cfg.points.length) return;
+  if (!cfg) return;
+  let points = [...cfg.points];
+  if (currentExploreSub === "saved") {
+    const extraSaved = loadCustomSaved()
+      .filter((s) => Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)))
+      .map((s) => ({
+        name: s.name,
+        lat: Number(s.lat),
+        lng: Number(s.lng),
+        query: s.query || s.name,
+        shape: "photo"
+      }));
+    points = [...points, ...extraSaved];
+  }
+  if (!points.length) return;
   if (labelEl) labelEl.textContent = cfg.label;
 
-  const latlngs = cfg.points.map((pt, i) => {
+  const latlngs = points.map((pt, i) => {
     const icon = L.divIcon({
       className: "",
-      html: `<div class="day-pin day-pin-${pt.shape || "photo"}" style="background:${cfg.color}" title="${i + 1}. ${pt.name}"><span>${i + 1}</span></div>`,
+      html: `<div class="day-pin day-pin-${pt.shape || "photo"}" style="background:${cfg.color}" title="${i + 1}. ${escapeHtmlSafe(pt.name)}"><span>${i + 1}</span></div>`,
       iconSize: [26, 26],
       iconAnchor: [13, 13]
     });
     const marker = L.marker([pt.lat, pt.lng], { icon })
-      .bindPopup(`<strong>${i + 1}. ${pt.name}</strong><br/><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.query)}" target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>`);
-    marker.bindTooltip(`${i + 1}. ${pt.name}`, {
+      .bindPopup(`<strong>${i + 1}. ${escapeHtmlSafe(pt.name)}</strong><br/><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.query)}" target="_blank" rel="noopener noreferrer">구글 지도에서 보기</a>`);
+    marker.bindTooltip(`${i + 1}. ${escapeHtmlSafe(pt.name)}`, {
       permanent: true,
       direction: "right",
       offset: [10, 0],
@@ -2883,7 +3213,9 @@ function initBudget() {
   document.getElementById("export-budget-btn")?.addEventListener("click", (e) => {
     const payload = {
       budget: state,
-      checklist: JSON.parse(localStorage.getItem(checklistStorageKey) || "{}")
+      checklist: JSON.parse(localStorage.getItem(checklistStorageKey) || "{}"),
+      customSchedule: loadCustomSchedule(),
+      customSaved: loadCustomSaved()
     };
     navigator.clipboard?.writeText(JSON.stringify(payload)).then(() => {
       e.target.textContent = "✓ 백업 복사됨";
@@ -2913,6 +3245,15 @@ function initBudget() {
       if (parsed.checklist && typeof parsed.checklist === "object") {
         localStorage.setItem(checklistStorageKey, JSON.stringify(parsed.checklist));
         window.dispatchEvent(new CustomEvent("budget-checklist-sync"));
+      }
+      if (parsed.customSchedule && typeof parsed.customSchedule === "object") {
+        saveCustomSchedule(parsed.customSchedule);
+        renderSchedule(currentDayKey);
+      }
+      if (Array.isArray(parsed.customSaved)) {
+        saveCustomSaved(parsed.customSaved);
+        renderSavedGems();
+        if (currentExploreSub === "saved") renderExploreMap("saved");
       }
       renderAllBudget();
     } catch {
@@ -3220,6 +3561,232 @@ function initTransitModal() {
   });
 }
 
+function initCustomLocations() {
+  // Schedule custom location events (delegated since #schedule-content re-renders per day)
+  const schedContent = document.getElementById("schedule-content");
+  document.getElementById("toggle-pick-day-pin")?.addEventListener("click", () => {
+    setDayPickMode(!pickDayPinMode);
+  });
+
+  schedContent?.addEventListener("click", (e) => {
+    if (e.target.id === "open-sched-add-btn") {
+      const box = document.getElementById("sched-add-form");
+      if (box) {
+        box.classList.toggle("hidden");
+        if (!box.classList.contains("hidden")) {
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          document.getElementById("sched-add-title")?.focus();
+        }
+      }
+      return;
+    }
+    if (e.target.id === "sched-add-cancel") {
+      document.getElementById("sched-add-form")?.classList.add("hidden");
+      setDayPickMode(false);
+      return;
+    }
+    if (e.target.id === "sched-geo-search") {
+      runNominatimSearch({
+        queryInput: document.getElementById("sched-add-query"),
+        resultsEl: document.getElementById("sched-geo-results"),
+        latInput: document.getElementById("sched-add-lat"),
+        lngInput: document.getElementById("sched-add-lng"),
+        titleInput: document.getElementById("sched-add-title")
+      });
+      return;
+    }
+    if (e.target.id === "sched-map-pick") {
+      setDayPickMode(!pickDayPinMode);
+      document.getElementById("day-map")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+    const geoChip = e.target.closest("[data-pick-lat]");
+    if (geoChip) {
+      document.getElementById("sched-add-lat").value = geoChip.dataset.pickLat;
+      document.getElementById("sched-add-lng").value = geoChip.dataset.pickLng;
+      return;
+    }
+    const delBtn = e.target.closest("[data-del-custom-step]");
+    if (delBtn) {
+      const store = loadCustomSchedule();
+      store[currentDayKey] = (store[currentDayKey] || []).filter((s) => s.id !== delBtn.dataset.delCustomStep);
+      saveCustomSchedule(store);
+      renderSchedule(currentDayKey);
+    }
+  });
+
+  schedContent?.addEventListener("input", (e) => {
+    if (e.target.id !== "sched-add-query") return;
+    const parsed = parseMapLocationInput(e.target.value);
+    if (parsed && Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)) {
+      document.getElementById("sched-add-lat").value = parsed.lat;
+      document.getElementById("sched-add-lng").value = parsed.lng;
+      const titleEl = document.getElementById("sched-add-title");
+      if (parsed.placeName && titleEl && !titleEl.value.trim()) titleEl.value = parsed.placeName;
+    }
+  });
+
+  schedContent?.addEventListener("submit", (e) => {
+    if (e.target.id !== "sched-add-form") return;
+    e.preventDefault();
+    const title = document.getElementById("sched-add-title")?.value.trim();
+    if (!title) return;
+    const time = document.getElementById("sched-add-time")?.value.trim() || "자유 시간";
+    const type = document.getElementById("sched-add-type")?.value || "spot";
+    const desc = document.getElementById("sched-add-desc")?.value.trim() || "직접 추가한 위치";
+    const rawQuery = document.getElementById("sched-add-query")?.value.trim() || title;
+    const latVal = document.getElementById("sched-add-lat")?.value;
+    const lngVal = document.getElementById("sched-add-lng")?.value;
+    const lat = latVal !== "" && Number.isFinite(Number(latVal)) ? Number(latVal) : null;
+    const lng = lngVal !== "" && Number.isFinite(Number(lngVal)) ? Number(lngVal) : null;
+
+    const store = loadCustomSchedule();
+    if (!Array.isArray(store[currentDayKey])) store[currentDayKey] = [];
+    store[currentDayKey].push({
+      id: `cstep_${Date.now()}`,
+      time,
+      title,
+      type,
+      desc,
+      query: /^https?:\/\//i.test(rawQuery) ? title : rawQuery,
+      lat,
+      lng
+    });
+    saveCustomSchedule(store);
+    if (dayDraftMarker) {
+      dayDraftMarker.remove();
+      dayDraftMarker = null;
+    }
+    setDayPickMode(false);
+    renderSchedule(currentDayKey);
+  });
+
+  // Saved bookmarks add/delete/send-to-schedule
+  const savedForm = document.getElementById("saved-add-form");
+  document.getElementById("toggle-saved-add-btn")?.addEventListener("click", () => {
+    savedForm?.classList.toggle("hidden");
+    if (savedForm && !savedForm.classList.contains("hidden")) {
+      document.getElementById("saved-add-name")?.focus();
+    }
+  });
+  document.getElementById("saved-add-cancel")?.addEventListener("click", () => {
+    savedForm?.classList.add("hidden");
+    setExplorePickMode(false);
+  });
+  document.getElementById("toggle-pick-explore-pin")?.addEventListener("click", () => {
+    if (currentExploreSub !== "saved") {
+      document.querySelector('.subtab[data-sub="saved"]')?.click();
+    }
+    setExplorePickMode(!pickExplorePinMode);
+  });
+  document.getElementById("saved-map-pick")?.addEventListener("click", () => {
+    setExplorePickMode(!pickExplorePinMode);
+    document.getElementById("explore-map")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("saved-geo-search")?.addEventListener("click", () => {
+    runNominatimSearch({
+      queryInput: document.getElementById("saved-add-query"),
+      resultsEl: document.getElementById("saved-geo-results"),
+      latInput: document.getElementById("saved-add-lat"),
+      lngInput: document.getElementById("saved-add-lng"),
+      titleInput: document.getElementById("saved-add-name")
+    });
+  });
+  document.getElementById("saved-geo-results")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-pick-lat]");
+    if (!chip) return;
+    document.getElementById("saved-add-lat").value = chip.dataset.pickLat;
+    document.getElementById("saved-add-lng").value = chip.dataset.pickLng;
+  });
+  document.getElementById("saved-add-query")?.addEventListener("input", (e) => {
+    const parsed = parseMapLocationInput(e.target.value);
+    if (parsed && Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)) {
+      document.getElementById("saved-add-lat").value = parsed.lat;
+      document.getElementById("saved-add-lng").value = parsed.lng;
+      const nameEl = document.getElementById("saved-add-name");
+      if (parsed.placeName && nameEl && !nameEl.value.trim()) nameEl.value = parsed.placeName;
+    }
+  });
+
+  savedForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("saved-add-name")?.value.trim();
+    if (!name) return;
+    const list = document.getElementById("saved-add-list")?.value.trim() || "내 북마크";
+    const desc = document.getElementById("saved-add-desc")?.value.trim() || "직접 추가한 장소";
+    const rawQuery = document.getElementById("saved-add-query")?.value.trim() || name;
+    const latVal = document.getElementById("saved-add-lat")?.value;
+    const lngVal = document.getElementById("saved-add-lng")?.value;
+    const lat = latVal !== "" && Number.isFinite(Number(latVal)) ? Number(latVal) : null;
+    const lng = lngVal !== "" && Number.isFinite(Number(lngVal)) ? Number(lngVal) : null;
+
+    const current = loadCustomSaved();
+    current.push({
+      id: `csaved_${Date.now()}`,
+      name,
+      list,
+      desc,
+      query: /^https?:\/\//i.test(rawQuery) ? name : rawQuery,
+      lat,
+      lng
+    });
+    saveCustomSaved(current);
+    savedForm.reset();
+    savedForm.classList.add("hidden");
+    document.getElementById("saved-geo-results").innerHTML = "";
+    if (exploreDraftMarker) {
+      exploreDraftMarker.remove();
+      exploreDraftMarker = null;
+    }
+    setExplorePickMode(false);
+    renderSavedGems();
+    renderExploreMap("saved");
+  });
+
+  document.getElementById("saved-grid")?.addEventListener("click", (e) => {
+    const delBtn = e.target.closest("[data-del-custom-saved]");
+    if (delBtn) {
+      const next = loadCustomSaved().filter((g) => g.id !== delBtn.dataset.delCustomSaved);
+      saveCustomSaved(next);
+      renderSavedGems();
+      if (currentExploreSub === "saved") renderExploreMap("saved");
+      return;
+    }
+    const addBtn = e.target.closest("[data-saved-to-day]");
+    if (addBtn) {
+      const idx = Number(addBtn.dataset.savedToDay);
+      const custom = loadCustomSaved().map((g) => ({ ...g, isCustom: true }));
+      const item = [...SAVED_GEMS, ...custom][idx];
+      if (!item) return;
+      const card = addBtn.closest(".info-card");
+      const daySel = card?.querySelector(".saved-day-select");
+      const targetDay = daySel?.value || currentDayKey || "fri";
+      const explorePt = EXPLORE_MAP_PINS.saved?.points.find((p) => p.query === item.query);
+      const lat = Number.isFinite(Number(item.lat)) ? Number(item.lat) : explorePt?.lat ?? null;
+      const lng = Number.isFinite(Number(item.lng)) ? Number(item.lng) : explorePt?.lng ?? null;
+
+      const store = loadCustomSchedule();
+      if (!Array.isArray(store[targetDay])) store[targetDay] = [];
+      store[targetDay].push({
+        id: `cstep_${Date.now()}`,
+        time: "자유 시간",
+        title: item.name,
+        type: "spot",
+        desc: item.desc || item.list || "북마크에서 추가",
+        query: item.query || item.name,
+        lat,
+        lng
+      });
+      saveCustomSchedule(store);
+      if (targetDay === currentDayKey) renderSchedule(currentDayKey);
+      addBtn.textContent = "✓ 일정 추가됨!";
+      setTimeout(() => {
+        addBtn.textContent = "📅 일정에 넣기";
+      }, 1500);
+    }
+  });
+}
+
 renderSchedule("thu");
 renderIllum();
 renderAnime();
@@ -3233,3 +3800,4 @@ renderTabelogGrid();
 initChecklist();
 initBudget();
 initTransitModal();
+initCustomLocations();
